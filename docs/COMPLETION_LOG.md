@@ -173,8 +173,8 @@ TESTS:
     no match (PASS). Every non-comment line matches `==` (83/83 pinned).
   - `git status` before commit showed only the pre-existing untracked planning docs (`docs/*.md`,
     `docs/adr/`, `task_cards/` — not owned by this card) plus this card's 5 new files; `git add`
-    named exactly those 5; `git commit` succeeded as `3d8247f`, author `<lab machine git identity>
-    <<redacted>>`, no co-author trailer.
+    named exactly those 5; `git commit` succeeded as `3d8247f`, author `<lab machine git
+    identity>`, no co-author trailer.
 ISSUES:
   - `requirements-core.txt` excludes three packages beyond the card's literal grep pattern:
     `cuda-bindings`, `cuda-pathfinder`, `cuda-toolkit`. These are new (upstream drift since the
