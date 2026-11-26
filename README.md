@@ -38,30 +38,32 @@ conditions matter, so they are in the table.
 ## How it works
 
 ```mermaid
-flowchart LR
-  subgraph P["Perception"]
-    A["Wrist camera<br/>RealSense D405, colour + depth"] --> B["Crack mask<br/>nnU-Net, public OpenCrack weights"]
-    B --> C["Crack gate<br/>confidence, shape, text veto, depth step"]
-    C --> D["Skeleton and ordered path"]
+flowchart TB
+  subgraph Perception
+    direction LR
+    A["Wrist camera<br/>RealSense D405<br/>colour and depth"] --> B["Crack mask<br/>nnU-Net, public<br/>OpenCrack weights"]
+    B --> C["Crack gate<br/>confidence, shape,<br/>text veto, depth step"]
+    C --> D["Skeleton and<br/>ordered path"]
   end
-  subgraph G["Geometry"]
-    D --> E["Lift to 3D<br/>plane fitted to the surface"]
-    E --> F["Camera to arm base<br/>hand-eye transform"]
+  subgraph Geometry
+    direction LR
+    E["Lift to 3D<br/>plane fitted to the surface"] --> F["Camera to arm base<br/>hand-eye transform"]
+    F --> G["Inverse kinematics and<br/>minimum-jerk trajectory"]
   end
-  subgraph M["Motion"]
-    F --> H["Inverse kinematics and<br/>minimum-jerk trajectory"]
-    H --> I["Rehearsal on a<br/>simulated motor bus"]
-    I --> J["arm_guard<br/>last-line command filter"]
-    J --> K["200 Hz loop<br/>gravity + friction feed-forward"]
-    K --> L["7 Damiao motors over CAN<br/>position loop inside each motor"]
+  subgraph Motion
+    direction LR
+    H["Rehearsal on a<br/>simulated motor bus"] --> I["arm_guard<br/>last-line command filter"]
+    I --> J["200 Hz loop<br/>gravity and friction<br/>feed-forward"]
+    J --> K["7 Damiao motors on CAN<br/>position loop in each motor"]
+    K -.->|encoders, 200 Hz log| J
   end
-  L -. "encoders, 200 Hz log" .-> K
-  A -. "frames during the trace" .-> T["Trace tracker<br/>measures the offset; shadow mode"]
+  Perception --> Geometry --> Motion
 ```
 
 One command runs the whole sequence: the arm sweeps three views, merges what the model saw, scans the best
-candidate, plans a path along it, traces, and goes home (`scripts/crack_pipeline.sh smooth`). Each trajectory is
-played against a simulated motor bus first. On the arm, every motor command then passes `arm_guard`, which checks
+candidate, plans a path along it, traces, and goes home (`scripts/crack_pipeline.sh smooth`). During the trace a
+tracker measures the fingertip's offset from the crack in the camera frames; for now it only measures. Each
+trajectory is played against a simulated motor bus first. On the arm, every motor command then passes `arm_guard`, which checks
 it against joint ranges, step and speed limits, gain and torque caps and keep-out margins before it reaches the bus.
 
 <table>
