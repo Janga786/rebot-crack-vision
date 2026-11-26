@@ -1,0 +1,14 @@
+{
+ "_note": "What each component is, named by eye from the overlays on 2026-11-04. The only hand-entered input of tools/validate_saved_frames.py. Keys: frame tag -> component id -> name.",
+ "stop_00": {"1": "crack", "2": "wire at the table edge", "3": "caption text"},
+ "stop_01": {"1": "caption text"},
+ "stop_02": {"1": "crack", "2": "caption text"},
+ "stop_03": {"1": "upper edge of the photo", "2": "crack", "3": "caption text"},
+ "bench/print01": {"1": "crack (sheet hand-held, bowed)", "2": "caption text (sheet hand-held, bowed)"},
+ "recordings/cam01_20261029T012940Z#0": {"1": "far object on the desk", "2": "crack", "3": "caption text at the sheet edge"},
+ "recordings/preflight_20261029T012703Z#0": {"1": "far object on the desk", "2": "crack", "3": "caption text at the sheet edge"},
+ "recordings/preflight_20261029T013546Z#0": {"1": "far object on the desk", "2": "crack", "3": "caption text at the sheet edge"},
+ "recordings/preflight_20261030T184653Z#0": {"1": "crack on a second print, sheet under another sheet"},
+ "recordings/cam01_20261022T174624Z#0": {"1": "lamp frame 1.9 m away (desk, no crack)"},
+ "camera/live_20261022T174914Z": {"1": "lamp frame 1.9 m away (desk, no crack)"}
+}

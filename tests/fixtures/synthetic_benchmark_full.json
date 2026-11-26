@@ -1,0 +1,62 @@
+{
+ "schema": "crackvision.specimen_benchmark_baseline/1",
+ "label": "synthetic",
+ "frames_dir": "crack_01",
+ "frames": 140,
+ "detector": "pipeline",
+ "config_overrides": {},
+ "lift_method": "annulus",
+ "limits": {
+  "mean.mask_f1_tol": {
+   "op": ">=",
+   "value": 0.8736,
+   "measured": 0.9036
+  },
+  "mean.main_recall": {
+   "op": ">=",
+   "value": 0.7677,
+   "measured": 0.7977
+  },
+  "mean.branch_recall": {
+   "op": ">=",
+   "value": 0.715,
+   "measured": 0.765
+  },
+  "mean.main_mean_mm": {
+   "op": "<=",
+   "value": 0.6077,
+   "measured": 0.5077
+  },
+  "mean.main_p95_mm": {
+   "op": "<=",
+   "value": 1.5795,
+   "measured": 1.3295
+  },
+  "mean.reproj_px": {
+   "op": "<=",
+   "value": 0.4243,
+   "measured": 0.2743
+  },
+  "fp_survivors_total": {
+   "op": "<=",
+   "value": 10,
+   "measured": 10
+  },
+  "crack_components_rejected_total": {
+   "op": "<=",
+   "value": 3,
+   "measured": 2
+  },
+  "registered": {
+   "op": ">=",
+   "value": 115,
+   "measured": 117
+  },
+  "passed": {
+   "op": ">=",
+   "value": 40,
+   "measured": 43
+  }
+ },
+ "note": "written by tools/specimen_benchmark.py --write-baseline; a metric worse than its limit fails --check"
+}

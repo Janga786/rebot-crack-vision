@@ -1,0 +1,10 @@
+# config/specimen_eval.yaml — pass criteria of the specimen evaluation (crackvision.specimen_eval.Criteria).
+# Proposed 2026-11-05; every result file carries the values it was scored with. Change them here, not in code.
+criteria:
+  main_centerline_mean_mm: 1.0      # detected main centerline to the true one, mean
+  main_centerline_p95_mm: 2.0       # ... and 95th percentile
+  main_length_recall: 0.90          # share of the true main centerline within tolerance_mm of a detection
+  max_false_positive_survivors: 0   # non-crack components that pass every gate
+  registration_reproj_px: 1.0       # fiducial reprojection rms after registration
+  tolerance_mm: 1.0                 # boundary tolerance of the tolerant mask scores, and the length-recall distance
+  min_groove_width_mm: 2.0          # groove depth is scored where the true crack is at least this wide

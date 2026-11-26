@@ -1,0 +1,38 @@
+# config/robot/trace_correction.yaml - limits of the live trace correction (crackvision.trace_correction/1).
+# Used only when the operator passes ~/rebot_setup/demo_move.py --trace-correction THIS_FILE (per run, with --chain);
+# without the flag the runner never reads a correction and plays every segment exactly as planned.
+# YAML in JSON style: the runner's environment has no PyYAML and reads it with json ('#' lines are comments).
+# The runner refuses this file (nothing starts) if a key is missing, unknown, or outside its hard limits in code:
+# |c| <= 6 mm, 0 <= h <= 8 mm, rate <= 5 mm/s, per-joint offset <= 60 mrad, poll <= 20 Hz.
+#
+# What the numbers mean, in plain words:
+#   c_mm   how far the runner may move the fingertip sideways off the planned line, left (+) or right (-) of the
+#          crack looking along the travel. +-5 mm: the trace error we saw on spec06/07 was about 6 mm at worst, so
+#          5 mm covers most of it while a wrong estimate can push the tip at most half a centimetre off the crack.
+#   h_mm   how far it may raise the fingertip above the planned height. 0 .. +5 mm: it may only go UP, never closer
+#          to the plate than planned (the lower end must be 0).
+#   rate_mm_s   how fast the applied correction may change: 4 mm/s. A full 5 mm swing then takes more than a second,
+#          slow next to the arm's own motion, so the correction never jerks the arm.
+#   hold_after_s   if no new command arrives for this long, the runner stops following and keeps the value it has
+#          (1.5 s: a few missed camera frames do not matter).
+#   decay_after_s   if still nothing new after this long, the runner brings the correction back to 0 at the rate
+#          limit (3 s): a crashed tracker leaves the arm on its planned path, not on an old guess.
+#   joint_offset_max_mrad   the most any one joint may be moved by the largest allowed correction (40 mrad, about
+#          2.3 degrees). A segment whose basis would need more (a pose near a singularity) is refused before it plays.
+#          Measured on the spec07 trace with a test basis: 22 mrad (position only) / 36 mrad (keeping the tool's
+#          orientation) at c 5 mm, h 5 mm.
+#   poll_hz   how often the runner looks at the command file while a corrected segment plays (20 times a second).
+#
+# The repo side (the planner that writes the basis, the tracker that writes the commands) may ask for a tighter
+# corridor in the segment itself ("limits"): the runner then uses the tighter of the two.
+{
+ "schema": "crackvision.trace_correction/1",
+ "c_mm": [-5.0, 5.0],
+ "h_mm": [0.0, 5.0],
+ "rate_mm_s": 4.0,
+ "hold_after_s": 1.5,
+ "decay_after_s": 3.0,
+ "joint_offset_max_mrad": 40.0,
+ "poll_hz": 20.0,
+ "notes": "2026-11-18 conservative first values; nothing has been run on the arm with this file"
+}

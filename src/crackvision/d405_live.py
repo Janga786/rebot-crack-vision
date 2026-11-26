@@ -56,6 +56,69 @@ def _timestamp_domain(frame: Any) -> str:
         return "unknown"
 
 
+SENSOR_OPTIONS = ("enable_auto_exposure", "exposure", "gain", "visual_preset", "depth_units", "hdr_enabled",
+                  "auto_exposure_limit", "enable_auto_exposure_limit", "auto_gain_limit", "enable_auto_gain_limit")
+
+
+def sensor_options(dev: Any, rs: Any) -> dict:
+    """What the depth sensor (exposure, gain, preset ... of the D405, colour included) was set to when the stream
+    started, plus its auto-exposure region of interest: a record, never a write. Unsupported options are left out;
+    any failure gives {"error": ...} rather than stopping the camera."""
+    try:
+        sensor = dev.first_depth_sensor()
+        out: dict = {}
+        for name in SENSOR_OPTIONS:
+            opt = getattr(rs.option, name, None)
+            try:
+                if opt is not None and sensor.supports(opt):
+                    out[name] = float(sensor.get_option(opt))
+            except Exception:  # noqa: BLE001 - one unreadable option ("HW not ready") must not hide the others
+                continue
+        try:
+            roi = sensor.as_roi_sensor().get_region_of_interest()
+            out["ae_roi"] = [int(roi.min_x), int(roi.min_y), int(roi.max_x), int(roi.max_y)]
+        except Exception:  # noqa: BLE001
+            pass
+        return out
+    except Exception as exc:  # noqa: BLE001
+        return {"error": f"{type(exc).__name__}: {exc}"}
+
+
+def ae_roi_box(spec: Any, width: int, height: int) -> tuple[int, int, int, int]:
+    """'center' = the middle half of the image in each direction (the table under a camera looking down, not the
+    floor and the operator's legs at the edges, 2026-11-11 logs); or an explicit [min_x, min_y, max_x, max_y]."""
+    if spec == "center":
+        return width // 4, height // 4, 3 * width // 4 - 1, 3 * height // 4 - 1
+    x0, y0, x1, y1 = (int(v) for v in spec)
+    x0, x1 = sorted((min(max(x0, 0), width - 1), min(max(x1, 0), width - 1)))
+    y0, y1 = sorted((min(max(y0, 0), height - 1), min(max(y1, 0), height - 1)))
+    if x1 - x0 < 8 or y1 - y0 < 8:
+        raise ValueError(f"auto-exposure region {spec!r} is too small")
+    return x0, y0, x1, y1
+
+
+def apply_ae_roi(dev: Any, spec: Any, width: int, height: int, log: logging.Logger) -> dict:
+    """Opt-in (config realsense.ae_roi): meter auto-exposure on a region of the DEPTH sensor (which drives the D405's
+    colour too). Read back and recorded; any failure is recorded and the camera keeps its own region (the default is
+    the central 3/4; FW 5.15.1.55 accepted and read back 'center' on 2026-11-12; librealsense PR #13538 fixed D405
+    ROI handling host-side)."""
+    try:
+        box = ae_roi_box(spec, width, height)
+        roi_sensor = dev.first_depth_sensor().as_roi_sensor()
+        roi = roi_sensor.get_region_of_interest()
+        roi.min_x, roi.min_y, roi.max_x, roi.max_y = box
+        roi_sensor.set_region_of_interest(roi)
+        back = roi_sensor.get_region_of_interest()
+        got = [int(back.min_x), int(back.min_y), int(back.max_x), int(back.max_y)]
+        if got != list(box):
+            log.warning("auto-exposure region asked %s, the camera reports %s", list(box), got)
+        return {"requested": list(box), "readback": got, "applied": got == list(box)}
+    except Exception as exc:  # noqa: BLE001 - never stop the camera for a metering preference
+        log.warning("auto-exposure region not set (%s: %s): the camera keeps its own region", type(exc).__name__, exc)
+        return {"requested": spec if isinstance(spec, str) else list(spec), "applied": False,
+                "error": f"{type(exc).__name__}: {exc}"}
+
+
 class LiveD405Source:
     """Context manager over one D405: `with LiveD405Source(848, 480, 30) as cam: for f in cam.frames(30): ...`
 
@@ -73,8 +136,10 @@ class LiveD405Source:
         serial: str | None = None,
         rs: Any = None,
         logger: logging.Logger | None = None,
+        ae_roi: Any = None,
     ) -> None:
         self.width, self.height, self.fps = int(width), int(height), int(fps)
+        self.ae_roi = ae_roi
         self.warmup = max(0, int(warmup))
         self.align_enabled = align
         self.serial = serial
@@ -128,6 +193,7 @@ class LiveD405Source:
             self.stop()
             raise D405Error(f"get_depth_scale() failed ({exc}); refusing to guess a depth scale") from exc
         self._align = rs.align(rs.stream.color) if self.align_enabled else None
+        roi_record = apply_ae_roi(dev, self.ae_roi, self.width, self.height, self.log) if self.ae_roi else None
 
         for _ in range(self.warmup):
             self._wait()
@@ -155,7 +221,10 @@ class LiveD405Source:
             "extrinsics_depth_to_color": _extrinsics_dict(depth.get_profile(), color.get_profile()),
             "aligned_to": "color" if self.align_enabled else None,
             "warmup_frames": self.warmup,
+            "sensor_options": sensor_options(dev, rs),
         }
+        if roi_record is not None:
+            self.session_info["ae_roi"] = roi_record
         self._pending = frameset
 
     def stop(self) -> None:
@@ -194,7 +263,12 @@ class LiveD405Source:
             depth_frame_number=int(depth.get_frame_number()),
             host_monotonic_ns=time.monotonic_ns(),
             extra={"exposure_us": _frame_metadata_value(color, rs, "actual_exposure"),
-                   "gain": _frame_metadata_value(color, rs, "gain_level")},
+                   "gain": _frame_metadata_value(color, rs, "gain_level"),
+                   # on the D405 the colour image comes off the stereo imagers and the DEPTH sensor's AE drives it:
+                   # its own metadata is the one to trust (2026-11-12 research; colour AE metadata is fixed only on
+                   # FW >= 5.17.3)
+                   "depth_exposure_us": _frame_metadata_value(depth, rs, "actual_exposure"),
+                   "depth_gain": _frame_metadata_value(depth, rs, "gain_level")},
         )
         self._frame_index += 1
         return frame

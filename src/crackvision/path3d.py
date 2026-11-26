@@ -142,10 +142,11 @@ def _lift_and_assemble_polyline(
     capture_tool_z_base: np.ndarray,
     tool_sigma_pos_m: float,
     counters: dict[str, Any],
+    lifter=None,
 ) -> dict[str, Any]:
     dense = polyline_doc["dense"]
     points_rc = [(p["row"], p["col"]) for p in dense]
-    lifted = lift3d.lift_polyline(
+    lifted = (lifter or lift3d.lift_polyline)(
         points_rc, depth, mask, intrinsics, depth_scale, T_base_link_optical, calib, lift_params
     )
 
@@ -284,6 +285,17 @@ def build_case_paths3d(
         waypoint_spacing_m=waypoint_spacing_m,
     )
 
+    # config path3d.lift_method: "annulus" (default, lift3d as accepted) or "band_plane"
+    # (crackvision.crack_path3d: a local RANSAC plane beside the crack; same document, same waypoints)
+    from crackvision import crack_path3d
+    lift_method = crack_path3d.lift_method_from_config(cfg)
+    lifter = None
+    if lift_method == "band_plane":
+        band_params = crack_path3d.BandParams.from_config(cfg)
+
+        def lifter(*a, **kw):  # noqa: E306
+            return crack_path3d.lift_polyline_band(*a, band=band_params, **kw)
+
     counters: dict[str, Any] = {
         "points": 0,
         "valid": 0,
@@ -302,7 +314,7 @@ def build_case_paths3d(
                 **_lift_and_assemble_polyline(
                     comp["main_path"], depth, mask, record.color_intrinsics,
                     record.depth_scale_m_per_unit, T_base_link_optical, calib, lift_params,
-                    waypoint_params, capture_tool_z_base, end_effector.tool_sigma_pos_m, counters,
+                    waypoint_params, capture_tool_z_base, end_effector.tool_sigma_pos_m, counters, lifter,
                 ),
             }
         )
@@ -314,7 +326,7 @@ def build_case_paths3d(
                     **_lift_and_assemble_polyline(
                         branch, depth, mask, record.color_intrinsics,
                         record.depth_scale_m_per_unit, T_base_link_optical, calib, lift_params,
-                        waypoint_params, capture_tool_z_base, end_effector.tool_sigma_pos_m, counters,
+                        waypoint_params, capture_tool_z_base, end_effector.tool_sigma_pos_m, counters, lifter,
                     ),
                 }
             )
@@ -326,7 +338,7 @@ def build_case_paths3d(
             }
         )
 
-    end_effector_sha256_now = kinematics.file_sha256(kinematics.DEFAULT_END_EFFECTOR)
+    end_effector_sha256_now = kinematics.file_sha256(kinematics.end_effector_path())
 
     ineligible_reasons: list[str] = []
     if end_effector.wrist_camera_value_status != "measured":
@@ -404,6 +416,10 @@ def build_case_paths3d(
         "components": components_out,
     }
 
+    if lift_method != "annulus":            # the default document stays byte-identical
+        doc["parameters"]["lift_method"] = lift_method
+        doc["parameters"]["band_plane"] = {k: (list(v) if isinstance(v, tuple) else v)
+                                           for k, v in band_params.__dict__.items()}
     return {"case_id": case_id, "status": "ok", "doc": doc}
 
 

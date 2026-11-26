@@ -20,6 +20,7 @@ with it (1.0), the runs it was fitted on, the residuals and where it is valid. `
 from __future__ import annotations
 
 import hashlib
+import itertools
 import math
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
@@ -355,3 +356,33 @@ def path_bias_profile(run: dict) -> np.ndarray:
         tp = t - t0
         out = np.clip(np.minimum(tp / 1.0, (t1 - t0 - tp) / 1.0), 0.0, 1.0) * path
     return out
+
+
+SAG_BOX_RAD = 0.05            # the runner's gravity_sag_check (demo_move.py GRAV_SAG_RAD) on J2, J3, J4
+
+
+def worst_ff_gravity(Q: np.ndarray, *, model_path: Path | str = DEFAULT_MODEL, sag_rad: float = SAG_BOX_RAD,
+                     ug: "UrdfGravity | None" = None) -> dict:
+    """The runner's --gravity-model pre-check, ahead of time: the fitted model's holding torque on every joint at
+    each pose of Q (N, 6) and at its 26 neighbours {-sag, 0, +sag}^3 on J2..J4 (a sag or lead of that much must not
+    push the feed-forward past FF_CAP, or the runner aborts mid-path; demo_move.gravity_sag_check). Returns
+    {joint: {"nm", "index", "cap", "margin_nm"}} and "over": the joints whose worst value exceeds the cap."""
+    ug = ug or UrdfGravity()
+    doc = load_model(model_path, urdf=ug.path)
+    extra = extra_bodies(doc)
+    gscale = np.array([float((doc.get("scale") or {}).get(n, 1.0)) for n in ARM])   # demo_move GRAV_SCALE with the model
+    Q = np.atleast_2d(np.asarray(Q, dtype=float))
+    deltas = np.array([d for d in itertools.product((-sag_rad, 0.0, sag_rad), repeat=3)])
+    worst = {n: {"nm": 0.0, "index": None} for n in ARM}
+    for d in deltas:
+        QQ = Q.copy()
+        QQ[:, 1:4] += d
+        tau = np.abs(ug.hold_torques(QQ, extra) * gscale)
+        for j, n in enumerate(ARM):
+            k = int(np.argmax(tau[:, j]))
+            if tau[k, j] > worst[n]["nm"]:
+                worst[n] = {"nm": float(tau[k, j]), "index": k}
+    for n in ARM:
+        worst[n] |= {"cap": FF_CAP[n], "margin_nm": round(FF_CAP[n] - worst[n]["nm"], 3)}
+    worst["over"] = [n for n in ARM if worst[n]["nm"] > FF_CAP[n]]
+    return worst

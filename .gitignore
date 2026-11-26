@@ -52,3 +52,10 @@ presentation/sim/*.usda
 # Intermediate PNG frames from render_trajectory_video.py -- deleted after
 # ffmpeg encodes them into trajectory.mp4; never meant to be committed.
 presentation/sim/_video_frames/
+
+# Generated specimens: regenerated from their seed, STLs are about 38 MB each
+specimens/out/
+
+# The crack_01 specimen package is tracked as specimens/crack_01_specimen.zip; this is its extracted copy
+specimens/crack_01/
+

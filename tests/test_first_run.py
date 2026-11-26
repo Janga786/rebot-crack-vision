@@ -722,22 +722,49 @@ def test_crack_pipeline_script_parses_and_dispatches_the_new_commands():
 def test_search_and_scan_exit_with_the_arm_runs_code_even_when_the_capture_succeeded(tmp_path, sub, rrc, crc, want):
     """audit 2 item 5: a failed arm run (runner exit != 0) fails search/scan even when the capture exited 0; the
     "next:" hint only on success. A copy of the script in a stand-in repo: env.sh = the capture, a stub runner."""
+    r = _run_stub_pipeline(tmp_path, sub, rrc, crc, ready=True)
+    assert r.returncode == want, r.stdout + r.stderr
+    assert ("next:" in r.stdout) == (want == 0), r.stdout
+    assert ("the arm run ended with exit" in r.stdout) == (rrc != 0), r.stdout
+    assert (tmp_path / "runner" / "called").exists()
+
+
+STUB_CAPTURE = """#!/usr/bin/env bash
+ready=""
+while [ $# -gt 0 ]; do [ "$1" = "--ready-file" ] && ready="$2"; shift; done
+if [ "{ready}" = "yes" ] && [ -n "$ready" ]; then echo ready > "$ready"; fi
+echo 'search: stub capture'
+exit {crc}
+"""
+
+
+def _run_stub_pipeline(tmp_path, sub, rrc, crc, ready):
     repo, runner = tmp_path / "repo", tmp_path / "runner"
     (repo / "scripts").mkdir(parents=True)
     (repo / "data" / "crack_trace").mkdir(parents=True)
     (runner / "runs").mkdir(parents=True)
     script = repo / "scripts" / "crack_pipeline.sh"
     script.write_text((REPO / "scripts" / "crack_pipeline.sh").read_text())
-    (repo / "env.sh").write_text(f"#!/usr/bin/env bash\necho 'search: stub capture'\nexit {crc}\n")
-    (runner / "run-trajectory.sh").write_text(f"#!/usr/bin/env bash\necho \"stub runner $*\"\nexit {rrc}\n")
+    (repo / "env.sh").write_text(STUB_CAPTURE.format(ready="yes" if ready else "no", crc=crc))
+    (runner / "run-trajectory.sh").write_text(
+        f"#!/usr/bin/env bash\ntouch {runner}/called\necho \"stub runner $*\"\nexit {rrc}\n")
     for f in (repo / "env.sh", runner / "run-trajectory.sh"):
         f.chmod(0o755)
     (repo / "data" / "crack_trace" / ("search.json" if sub == "search" else "scan.json")).write_text("{}")
     env = {k: v for k, v in os.environ.items() if k != "DEMO_EXTRA"} | {"REBOT_RUNNER": str(runner)}
-    r = subprocess.run(["bash", str(script), sub, "case1", "2"], capture_output=True, text=True, env=env, timeout=60)
-    assert r.returncode == want, r.stdout + r.stderr
-    assert ("next:" in r.stdout) == (want == 0), r.stdout
-    assert ("the arm run ended with exit" in r.stdout) == (rrc != 0), r.stdout
+    return subprocess.run(["bash", str(script), sub, "case1", "2"], capture_output=True, text=True, env=env, timeout=60)
+
+
+@pytest.mark.parametrize("sub", ["search", "scan"])
+@pytest.mark.parametrize("crc", [0, 3])
+def test_the_arm_is_not_started_when_the_capture_ends_before_it_is_ready(tmp_path, sub, crc):
+    """2026-11-10 audit: on 2026-10-30 the arm was enabled and swept with no camera behind it. The capture now
+    writes --ready-file once its camera and model are up; without it the runner is never called (exit 3)."""
+    r = _run_stub_pipeline(tmp_path, sub, 0, crc, ready=False)
+    assert r.returncode == 3, r.stdout + r.stderr
+    assert "the arm was NOT started" in r.stderr
+    assert not (tmp_path / "runner" / "called").exists()
+    assert "next:" not in r.stdout
 
 
 def test_cli_parser():

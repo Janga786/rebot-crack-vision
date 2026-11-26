@@ -13,6 +13,16 @@ connected component:
      ridge of the grey image (black-hat response);
   3. accepted = every enabled gate passes; the filtered mask holds only accepted components.
 
+Two later gates (2026-11-05, docs/OVERNIGHT_2026-11-05.md):
+  - text (`text_veto`, on): a straight component whose darkness along its own axis is interrupted like a row of small
+    print is rejected as `text_like` (crackvision.text_veto). Needs the grey image.
+  - groove (`groove_filter`, off by default): with depth, the component's interior is compared with the ring plane:
+    `verified` (lower than the surface by more than the measured depth noise allows), `flat` (a dark line wide
+    enough to resolve, with no groove: print, paint, a shadow), `raised` (higher: a cable, an object) or
+    `unverified_*` (too narrow for the stereo matcher, or no depth inside: flagged `depth_unverified`, kept). On,
+    `flat` -> `no_groove` and `raised` are rejected; with `groove_require_verified` the unverified ones are too.
+    The verdict is in every table whether the filter is on or not.
+
 Fail-safe: a gate whose input is missing (no depth map, no grey image) is skipped and listed in `gates_skipped`,
 never silently passed. With a depth map present, a component without enough valid surface depth around it is
 rejected (`no_surface_depth`, switchable with `require_surface_depth`): the D405 returns no depth closer than 7 cm,
@@ -66,17 +76,32 @@ class FilterParams:
     border_px: int = 24
     burst_vote_frames: int = 3
     burst_vote_min: int = 2
+    # printed text (crackvision.text_veto): a straight component whose darkness is interrupted like a row of print
+    text_veto: bool = True
+    text: Any = None                    # text_veto.TextParams (config section `text_veto:`); None = its defaults
+    # groove (needs depth): is the component lower than the surface around it? Off by default: a crack printed on
+    # paper has no groove. Thresholds come from the measured D405 noise, sigma_z = depth_noise_k_mm_per_m2 * z^2.
+    groove_filter: bool = False
+    groove_require_verified: bool = False   # with groove_filter: also reject what depth could not confirm
+    groove_sigma: float = 3.0               # a groove is at least this many noise sigmas behind the ring plane ...
+    groove_min_mm: float = 1.0              # ... and at least this deep
+    groove_min_dark_width_px: float = 7.0   # a dark line narrower than this may be below the matcher's resolution
+    groove_min_valid_fraction: float = 0.3  # less interior depth than this: unknown, not flat
+    depth_fixed_pattern_fraction: float = 0.46   # of the single-frame sigma that averaging frames does not remove
+                                            # (0.020 px of 0.0436 px: tools/depth_fusion_study.py, saved real frames)
+    depth_noise_k_mm_per_m2: float = 5.46   # measured 2026-11-05 (tools/measure_depth_noise.py, saved real frames)
 
     @classmethod
     def from_config(cls, cfg: Any) -> "FilterParams":
         """`cfg.raw['crack_filter']` (a Config or anything with a `.raw` dict, or a plain dict) over the defaults."""
+        from crackvision.text_veto import TextParams
         raw = cfg if isinstance(cfg, dict) else (getattr(cfg, "raw", {}) or {})
         section = dict(raw.get("crack_filter", {}) or {})
-        known = {f for f in cls.__dataclass_fields__}
+        known = {f for f in cls.__dataclass_fields__} - {"text"}
         kw = {k: v for k, v in section.items() if k in known}
         if "working_range_m" in kw:
             kw["working_range_m"] = tuple(float(v) for v in kw["working_range_m"])
-        return cls(**kw)
+        return cls(text=TextParams.from_config(raw), **kw)
 
 
 def config_flag(cfg: Any, key: str, default: bool) -> bool:
@@ -154,6 +179,26 @@ def _elongation(rr: np.ndarray, cc: np.ndarray) -> float:
     return major / max(minor, 1.0)
 
 
+DOMINANT_MIN_INLIERS = 0.5      # the dominant surface must hold at least half the ring's points
+
+
+def _dominant_plane(pts: np.ndarray, thresh_m: float, c_ls: np.ndarray, n_ls: np.ndarray, row: dict,
+                    seed: int = 0) -> tuple[np.ndarray, np.ndarray]:
+    """(point, unit normal away from the camera) of the surface most of the ring lies on (RANSAC, refitted on its
+    inliers); the least-squares plane when no surface holds DOMINANT_MIN_INLIERS of the points. Records
+    row["groove_plane"]."""
+    from crackvision.crack_path3d import ransac_plane
+    rp = ransac_plane(pts, thresh_m, np.random.default_rng(seed), iters=150) if len(pts) >= 30 else None
+    if rp is None or float(np.mean(rp[2])) < DOMINANT_MIN_INLIERS:
+        row["groove_plane"] = {"method": "least_squares", "inlier_fraction": None if rp is None else round(float(np.mean(rp[2])), 3)}
+        return c_ls, n_ls
+    c, n, _ = _plane_fit(pts[rp[2]])
+    shift = float((c - c_ls) @ n_ls) * 1000.0
+    row["groove_plane"] = {"method": "dominant", "inlier_fraction": round(float(np.mean(rp[2])), 3),
+                           "vs_least_squares_mm": round(shift, 2)}
+    return c, n
+
+
 def _plane_fit(p: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """(centroid, unit normal pointing away from the camera, residuals along it) of a least-squares plane."""
     c = p.mean(axis=0)
@@ -226,6 +271,55 @@ class FilterResult:
         return self.labels == int(cid)
 
 
+REFINE_MIN_COVER = 0.8   # a refined outline replaces an accepted crack only if it is ONE piece along >= 80 % of it
+
+
+def refine_accepted(res: "FilterResult", prob_refine: np.ndarray, params: "FilterParams | None" = None,
+                    guard_px: int = 3) -> "FilterResult":
+    """The same decisions with a better outline.
+
+    `res` is the gate's result on the usual probability map; `prob_refine` is a second map of the same frame that
+    outlines thin cracks better (LivePredictor.predict_probs_multiscale: thinner, and longer along the crack). The
+    accepted mask becomes the components of prob_refine's hysteresis mask that overlap an accepted component,
+    never entering a rejected component or `guard_px` around it. What was accepted stays accepted and what was
+    rejected stays rejected: every gate measured the original map, so no threshold is re-tuned. An accepted
+    component without a counterpart in prob_refine keeps its original outline. `components` and `labels` are
+    unchanged; `summary["refined"]` records the pixel counts."""
+    import dataclasses
+    P = params or FilterParams()
+    accepted = np.asarray(res.accepted_mask, bool)
+    if not accepted.any():
+        return res
+    cand2 = hysteresis_mask(np.asarray(prob_refine, np.float32), P.seed_p, P.grow_p)
+    rejected = np.asarray(res.candidate, bool) & ~accepted
+    if rejected.any():
+        cand2 &= ~ndimage.binary_dilation(rejected, iterations=max(int(guard_px), 0) or 1)
+    from skimage.morphology import skeletonize
+    lab, _ = ndimage.label(cand2, structure=np.ones((3, 3), int))
+    refined = np.zeros_like(accepted)
+    kept: dict[str, int] = {}
+    for c in res.accepted:
+        m = res.labels == c["id"]
+        ids = np.unique(lab[m & cand2])
+        ids = ids[ids > 0]
+        why = "none" if len(ids) == 0 else ("split" if len(ids) > 1 else None)   # no counterpart / split in two+
+        if why is None:
+            piece = lab == ids[0]
+            # 2026-11-12 review: a refined outline covering only part of the crack would be traced as the crack
+            sk = skeletonize(m)
+            cover = float((sk & ndimage.binary_dilation(piece, iterations=3)).sum()) / max(int(sk.sum()), 1)
+            if cover >= REFINE_MIN_COVER:
+                refined |= piece
+                continue
+            why = "partial"                  # one piece, but along less than REFINE_MIN_COVER of the crack
+        refined |= m                         # keep the gate's own outline
+        kept[why] = kept.get(why, 0) + 1
+    summary = {**res.summary, "refined": {"accepted_px_before": int(accepted.sum()), "accepted_px_after": int(refined.sum()),
+                                          "components_kept_as_they_were": int(sum(kept.values())),
+                                          "kept_because": kept}}
+    return dataclasses.replace(res, accepted_mask=refined, summary=summary)
+
+
 def _r(x: float | None, nd: int = 3) -> float | None:
     if x is None or not np.isfinite(x):
         return None
@@ -234,8 +328,12 @@ def _r(x: float | None, nd: int = 3) -> float | None:
 
 def analyse(prob: np.ndarray, params: FilterParams | None = None, *, gray: np.ndarray | None = None,
             depth_u16: np.ndarray | None = None, depth_scale: float | None = None, intrinsics: dict | None = None,
-            vote_mask: np.ndarray | None = None) -> FilterResult:
-    """Score every component of the hysteresis mask of `prob` (crack-class softmax, (H, W) in [0, 1])."""
+            vote_mask: np.ndarray | None = None, depth_frames: int = 1) -> FilterResult:
+    """Score every component of the hysteresis mask of `prob` (crack-class softmax, (H, W) in [0, 1]).
+
+    depth_frames: how many frames `depth_u16` is the fused mean of (crackvision.depth_fusion.fuse_burst; 1 = a
+    plain frame). Only the groove test's noise threshold uses it: the frame-to-frame part of the depth noise
+    falls as 1/sqrt(n), the fixed part (`depth_fixed_pattern_fraction` of the single-frame sigma) does not."""
     from skimage.morphology import skeletonize
     P = params or FilterParams()
     prob = np.asarray(prob, np.float32)
@@ -256,6 +354,13 @@ def analyse(prob: np.ndarray, params: FilterParams | None = None, *, gray: np.nd
     if not have_gray:
         skipped += ["ridge"]
     depth_m = np.asarray(depth_u16, np.float64) * float(depth_scale) if have_depth else None
+    from crackvision import text_veto
+    TP = P.text or text_veto.TextParams()
+    text_mask = text_veto.find_text_lines(gray, TP)[1] if (have_gray and P.text_veto and TP.regions) else None
+    if not have_gray:
+        skipped += ["text"]
+    if not have_depth:
+        skipped += ["groove"]
     pad = max(P.annulus_outer_px, 1) + 2
     rows: list[dict] = []
     slices = ndimage.find_objects(labels)
@@ -291,8 +396,10 @@ def analyse(prob: np.ndarray, params: FilterParams | None = None, *, gray: np.nd
             "tortuosity": _r(tort), "width_cv": _r(width_cv), "touches_border": touches,
             "depth_m": None, "mm_per_px": None, "length_mm": None, "width_mm": None, "annulus_px": 0,
             "plane_rms_mm": None, "surface_tilt_deg": None, "interior_offset_mm": None, "depth_step": None, "ridge_fraction": None,
+            "text_profile": None, "groove": None,
         }
         reasons: list[str] = []
+        groove_raw = None                   # (offsets mm behind the ring plane, valid fraction, threshold mm)
         if row["mean_p"] < P.min_mean_p:
             reasons.append("low_confidence")
         if skel_len < P.min_length_px:
@@ -327,10 +434,22 @@ def analyse(prob: np.ndarray, params: FilterParams | None = None, *, gray: np.nd
                     row["surface_tilt_deg"] = round(tilt, 1)
                     iz = dm[rr, cc]
                     okz = iz > 0
+                    nfac = math.sqrt(1.0 / max(int(depth_frames), 1) + P.depth_fixed_pattern_fraction ** 2) \
+                        if depth_frames and depth_frames > 1 else 1.0
+                    thr_mm = max(P.groove_sigma * P.depth_noise_k_mm_per_m2 * zmed * zmed * nfac, P.groove_min_mm)
+                    groove_raw = (None, float(okz.mean()), thr_mm)
                     if okz.sum() >= P.min_interior_px:
                         ip = _backproject(rr[okz] + r0, cc[okz] + c0, iz[okz], intrinsics)
-                        off = float(np.median((ip - c_pl) @ n_pl)) * 1000.0
-                        row["interior_offset_mm"] = round(off, 2)
+                        off = float(np.median(((ip - c_pl) @ n_pl) * 1000.0))   # vs the least-squares ring plane
+                        row["interior_offset_mm"] = round(off, 2)               # (the depth-step test, unchanged)
+                        # the groove is measured against the ring's DOMINANT surface (2026-11-12): crack_01's main
+                        # crack starts at the plate's edge, the ring there reaches the table 15 mm below, and the
+                        # least-squares plane sank under the plate top: two real 11-11 views of the crack were
+                        # rejected as 'raised'
+                        c_g, n_g = _dominant_plane(pts, max(3.0 * P.depth_noise_k_mm_per_m2 * zmed * zmed, 1.0) * 1e-3,
+                                                   c_pl, n_pl, row)
+                        behind_mm = ((ip - c_g) @ n_g) * 1000.0               # + = farther than the surface
+                        groove_raw = (behind_mm, float(okz.mean()), thr_mm)
                     # a ring straddling two surfaces: a large residual, or (a straight edge between two parallel
                     # strips fits a plane exactly) a plane seen almost edge-on
                     step = (rms > P.max_plane_rms_mm or tilt > P.max_surface_tilt_deg
@@ -362,7 +481,51 @@ def analyse(prob: np.ndarray, params: FilterParams | None = None, *, gray: np.nd
             row["flank_asymmetry"] = _r(asym)
             if P.max_flank_asymmetry is not None and asym is not None and asym > P.max_flank_asymmetry:
                 reasons.append("one_sided_edge")
+            # printed text: straight, and dark-light-dark along its own axis at letter and word spacing
+            prof = text_veto.axis_profile(gray, comp, r0, c0, TP.profile_min_contrast)
+            overlap = float(text_mask[r0:r1, c0:c1][comp].mean()) if text_mask is not None else None
+            row["text_profile"] = None if prof is None else (prof | ({"row_overlap": round(overlap, 3)} if overlap is not None else {}))
+            if P.text_veto and text_veto.is_text_like(prof, overlap, TP):
+                reasons.append("text_like")
         flags: list[str] = []
+        if groove_raw is not None:
+            behind_mm, valid_frac, thr_mm = groove_raw
+            dark_w = None
+            if have_gray:                   # the width of the dark line itself: the model's mask is fatter than it
+                g = np.asarray(gray[r0:r1, c0:c1], np.float32)
+                dist_c = ndimage.distance_transform_cdt(~comp, metric="taxicab")
+                ring_g = (dist_c >= 2) & (dist_c <= 2 + max(4, int(math.ceil(width_px))))
+                if ring_g.any():
+                    mid = 0.5 * (float(np.percentile(g[comp], 15)) + float(np.percentile(g[ring_g], 75)))
+                    dark_w = float((comp & (g < mid)).sum()) / skel_len
+            if behind_mm is None or valid_frac < P.groove_min_valid_fraction:
+                verdict, stats = "unverified_no_depth", {}
+            else:
+                med, p75, p90, p25, p10 = (float(np.percentile(behind_mm, q)) for q in (50, 75, 90, 25, 10))
+                stats = {"median_mm": round(med, 2), "p75_mm": round(p75, 2), "p90_mm": round(p90, 2),
+                         "p10_mm": round(p10, 2)}
+                # the model's mask is wider than the groove, so the median may sit on the surface: a quarter of
+                # the interior beyond the threshold with a tenth beyond twice it also counts. A tenth alone does
+                # not (flat print on 2026-10-30 had a 2.7 mm tail at a 1.2 mm threshold).
+                if med >= thr_mm or (p75 >= thr_mm and p90 >= 2.0 * thr_mm):
+                    verdict = "verified"
+                elif med <= -thr_mm or (p25 <= -thr_mm and p10 <= -2.0 * thr_mm):
+                    verdict = "raised"
+                elif dark_w is not None and dark_w >= P.groove_min_dark_width_px:
+                    verdict = "flat"
+                else:                       # narrow, or its width unknown (no grey image): cannot say, so keep
+                    verdict = "unverified_narrow"
+            row["groove"] = {"verdict": verdict, **stats, "valid_fraction": round(valid_frac, 3),
+                             "threshold_mm": round(thr_mm, 2), "dark_width_px": _r(dark_w, 2)}
+            if verdict.startswith("unverified"):
+                flags.append("depth_unverified")
+            if P.groove_filter:
+                if verdict == "flat":
+                    reasons.append("no_groove")
+                elif verdict == "raised":
+                    reasons.append("raised")
+                elif verdict.startswith("unverified") and P.groove_require_verified:
+                    reasons.append("groove_unverified")
         if touches:
             flags.append("touches_border")
         if (tort is not None and tort <= P.joint_max_tortuosity and width_cv is not None
@@ -398,6 +561,8 @@ def to_doc(result: FilterResult, params: FilterParams, *, case_id: str | None = 
     """The JSON document written next to a case (schema crackvision.crack_components/1)."""
     p = asdict(params)
     p["working_range_m"] = list(p["working_range_m"])
+    if isinstance(p.get("text"), dict) and "fill_range" in p["text"]:
+        p["text"]["fill_range"] = list(p["text"]["fill_range"])
     return {"schema": SCHEMA, "case_id": case_id, "params": p, "summary": result.summary,
             "best_id": result.summary.get("best_id"), "components": result.components, **(extra or {})}
 
@@ -457,6 +622,10 @@ def describe(c: dict) -> str:
         parts.append(f"z {100 * c['depth_m']:.0f} cm")
     if "joint_like" in c.get("flags", []):
         parts.append("JOINT?")
+    g = c.get("groove")
+    if g:
+        parts.append({"verified": f"groove {g.get('p90_mm', 0):.1f} mm", "flat": "no groove", "raised": "RAISED",
+                      "unverified_narrow": "groove ? (narrow)", "unverified_no_depth": "groove ? (no depth)"}[g["verdict"]])
     if not c["accepted"]:
         parts.append("rejected: " + ",".join(c["reject_reasons"]))
     return " ".join(parts)

@@ -16,7 +16,7 @@ files the crack pipeline needs and the capture in between (scripts/crack_pipelin
              normal case (RGB + aligned depth under data/camera/<case>/), the §9 capture record with the measured
              joint angles, then segment + paths (the accepted operator_segment_paths stages) and the overlays.
   plan       path3d (crack pixels -> base_link surface points) -> the trace: the tool tip follows each crack at
-             --hover-m above the surface (raised automatically to keep gripper_link above arm_guard's 0.12 m
+             --hover-m above the surface (raised automatically to keep gripper_link above arm_guard's gripper_link
              floor and above 3 sigma of the calibration uncertainty), pointing into the surface (tilted up to
              --max-tilt-deg where the wrist cannot point straight down). Writes the trajectory, a report, and a
              preview: the planned path drawn back into the camera image over the crack.
@@ -44,7 +44,7 @@ import sys
 import time
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -271,12 +271,62 @@ def locate_crack(mask: np.ndarray, depth_u16: np.ndarray, depth_scale: float, in
             "extent_base_m": round(float(np.linalg.norm(ext[1] - ext[0])), 3)}
 
 
+def open_live_camera(cfg: Config, args: argparse.Namespace, log: logging.Logger):
+    """The live D405 behind crackvision.resilient_camera.ResilientCamera: a cable that falls out (2026-10-30, twice)
+    is a logged dropout and a reconnect, not the end of the capture. Returns the entered camera, or None when no
+    camera could be opened at all (the reason is logged)."""
+    from crackvision import camera_pipeline as cp
+    from crackvision.resilient_camera import ResilientCamera
+
+    def on_event(doc: dict) -> None:
+        if doc.get("event") in ("dropout", "reconnected", "usb2_warning"):
+            log.warning("camera %s: %s", doc.get("event"), {k: v for k, v in doc.items() if k not in ("event",)})
+
+    if getattr(args, "replay", None):
+        open_fn = lambda: cp.open_camera(cfg, args, log)          # noqa: E731
+    else:
+        # 2026-11-12: the live source under ResilientCamera must be the BOUNDED one (one 2 s frame wait): the plain
+        # LiveD405Source waits 3 x 5 s per frame, so a cable dropout stalled a stop for 15 s+ and ran past
+        # read_burst's deadline and smooth_run.look()'s retries (capture_session / handeye_capture already did this)
+        from crackvision.resilient_camera import d405_opener
+        width, height, fps, warmup = cp._stream_args(cfg, args)
+        open_fn = d405_opener(width, height, fps, warmup=warmup, serial=getattr(args, "serial", None), logger=log,
+                              frame_timeout_s=2.0, ae_roi=(cfg.realsense or {}).get("ae_roi"))
+    cam = ResilientCamera(open_fn, log=log, on_event=on_event).__enter__()
+    if not cam.connected:
+        log.error("camera: %s", cam.last_error or "the D405 could not be opened")
+        cam.close()
+        return None
+    return cam
+
+
+def read_burst(cam, n: int, timeout_s: float | None = None) -> list:
+    """Up to n frames from a ResilientCamera within timeout_s (default 4 s + 0.2 s per frame). Fewer than n = the
+    camera dropped out and did not come back in time; never raises for a camera failure."""
+    t_end = time.monotonic() + (timeout_s if timeout_s is not None else 4.0 + 0.2 * n)
+    frames: list = []
+    while len(frames) < n and time.monotonic() < t_end and not cam.closed:
+        f = cam.read(timeout_s=1.0)
+        if f is not None:
+            frames.append(f)
+    return frames
+
+
+def mark_ready(args: argparse.Namespace, what: str) -> None:
+    """--ready-file: tell the caller (scripts/crack_pipeline.sh) that the camera and the model are up, so that the
+    arm is not started for a capture that cannot happen."""
+    path = getattr(args, "ready_file", None)
+    if path:
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        Path(path).write_text(json.dumps({"ready": what, "wall_time_ns": time.time_ns()}) + "\n")
+
+
 def _stop_source(args, cam, stop_index: int):
     """Frames for one stop: the live camera, or (testing) the stop's own rendered recording."""
     if getattr(args, "replay", None):
         from crackvision.camera_pipeline import _ReplayCamera
         return _ReplayCamera(Path(args.replay) / f"stop_{stop_index:02d}").frames(args.burst)
-    return cam.frames(args.burst)
+    return read_burst(cam, args.burst)
 
 
 def cmd_search_capture(cfg: Config, args: argparse.Namespace, log: logging.Logger) -> int:
@@ -288,18 +338,16 @@ def cmd_search_capture(cfg: Config, args: argparse.Namespace, log: logging.Logge
     if args.dry_run:
         log.info("dry-run: would search %d stops into %s", len(stops), out)
         return EXIT_OK
-    from crackvision import camera_pipeline as cp
-    from crackvision.d405_live import D405Error
     from crackvision.live_predictor import LivePredictor
     from crackvision.recording import _write_depth_png
+    (out / "search_result.json").unlink(missing_ok=True)       # never leave an earlier run's result to be planned from
     cam_ctx = cam = None
+    live_info = None
     if not args.replay:
-        try:
-            cam_ctx = cp.open_camera(cfg, args, log)
-            cam = cam_ctx.__enter__()
-        except D405Error as exc:
-            log.error("camera: %s", exc)
+        cam_ctx = cam = open_live_camera(cfg, args, log)
+        if cam is None:
             return EXIT_PRECONDITION
+        live_info = cam.session_info
     from crackvision import crack_filter as cf
     use_filter = filter_enabled(cfg, args)
     params = cf.FilterParams.from_config(cfg)
@@ -309,26 +357,43 @@ def cmd_search_capture(cfg: Config, args: argparse.Namespace, log: logging.Logge
     ik = ArmIK()
     _, T_opt = camera_frames(kinematics.load_end_effector())
     results = []
+    skipped: list[dict] = []
+    mark_ready(args, "search-capture")
     try:
-        for st in stops:
+        for k_stop, st in enumerate(stops):
             q_stop = np.array(st["q_rad"])
             log.info("stop %d/%d: waiting for the arm", st["index"] + 1, len(stops))
             try:
                 wait_settled(Path(args.state_file), q_stop, args.timeout_s, tol_rad=0.05, hold_s=0.5, log=None,
-                             not_before_ns=t_start_ns)
+                             not_before_ns=t_start_ns, later=[np.array(x["q_rad"]) for x in stops[k_stop + 1:]],
+                             start_wait_s=None if args.replay else START_WAIT_S)
+            except StopPassed as exc:
+                log.error("stop %d skipped: %s", st["index"], exc)
+                skipped.append({"stop": st["index"], "why": str(exc)})
+                continue
             except TimeoutError as exc:
                 log.error("stop %d skipped: %s", st["index"], exc)
+                skipped.append({"stop": st["index"], "why": str(exc)})
                 if "left the scan pose" in str(exc):
+                    skipped += [{"stop": x["index"], "why": "the run ended before this stop"} for x in stops[k_stop + 1:]]
                     break
                 continue
             s0 = read_state(Path(args.state_file), t_start_ns)
             frames = list(_stop_source(args, cam, st["index"]))
             s1 = read_state(Path(args.state_file), t_start_ns)
+            if cam is not None and len(frames) < args.burst:
+                log.error("stop %d skipped: the camera dropped out (%d of %d frames; %s)", st["index"], len(frames),
+                          args.burst, cam.last_error)
+                skipped.append({"stop": st["index"], "why": "camera dropout"})
+                continue
             if not frames or s0 is None or s1 is None or not settled([s0, s1], q_stop, 0.05, 0.05):
                 log.error("stop %d skipped: the arm moved during the capture", st["index"])
+                skipped.append({"stop": st["index"], "why": "the arm moved during the capture"})
                 continue
             tail = frames[len(frames) // 2:]
-            info = cam.session_info if cam is not None else json.loads((Path(args.replay) / "stop_00" / "session.json").read_text())
+            if cam is not None:
+                live_info = cam.session_info or live_info      # read again after a reconnect
+            info = live_info if cam is not None else json.loads((Path(args.replay) / "stop_00" / "session.json").read_text())
             T = ik.fk_frame(s1["positions_rad"], T_opt)
             tag = f"stop_{st['index']:02d}"
             ds, intr = float(info["depth_scale_m_per_unit"]), info["color_intrinsics"]
@@ -381,13 +446,15 @@ def cmd_search_capture(cfg: Config, args: argparse.Namespace, log: logging.Logge
                   + (" (touches the image edge)" if loc and loc["touches_border"] else ""))
     finally:
         if cam_ctx is not None:
-            cam_ctx.__exit__(None, None, None)
+            cam_ctx.close()
     ok = [r for r in results if r["located"]]
     rank = ((lambda r: (not r["located"]["touches_border"], r["located"]["score"])) if use_filter else
             (lambda r: (not r["located"]["touches_border"], r["located"]["crack_px"])))
     best = max(ok, key=rank, default=None)
     res = {"schema": SEARCH_SCHEMA, "case": case, "stops_planned": len(stops), "stops_done": len(results),
-           "found": best is not None, "results": [{k: v for k, v in r.items() if k != "state"} for r in results]}
+           "found": best is not None, "partial": len(results) < len(stops), "skipped": skipped,
+           "camera_dropouts": (list(cam.dropouts) if cam is not None else []),
+           "results": [{k: v for k, v in r.items() if k != "state"} for r in results]}
     if best:
         res |= {"best_stop": best["stop"], "target_base_m": best["located"]["target_base_m"],
                 "normal_base": [0.0, 0.0, 1.0], "crack_px": best["located"]["crack_px"],
@@ -400,7 +467,10 @@ def cmd_search_capture(cfg: Config, args: argparse.Namespace, log: logging.Logge
                          "surface depth around it and the measured pose; stops ranked by that component's score"
                          if use_filter else "target = crack centroid lifted with the surface depth around it and the "
                          "measured pose") + "; the surface is assumed horizontal (table)"}
-    (out / "search_result.json").write_text(json.dumps(res, indent=2) + "\n")
+    (out / "search_result.json").write_text(json.dumps(res, indent=2, default=str) + "\n")
+    if skipped:
+        print(f"search: WARNING only {len(results)} of {len(stops)} stops were captured ("
+              + "; ".join(f"stop {x['stop']}: {x['why']}" for x in skipped) + ")")
     if not best:
         print(f"search: no crack found at {len(results)}/{len(stops)} stops")
         return EXIT_PRECONDITION
@@ -433,13 +503,43 @@ def read_state(path: Path, not_before_ns: int | None = None) -> dict | None:
     return d
 
 
+REF_TOL_RAD = 0.01
+"""The runner's reference rests on a stop when it is this close to the planned pose (it is written to 1e-6)."""
+SAG_TOL_RAD = 0.12
+"""How far the MEASURED pose may be from the planned one while the reference rests on it. On 2026-10-30 J2 rested
+43.0 and 80.6 mrad under two search stops (gravity sag) and the old 40-50 mrad limits skipped the stop; the runner
+itself aborts a run at 100 mrad of tracking error, so this limit never refuses what the runner allows. The pose
+used for the geometry is the measured one, so the sag costs nothing in accuracy."""
+START_WAIT_S = 1800.0
+"""wait_settled: how long the run may take to START (model load, the operator's Enter at the fold) before the
+per-pose timeout begins to count."""
+FLUSH_FRAMES = 5
+"""Live frames thrown away after the arm has settled and before the burst: the source hands out the frame it took
+when the camera was opened first, and the camera's queue may hold frames from the move."""
+
+
+class StopPassed(TimeoutError):
+    """wait_settled: the arm is already resting at a later stop; this one was missed."""
+
+
+def at_pose(s: dict, q_scan: np.ndarray, tol_rad: float) -> bool:
+    """Is this state "at" the planned pose? With the runner's reference in the state (rebot.arm_state/1 `ref_rad`):
+    the reference rests on the pose and the measured joints are within SAG_TOL_RAD of it. Without it (an older
+    runner): the measured joints within tol_rad."""
+    q = np.array(s["positions_rad"])
+    ref = s.get("ref_rad")
+    if ref is not None and len(ref) == len(q_scan):
+        return bool(np.abs(np.array(ref) - q_scan).max() <= REF_TOL_RAD
+                    and np.abs(q - q_scan).max() <= max(tol_rad, SAG_TOL_RAD))
+    return bool(np.abs(q - q_scan).max() <= tol_rad)
+
+
 def settled(states: list[dict], q_scan: np.ndarray, tol_rad: float, vel_tol: float) -> bool:
-    """The last states all sit at the scan pose, inside the dwell, and do not move."""
+    """The last states all sit at the scan pose (see at_pose), inside the dwell, and do not move."""
     if not states:
         return False
     for s in states:
-        q = np.array(s["positions_rad"])
-        if s.get("segment_kind") != "trajectory" or np.abs(q - q_scan).max() > tol_rad:
+        if s.get("segment_kind") != "trajectory" or not at_pose(s, q_scan, tol_rad):
             return False
         if np.abs(np.array(s["velocity_rad_s"])).max() > vel_tol:
             return False
@@ -449,10 +549,14 @@ def settled(states: list[dict], q_scan: np.ndarray, tol_rad: float, vel_tol: flo
 
 def wait_settled(state_file: Path, q_scan: np.ndarray, timeout_s: float, *, tol_rad: float = 0.04,
                  vel_tol: float = 0.05, hold_s: float = 0.6, poll_s: float = 0.05, log=None,
-                 not_before_ns: int | None = None) -> dict:
+                 not_before_ns: int | None = None, later: list[np.ndarray] | None = None,
+                 start_wait_s: float | None = None) -> dict:
     """Poll the runner's state file until the arm has rested at q_scan for hold_s. Returns the last state.
-    States older than not_before_ns (see read_state) are ignored."""
-    t_end = time.monotonic() + timeout_s
+    States older than not_before_ns (see read_state) are ignored. With start_wait_s, timeout_s counts from the
+    moment the run is seen moving and the run may take start_wait_s to start (the operator's Enter at the fold). later: the poses of the stops after this one; if the reference rests on
+    one of them the arm has passed this stop and StopPassed is raised at once instead of waiting for the end."""
+    t_end = time.monotonic() + (timeout_s if start_wait_s is None else max(timeout_s, start_wait_s))
+    started = start_wait_s is None
     window: list[dict] = []
     last_wall = None
     said = None
@@ -460,6 +564,9 @@ def wait_settled(state_file: Path, q_scan: np.ndarray, timeout_s: float, *, tol_
         s = read_state(state_file, not_before_ns)
         if s is not None and s["wall_time_ns"] != last_wall:
             last_wall = s["wall_time_ns"]
+            if not started and s.get("segment_kind") in ("approach", "trajectory", "return"):
+                started = True
+                t_end = time.monotonic() + timeout_s
             window = [w for w in window + [s] if s["wall_time_ns"] - w["wall_time_ns"] <= hold_s * 1e9]
             phase = f"{s['mode']}/{s.get('segment_kind')}"
             if log and phase != said:
@@ -470,6 +577,10 @@ def wait_settled(state_file: Path, q_scan: np.ndarray, timeout_s: float, *, tol_
                 return s
             if s["mode"] in ("final_hold", "park", "guard_hold") or s.get("segment_kind") == "return":
                 raise TimeoutError(f"the arm left the scan pose without settling there (now {phase})")
+            ref = s.get("ref_rad")
+            if later and ref is not None and s.get("segment_kind") == "trajectory":
+                if any(len(ref) == len(q) and np.abs(np.array(ref) - q).max() <= REF_TOL_RAD for q in later):
+                    raise StopPassed("the arm is already at a later stop: this one was passed without settling")
         time.sleep(poll_s)
     raise TimeoutError(f"the arm did not settle at the scan pose within {timeout_s:.0f} s (state file {state_file})")
 
@@ -504,7 +615,7 @@ def write_case(cfg: Config, case_id: str, frame, info: dict, state: dict, captur
         joint_names=list(state["joint_names"]), positions_rad=list(state["positions_rad"]),
         robot_stamp_ns=int(state["wall_time_ns"]), robot_stamp_source="demo_move_state_file",
         kinematic_model_path=(urdf.relative_to(cfg.root).as_posix() if urdf.is_relative_to(cfg.root) else str(urdf)),
-        kinematic_model_sha256=kinematics.file_sha256(urdf), end_effector_path="config/robot/end_effector.yaml",
+        kinematic_model_sha256=kinematics.file_sha256(urdf), end_effector_path=_end_effector_rel(cfg.root),
         end_effector_sha256=ee.sha256, wrist_camera_value_status=ee.wrist_camera_value_status,
         tool_value_status=ee.tool_value_status, optical_xyz_m=list(kinematics.NOMINAL_T_CAMERA_LINK_CAMERA_COLOR_OPTICAL_FRAME_XYZ),
         optical_quat_xyzw=list(quat), optical_source="nominal_d405")
@@ -513,6 +624,12 @@ def write_case(cfg: Config, case_id: str, frame, info: dict, state: dict, captur
         {"case_id": case_id, "state": state, "capture_stamp_ns": int(capture_ns), "source_kind": source_kind,
          "source_ref": source_ref, "image": src.relative_to(cfg.root).as_posix()}, indent=2) + "\n")
     return src
+
+
+def _end_effector_rel(root: Path) -> str:
+    """The end-effector file in force, as the capture record names it (repo-relative when it is inside the repo)."""
+    p = kinematics.end_effector_path()
+    return p.relative_to(root).as_posix() if p.is_relative_to(root) else str(p)
 
 
 def run_perception(cfg: Config, case_id: str, src: Path, quiet: bool = True) -> int:
@@ -548,35 +665,69 @@ def cmd_capture(cfg: Config, args: argparse.Namespace, log: logging.Logger) -> i
         from crackvision.live_predictor import LivePredictor
         predictor = LivePredictor(cfg, tta=args.tta or cf.config_flag(cfg, "tta", False))
         warm_up(cfg, predictor, True)
-    try:
-        cam_ctx = cp.open_camera(cfg, args, log)
-        cam = cam_ctx.__enter__()          # open (and warm up) the camera before the arm arrives
-    except D405Error as exc:
-        log.error("camera: %s", exc)
-        return EXIT_PRECONDITION
+    live = not getattr(args, "replay", None)
+    if live:                               # open (and warm up) the camera before the arm arrives
+        cam = open_live_camera(cfg, args, log)
+        if cam is None:
+            return EXIT_PRECONDITION
+        close = cam.close
+    else:
+        try:
+            cam_ctx = cp.open_camera(cfg, args, log)
+            cam = cam_ctx.__enter__()
+        except D405Error as exc:
+            log.error("camera: %s", exc)
+            return EXIT_PRECONDITION
+        close = lambda: cam_ctx.__exit__(None, None, None)      # noqa: E731
+    info = cam.session_info
+    mark_ready(args, "capture")
     try:
         log.info("waiting for the arm to settle at the scan pose (state file %s)", args.state_file)
         try:
-            wait_settled(Path(args.state_file), q_scan, args.timeout_s, log=log, not_before_ns=t_start_ns)
+            wait_settled(Path(args.state_file), q_scan, args.timeout_s, log=log, not_before_ns=t_start_ns,
+                         start_wait_s=START_WAIT_S if live else None)
         except TimeoutError as exc:
             log.error("%s", exc)
             return EXIT_RUNTIME
-        info = cam.session_info
-        states, frames = [], []
-        for f in cam.frames(args.burst):
-            frames.append(f)
-            s = read_state(Path(args.state_file), t_start_ns)
-            if s is not None:
-                states.append(s)
-        after = read_state(Path(args.state_file), t_start_ns)
-        states += [after] if after else []
+        states, frames, problem = [], [], "no attempt"
+        for attempt in range(3 if live else 1):        # the scan pose is held for many seconds: a dropout or a
+            states, frames = [], []                    # twitch during one burst is not the end of the scan
+            if live:
+                read_burst(cam, FLUSH_FRAMES)          # frames from before the arm arrived (see FLUSH_FRAMES)
+                t_end = time.monotonic() + 4.0 + 0.2 * args.burst
+                while len(frames) < args.burst and time.monotonic() < t_end:
+                    f = cam.read(timeout_s=1.0)
+                    if f is None:
+                        continue
+                    frames.append(f)
+                    s = read_state(Path(args.state_file), t_start_ns)
+                    if s is not None:
+                        states.append(s)
+                info = cam.session_info or info
+            else:
+                for f in cam.frames(args.burst):
+                    frames.append(f)
+                    s = read_state(Path(args.state_file), t_start_ns)
+                    if s is not None:
+                        states.append(s)
+            after = read_state(Path(args.state_file), t_start_ns)
+            states += [after] if after else []
+            if live and len(frames) < args.burst:
+                problem = f"the camera dropped out during the burst ({len(frames)} of {args.burst} frames; {cam.last_error})"
+            elif not frames or not states:
+                problem = f"no frames ({len(frames)}) or no arm states ({len(states)}) during the burst"
+            elif not settled(states, q_scan, 0.04, 0.05):
+                problem = "the arm moved during the burst (or left the scan pose)"
+            else:
+                problem = ""
+                break
+            log.warning("burst %d: %s", attempt + 1, problem)
+            if after is not None and not at_pose(after, q_scan, 0.04):
+                break                                  # the arm has left: no point in trying again
     finally:
-        cam_ctx.__exit__(None, None, None)
-    if not frames or not states:
-        log.error("no frames (%d) or no arm states (%d) during the burst", len(frames), len(states))
-        return EXIT_RUNTIME
-    if not settled(states, q_scan, 0.04, 0.05):
-        log.error("the arm moved during the burst (or left the scan pose): not using this capture")
+        close()
+    if problem:
+        log.error("%s: not using this capture", problem)
         return EXIT_RUNTIME
     scores = [sharpness(f.color_rgb) for f in frames]
     frame = frames[int(np.argmax(scores))]
@@ -592,7 +743,9 @@ def cmd_capture(cfg: Config, args: argparse.Namespace, log: logging.Logger) -> i
     print(f"captured case {case_id}: frame {int(np.argmax(scores)) + 1}/{len(frames)} (sharpest), arm at "
           f"{np.round(state['positions_rad'], 3).tolist()} (scan pose {np.round(q_scan, 3).tolist()})")
     if use_filter:
-        k, prob, res, binfo = cp.filter_burst(predictor, frames, scores, info, params)
+        from crackvision.live_predictor import refine_scales_from_config
+        k, prob, res, binfo = cp.filter_burst(predictor, frames, scores, info, params,
+                                              refine_scales=refine_scales_from_config(cfg))
         rc = cp.filtered_perception(cfg, case_id, src, res, prob, params, quiet=args.quiet,
                                     extra={"source": "crack_trace capture", "burst": binfo,
                                            "frame_index": int(frames[k].frame_index)})
@@ -665,6 +818,30 @@ def _plane_fit(p: np.ndarray, up_hint: np.ndarray) -> tuple[np.ndarray, np.ndarr
     return c, n, rms
 
 
+# When the plate plane fitted through the crack points alone is ill-determined (2026-11-18 audit P2): a nearly straight
+# crack has almost no spread across its own line, so out-of-plane depth noise tilts the fitted normal about the crack's
+# axis (the auditor's 12 synthetic 100 mm cracks: 2.4-23 deg, fingertip 2-20 mm sideways and below the hover). Then
+# the plane's normal is the mean depth-surface normal of the waypoints (its offset still from the crack points).
+# Both gates must hold. From the data (docs/perception/TRACE_TRACKER.md, "Plate plane"):
+#   s2/s1 (spread across / along the crack) < PLANE_FIT_THIN: every recorded REAL segment in data/paths3d has
+#     >= 0.0894 (print02 main); the synthetic straight cracks <= 0.064. 0.075 ~ their geometric middle.
+#   s3/s2 (out-of-plane scatter / spread across) > PLANE_FIT_NOISY: atan(s3/s2) is the tilt the scatter can give the
+#     normal about the crack axis, i.e. h * s3/s2 of fingertip offset at hover h (0.02 -> 0.9 mm at 45 mm). Every
+#     recorded segment thinner than 0.075 (the rendered smoothsim / demo plates) has <= 0.0022; the synthetic
+#     cracks >= 0.186. 0.02 ~ their geometric middle.
+# So every recorded case plans bit-identically to before (no recorded segment passes both gates).
+PLANE_FIT_THIN = 0.075
+PLANE_FIT_NOISY = 0.02
+
+
+def _plane_conditioning(p: np.ndarray) -> tuple[float, float]:
+    """(s2/s1, s3/s2) of the centred points' singular values (0, 0 if there are fewer than 3 points)."""
+    if len(p) < 3:
+        return 0.0, 0.0
+    sv = np.linalg.svd(p - p.mean(axis=0), compute_uv=False)
+    return (float(sv[1] / sv[0]) if sv[0] > 0 else 0.0), (float(sv[2] / sv[1]) if sv[1] > 0 else float("inf"))
+
+
 def _smooth(p: np.ndarray, window: int) -> np.ndarray:
     if window < 2 or len(p) <= window:
         return p
@@ -715,7 +892,15 @@ def tilted(normal: np.ndarray, point: np.ndarray, tilt_deg: float) -> np.ndarray
 def plan_trace(doc: dict, *, hover_m: float, approach_m: float, trace_speed: float, transit_speed: float,
                max_tilt_deg: float, min_length_m: float, all_paths: bool, max_segments: int, smooth: int,
                flat: bool, speed_fraction: float, log: logging.Logger,
-               component: int | None = None) -> tuple[np.ndarray, np.ndarray, dict]:
+               component: int | None = None, q_start: np.ndarray | None = None,
+               sigma_k: float = 3.0, reverse: bool = False,
+               tilts: Sequence[float] | None = None) -> tuple[np.ndarray, np.ndarray, dict]:
+    """q_start (crackvision.smooth_run): the trajectory starts at this pose (the arm holds it, e.g. the scan pose)
+    with a transit of the tool tip to the first approach point; None = it starts at the first approach point.
+    reverse (2026-11-17, default False = today's output): trace each segment from its other end (the order of the trace
+    waypoints is reversed before anything else is done with them). tilts (default None = today's search 0, 10, 20, 30,
+    40 deg up to max_tilt_deg, first feasible wins): the tilts to try, in this order (e.g. [20.0] forces 20 deg); a
+    forced tilt that cannot be followed raises IKError naming the reason."""
     segs = crack_segments(doc, min_length_m, all_paths, component)[:max_segments]
     if not segs:
         raise IKError(f"no crack segment of at least {min_length_m * 1000:.0f} mm in the paths3d document")
@@ -723,11 +908,31 @@ def plan_trace(doc: dict, *, hover_m: float, approach_m: float, trace_speed: flo
     pieces: list[Piece] = []
     planned = []
     sigma = max(s["sigma_along_normal_m"] for s in segs)
-    hover = max(hover_m, 3 * sigma)
+    # the hover stays above sigma_k x the calibration's sigma along the normal (3 by default; an operator may lower it
+    # per run with smooth_run --hover-sigma-k, e.g. after the camera measured the real fingertip height on a trace)
+    hover = max(hover_m, sigma_k * sigma)
     for k, s in enumerate(segs):
         p, nrm = s["points"], s["normals"]
+        if reverse:
+            p, nrm = p[::-1].copy(), nrm[::-1].copy()
+        plane_extra: dict = {}
         if flat:
             c, n, rms = _plane_fit(p, nrm.mean(axis=0))
+            thin, noisy = _plane_conditioning(p)
+            if thin < PLANE_FIT_THIN and noisy > PLANE_FIT_NOISY:
+                n_fit = n
+                n = nrm.mean(axis=0)
+                n = n / np.linalg.norm(n)
+                ang = math.degrees(math.acos(min(1.0, abs(float(n @ n_fit)))))
+                log.warning("segment %d: nearly straight crack (spread across / along %.3f < %g) whose points scatter "
+                            "out of plane (%.3f > %g): the plate normal is the mean depth-surface normal of its %d "
+                            "waypoints, not the crack-only fit (%.1f deg off it)", k, thin, PLANE_FIT_THIN, noisy,
+                            PLANE_FIT_NOISY, len(p), ang)
+                # recorded ONLY then (a default record stays byte for byte as before); the tracker reads it
+                plane_extra = {"plane_normal": n.tolist(),
+                               "plane_fallback": {"normal_from": "depth_surface_mean", "s2_s1": round(thin, 5),
+                                                  "s3_s2": round(noisy, 5), "fit_normal": np.round(n_fit, 6).tolist(),
+                                                  "angle_to_fit_deg": round(ang, 3)}}
             p = p - np.outer((p - c) @ n, n)
             nrm = np.tile(n, (len(p), 1))
         p = _smooth(p, smooth)
@@ -737,7 +942,9 @@ def plan_trace(doc: dict, *, hover_m: float, approach_m: float, trace_speed: flo
         # (approach, trace, retract) must be followable at that tilt
         line = lambda a, b, n=25: a + (b - a) * np.linspace(0, 1, n)[:, None]
         chosen = None
-        for tilt in [0.0] + [t for t in (10.0, 20.0, 30.0, 40.0) if t <= max_tilt_deg]:
+        last_reason = ""
+        for tilt in ([0.0] + [t for t in (10.0, 20.0, 30.0, 40.0) if t <= max_tilt_deg]) if tilts is None \
+                else [float(t) for t in tilts]:
             h = hover
             while (p + h * nrm)[:, 2].min() < TIP_Z_MIN_M and h < 0.5:
                 h += 0.005
@@ -751,12 +958,25 @@ def plan_trace(doc: dict, *, hover_m: float, approach_m: float, trace_speed: flo
             try:
                 allp = np.vstack([pc.points for pc in seg_pieces])
                 alln = np.vstack([pc.pointing for pc in seg_pieces])
-                ik.follow(allp, alln, ik.solve_global(allp[0], alln[0]).q, max_joint_step_rad=0.15)
+                if q_start is not None and not pieces:
+                    # check it the way it will be built: from the held pose, through the transit (same IK branch)
+                    T0 = ik.fk(np.asarray(q_start, dtype=float))
+                    u = np.linspace(0, 1, 25)[:, None]
+                    dirs = (1 - u) * T0[:3, 0] + u * alln[0]
+                    allp = np.vstack([T0[:3, 3] + (allp[0] - T0[:3, 3]) * u, allp])
+                    alln = np.vstack([dirs / np.linalg.norm(dirs, axis=1, keepdims=True), alln])
+                    ik.follow(allp, alln, np.asarray(q_start, dtype=float), max_joint_step_rad=0.15)
+                else:
+                    ik.follow(allp, alln, ik.solve_global(allp[0], alln[0]).q, max_joint_step_rad=0.15)
                 chosen = (tilt, h, tips, point, above, seg_pieces)
                 break
             except IKError as exc:
+                last_reason = str(exc)
                 log.info("segment %d: tilt %.0f deg, hover %.3f m: %s", k, tilt, h, exc)
         if chosen is None:
+            if tilts is not None:
+                raise IKError(f"segment {k} ({s['length_m'] * 1000:.0f} mm) cannot be traced at tilt "
+                              f"{list(tilts)} deg: {last_reason}")
             raise IKError(f"segment {k} ({s['length_m'] * 1000:.0f} mm) cannot be traced at up to {max_tilt_deg} deg "
                           "tilt: move the target closer to the arm's front")
         tilt, h, tips, point, above, seg_pieces = chosen
@@ -770,11 +990,20 @@ def plan_trace(doc: dict, *, hover_m: float, approach_m: float, trace_speed: flo
         planned.append({"component": s["component"], "kind": s["kind"], "length_m": round(s["length_m"], 4),
                         "hover_m": round(h, 4), "tilt_deg": tilt, "n_points": len(tips),
                         "surface_points_m": np.round(p, 5).tolist(), "tool_points_m": np.round(tips, 5).tolist(),
-                        "sigma_along_normal_m": round(s["sigma_along_normal_m"], 4)})
-    q0 = ik.solve_global(pieces[0].points[0], pieces[0].pointing[0]).q
+                        "sigma_along_normal_m": round(s["sigma_along_normal_m"], 4)} | plane_extra)
+    if q_start is not None:
+        q0 = np.asarray(q_start, dtype=float)
+        T0 = ik.fk(q0)
+        u = np.linspace(0, 1, 25)[:, None]
+        dirs = (1 - u) * T0[:3, 0] + u * pieces[0].pointing[0]
+        pieces.insert(0, Piece(T0[:3, 3] + (pieces[0].points[0] - T0[:3, 3]) * u,
+                               dirs / np.linalg.norm(dirs, axis=1, keepdims=True), transit_speed, True, "from_hold"))
+    else:
+        q0 = ik.solve_global(pieces[0].points[0], pieces[0].pointing[0]).q
     t, q, rep = build_trajectory(ik, pieces, q0, speed_fraction=speed_fraction, floor_z_m=TIP_Z_MIN_M - 0.005)
     clear = check_motion_clearance(ik, q)
-    return t, q, {"segments": planned, "report": asdict(rep), "clearance": clear, "hover_floor_3sigma_m": round(3 * sigma, 4)}
+    return t, q, {"segments": planned, "report": asdict(rep), "clearance": clear, "hover_floor_3sigma_m": round(3 * sigma, 4),
+                     "hover_sigma_k": sigma_k, "hover_floor_sigma_m": round(sigma_k * sigma, 4)}
 
 
 def project(T_base_opt: np.ndarray, intr: dict, pts: np.ndarray) -> np.ndarray:
@@ -1019,7 +1248,8 @@ def build_parser() -> argparse.ArgumentParser:
     sc.add_argument("--case", required=True)
     sc.add_argument("--search", type=Path, default=None, help="search-plan output (default data/crack_trace/search.json)")
     sc.add_argument("--state-file", required=True, type=Path)
-    sc.add_argument("--timeout-s", type=float, default=300.0, help="per stop")
+    sc.add_argument("--timeout-s", type=float, default=300.0, help="per stop, counted once the run is moving")
+    sc.add_argument("--ready-file", type=Path, default=None, help="written once the camera and the model are up")
     sc.add_argument("--burst", type=int, default=8)
     sc.add_argument("--min-px", type=int, default=150, help="smallest crack (pixels) that counts (only with --no-filter)")
     sc.add_argument("--no-filter", action="store_true", help="raw argmax mask, whole-mask centroid, stops ranked by "
@@ -1034,7 +1264,8 @@ def build_parser() -> argparse.ArgumentParser:
     cp.add_argument("--case", required=True)
     cp.add_argument("--scan", type=Path, default=None, help="scan-plan output (default data/crack_trace/scan.json)")
     cp.add_argument("--state-file", required=True, type=Path, help="demo_move.py --state-file")
-    cp.add_argument("--timeout-s", type=float, default=600.0)
+    cp.add_argument("--timeout-s", type=float, default=600.0, help="counted once the run is moving")
+    cp.add_argument("--ready-file", type=Path, default=None, help="written once the camera and the model are up")
     cp.add_argument("--burst", type=int, default=10)
     cp.add_argument("--no-filter", action="store_true", help="batch segment stage on the raw argmax mask (the "
                                                               "pre-2026-10-28 behaviour)")

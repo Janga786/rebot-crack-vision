@@ -149,7 +149,8 @@ def open_camera(cfg: Config, args: argparse.Namespace, logger: logging.Logger, l
     if getattr(args, "replay", None):
         return _ReplayCamera(Path(args.replay), loop=loop)
     width, height, fps, warmup = _stream_args(cfg, args)
-    return LiveD405Source(width, height, fps, warmup=warmup, serial=args.serial, logger=logger)
+    return LiveD405Source(width, height, fps, warmup=warmup, serial=args.serial, logger=logger,
+                          ae_roi=(cfg.realsense or {}).get("ae_roi"))
 
 
 RECORD_PNG_LEVEL = 1   # lossless at every level; 1 writes several times faster than PIL's default 6
@@ -494,15 +495,25 @@ def frame_depth(frame: CaptureFrame, info: dict[str, Any]) -> tuple[np.ndarray |
     return None, None, None
 
 
-def filter_burst(predictor, frames: list[CaptureFrame], scores: list[float], info: dict[str, Any], params):
+def filter_burst(predictor, frames: list[CaptureFrame], scores: list[float], info: dict[str, Any], params,
+                 refine_scales: tuple[float, ...] | None = None):
     """crack_filter on a burst: the model on the sharpest params.burst_vote_frames frames, the vote, then the
     table on the sharpest frame's probability, grey image and depth. Returns (index of that frame, prob, result,
-    burst info)."""
+    burst info).
+
+    refine_scales (config inference.refine_scales, live_predictor.refine_scales_from_config): the ACCEPTED cracks
+    are then outlined from the multi-scale map (crack_filter.refine_accepted; no decision changes). On the 10 real
+    2026-11-11 frames of the printed plate this took the centreline error from 0.59-0.85 to 0.42-0.54 mm (mean),
+    the found length from 50-75 % to 76-89 % and the width bias from +3..+6 mm to about +-1 mm
+    (evidence/perception/real-plate-2026-11-12/)."""
     from crackvision import crack_filter as cf
     k, prob, vm, binfo = cf.burst_probabilities(predictor, [f.color_rgb for f in frames], scores, params)
     d, scale, intr = frame_depth(frames[k], info)
     res = cf.analyse(prob, params, gray=cf.to_gray(frames[k].color_rgb), depth_u16=d, depth_scale=scale,
                      intrinsics=intr, vote_mask=vm)
+    if refine_scales and res.accepted:
+        res = cf.refine_accepted(res, predictor.predict_probs_multiscale(frames[k].color_rgb, refine_scales), params)
+        binfo = dict(binfo, refine_scales=list(refine_scales))
     return k, prob, res, binfo
 
 
@@ -594,7 +605,9 @@ def cmd_snap(cfg: Config, args: argparse.Namespace, logger: logging.Logger) -> i
         params = cf.FilterParams.from_config(cfg)
         predictor = LivePredictor(cfg, tta=args.tta or _filter_flag(cfg, "tta", False))
         chosen = int(np.argmax(scores))
-        k, prob, result, binfo = filter_burst(predictor, burst, scores, info, params)
+        from crackvision.live_predictor import refine_scales_from_config
+        k, prob, result, binfo = filter_burst(predictor, burst, scores, info, params,
+                                              refine_scales=refine_scales_from_config(cfg))
         if k != chosen:                                    # cannot happen: both pick the first sharpest frame
             raise RuntimeError(f"burst vote picked frame {k}, the case image is frame {chosen}")
         record["crack_filter"] = {"burst": binfo, "summary": result.summary}

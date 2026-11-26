@@ -1,0 +1,261 @@
+# config/robot/gravity_model_2026-11-17.yaml - REFIT of the B601-DM gravity feed-forward on the 2026-11-11 and
+# 11-15 runs (crackvision.gravity_model/1, written by tools/control_research/make_gravity_refit.py;
+# docs/motion/CONTROL_RESEARCH_2026-11-17.md section 10). NOT the file in force: that is config/robot/gravity_model.yaml.
+# YAML in JSON style: the runner's environment has no PyYAML and reads it with json. Do not hand-edit: refit instead.
+# Used only if the operator passes ~/rebot_setup/demo_move.py --gravity-model THIS_FILE (per run).
+# Fitted jointly with friction (f0 + mu*|load|) sign(v) + viscous + inertia, mu on J2 (its friction grows with load),
+# so the friction is not folded into gravity; the bodies are the change of each link's mass and first moment from the
+# URDF (equivalent point masses: only each link's total mass and first moment mean anything).
+# "residuals" holds the out-of-sample comparison with the file in force; read "recommendation" before using it.
+{
+ "schema": "crackvision.gravity_model/1",
+ "created_utc": "2026-11-18T01:16:15Z",
+ "producer": "tools/control_research/make_gravity_refit.py",
+ "urdf": {
+  "sha256": "f808f6f0d33274b226c7e59db6d27d1498feb7e0955a94fe30f3f215a7425fa6",
+  "file": "reBot_B601_DM_with_gripper.urdf",
+  "note": "the runner's ~/rebot_setup/model copy; demo_move.py --gravity-model refuses any other"
+ },
+ "bodies": [
+  {
+   "link": "link2",
+   "xyz": [-0.38812, -0.07716, 0.0],
+   "kg": 0.05,
+   "from": "link2_delta"
+  },
+  {
+   "link": "link2",
+   "xyz": [0.0, 0.0, 0.0],
+   "kg": -0.05,
+   "from": "link2_delta"
+  },
+  {
+   "link": "link3",
+   "xyz": [0.00335, -0.04512, 0.0],
+   "kg": 0.3209,
+   "from": "link3_delta"
+  },
+  {
+   "link": "link4",
+   "xyz": [-0.05625, -0.00176, 0.0],
+   "kg": 0.4145,
+   "from": "link4_delta"
+  },
+  {
+   "link": "link5",
+   "xyz": [-0.00258, -0.00044, -0.00159],
+   "kg": 0.458,
+   "from": "link5_delta"
+  },
+  {
+   "link": "link6",
+   "xyz": [-0.00156, -0.00836, -0.00273],
+   "kg": 0.4343,
+   "from": "link6_delta"
+  },
+  {
+   "link": "gripper_link",
+   "xyz": [-0.02851, -0.01029, -0.01587],
+   "kg": 0.3526,
+   "from": "gripper_link_delta"
+  }
+ ],
+ "scale": {
+  "j2": 1.0,
+  "j3": 1.0,
+  "j4": 1.0,
+  "j5": 1.0,
+  "j6": 1.0
+ },
+ "scale_note": "per-joint gravity scale the runner uses WITH this model; j1 is vertical",
+ "fit": {
+  "date": "2026-11-17",
+  "runs": ["plate_a_first (20261115)", "print02_trace (20261111)", "scan (20261111)", "search (20261111)", "solve_r1_01 (20261115)", "solve_r1_02 (20261115)", "solve_r1_03 (20261115)", "solve_r1_04 (20261115)", "spec01_first (20261111)", "spec02_first (20261111)", "spec03_first (20261111)", "spec04_first (20261111)", "spec05_first (20261115)", "spec06_first (20261115)", "spec07_first (20261115)", "validation_r1_01 (20261115)"],
+  "starting_from": "config/robot/gravity_model.yaml (ridge toward it; created 2026-11-11T21:35:46Z)",
+  "method": "fit_model.py joint regression: every moving sample (|v| > 0.004 rad/s, regular cycles, not settle), both directions, J3 > -0.05 rad left out (forearm rest); friction (f0 + mu*|load|) sign(v) + b v + J a per joint, mu on J2 only; rows weighted 1/1/3/6/6 for J2..J6",
+  "n_rows": 76516,
+  "friction_fitted": {
+   "j2": {
+    "f0_nm": 0.468,
+    "mu": 0.269,
+    "viscous_nm_s_rad": -0.468
+   },
+   "j3": {
+    "f0_nm": 1.797,
+    "mu": 0.0,
+    "viscous_nm_s_rad": -0.258
+   },
+   "j4": {
+    "f0_nm": 0.083,
+    "mu": 0.0,
+    "viscous_nm_s_rad": 0.229
+   },
+   "j5": {
+    "f0_nm": 0.079,
+    "mu": 0.0,
+    "viscous_nm_s_rad": 0.377
+   },
+   "j6": {
+    "f0_nm": 0.095,
+    "mu": 0.0,
+    "viscous_nm_s_rad": 0.124
+   }
+  }
+ },
+ "residuals": {
+  "runs": ["plate_a_first", "solve_r1_01", "solve_r1_02", "solve_r1_03", "solve_r1_04", "spec05_first", "spec06_first", "spec07_first", "validation_r1_01"],
+  "per_joint": {
+   "j2": {
+    "old": {
+     "centre_rms_nm": 0.108,
+     "centre_mean_nm": -0.048,
+     "centre_rms_mrad": 1.08,
+     "full_rms_nm": 0.257,
+     "n_bins": 41
+    },
+    "new": {
+     "centre_rms_nm": 0.065,
+     "centre_mean_nm": -0.012,
+     "centre_rms_mrad": 0.65,
+     "full_rms_nm": 0.24,
+     "n_bins": 41
+    }
+   },
+   "j3": {
+    "old": {
+     "centre_rms_nm": 0.212,
+     "centre_mean_nm": -0.143,
+     "centre_rms_mrad": 2.65,
+     "full_rms_nm": 0.432,
+     "n_bins": 50
+    },
+    "new": {
+     "centre_rms_nm": 0.181,
+     "centre_mean_nm": -0.053,
+     "centre_rms_mrad": 2.26,
+     "full_rms_nm": 0.412,
+     "n_bins": 50
+    }
+   },
+   "j4": {
+    "old": {
+     "centre_rms_nm": 0.106,
+     "centre_mean_nm": -0.068,
+     "centre_rms_mrad": 2.65,
+     "full_rms_nm": 0.153,
+     "n_bins": 44
+    },
+    "new": {
+     "centre_rms_nm": 0.086,
+     "centre_mean_nm": -0.027,
+     "centre_rms_mrad": 2.16,
+     "full_rms_nm": 0.135,
+     "n_bins": 44
+    }
+   },
+   "j5": {
+    "old": {
+     "centre_rms_nm": 0.057,
+     "centre_mean_nm": -0.011,
+     "centre_rms_mrad": 1.42,
+     "full_rms_nm": 0.074,
+     "n_bins": 31
+    },
+    "new": {
+     "centre_rms_nm": 0.025,
+     "centre_mean_nm": 0.002,
+     "centre_rms_mrad": 0.62,
+     "full_rms_nm": 0.051,
+     "n_bins": 31
+    }
+   },
+   "j6": {
+    "old": {
+     "centre_rms_nm": 0.069,
+     "centre_mean_nm": 0.059,
+     "centre_rms_mrad": 1.73,
+     "full_rms_nm": 0.1,
+     "n_bins": 34
+    },
+    "new": {
+     "centre_rms_nm": 0.048,
+     "centre_mean_nm": 0.007,
+     "centre_rms_mrad": 1.2,
+     "full_rms_nm": 0.085,
+     "n_bins": 34
+    }
+   }
+  },
+  "show_runs": {
+   "runs": ["traj_figure8_20261023T204705Z", "traj_figure8_20261023T204854Z", "traj_heart_20261023T205033Z", "traj_heart_20261023T205318Z", "traj_heart_20261025T214843Z", "traj_showreel_20261025T213800Z", "traj_box_20261025T215102Z"],
+   "per_joint": {
+    "j2": {
+     "old": {
+      "centre_rms_nm": 0.119,
+      "centre_mean_nm": 0.051
+     },
+     "new": {
+      "centre_rms_nm": 0.111,
+      "centre_mean_nm": 0.076
+     }
+    },
+    "j3": {
+     "old": {
+      "centre_rms_nm": 0.218,
+      "centre_mean_nm": -0.159
+     },
+     "new": {
+      "centre_rms_nm": 0.145,
+      "centre_mean_nm": -0.034
+     }
+    },
+    "j4": {
+     "old": {
+      "centre_rms_nm": 0.042,
+      "centre_mean_nm": -0.002
+     },
+     "new": {
+      "centre_rms_nm": 0.05,
+      "centre_mean_nm": 0.021
+     }
+    },
+    "j5": {
+     "old": {
+      "centre_rms_nm": 0.033,
+      "centre_mean_nm": -0.009
+     },
+     "new": {
+      "centre_rms_nm": 0.037,
+      "centre_mean_nm": -0.008
+     }
+    },
+    "j6": {
+     "old": {
+      "centre_rms_nm": 0.007,
+      "centre_mean_nm": -0.002
+     },
+     "new": {
+      "centre_rms_nm": 0.086,
+      "centre_mean_nm": -0.086
+     }
+    }
+   }
+  },
+  "recommendation": "keep config/robot/gravity_model.yaml. This refit is better out of sample on the 11-15 runs on every joint, but only by 0.02 to 0.05 Nm (under 0.5 mrad); in the twin it takes 0.25 mm off the rms of the two crack traces with the friction law alone and nothing with the observer on, and at the 2026-10 show-run poses J4-J6 get slightly worse (J6 0.01 -> 0.09 Nm). docs/motion/CONTROL_RESEARCH_2026-11-17.md section 10"
+ },
+ "valid_range": {
+  "j2": [-1.74, -0.004],
+  "j3": [-1.475, -0.05],
+  "j4": [0.041, 1.311],
+  "j5": [-0.757, 0.848],
+  "j6": [-0.795, 0.995]
+ },
+ "valid_range_note": "per-joint min/max of the fitted moving samples (a box, not their convex hull); j1 is vertical",
+ "extrapolated": true,
+ "extrapolated_joints": {
+  "j2": [-1.894, 0.0],
+  "j3": [-1.861, 0.0],
+  "j4": [0.0, 1.363]
+ },
+ "extrapolation_note": "the crack-trajectory ranges listed in gravity_model.yaml reach beyond the fitted poses on these joints"
+}

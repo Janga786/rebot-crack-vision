@@ -1,0 +1,31 @@
+# config/robot/ff_observer.yaml - settings of the slow disturbance observer for the B601-DM feed-forward
+# (crackvision.ff_observer/1; docs/motion/CONTROL_RESEARCH_2026-11-17.md sections 4 and 10).
+# YAML in JSON style: the runner's environment has no PyYAML and reads it with json.
+# Used only when the operator passes ~/rebot_setup/demo_move.py --observer THIS_FILE (per run, together with
+# --gravity-model). Without the flag nothing of this runs.
+# The runner (ff_laws.SlowObserver) moves the torque the motor's position spring is still supplying (kp * error)
+# into the feed-forward through a first-order low-pass of bw_hz, clamped to +-clamp_nm per joint. It stops updating
+# once the whole reference has stood still for freeze_after_s (no creeping while the camera takes its frames) and
+# fades to zero with time constant decay_s on park and guard hold.
+#
+# WARNING: the bandwidth must stay slow. In the simulation the same observer at 2 Hz (the joints' own PD mode) hunts
+# on J1 to J3 and makes J4 unstable (113 mrad, 1177 moves while holding); at 0.3 Hz the joints are still. The limit in
+# between was not mapped. ff_laws.load_observer refuses bw_hz above 0.5 Hz; do not raise it without new evidence.
+# clamp_nm: 2.0 Nm on J1-J3 (as simulated, candidate G); 0.6 Nm on J4-J6, whose motors have a 2.5 Nm feed-forward cap
+# (2.0 Nm there would be most of the cap).
+# Hand-written from the study's candidate G; only "schema", "freeze_after_s", "decay_s" and "joints" are read.
+{
+ "schema": "crackvision.ff_observer/1",
+ "created_utc": "2026-11-18T01:04:07Z",
+ "producer": "hand-written (docs/motion/CONTROL_RESEARCH_2026-11-17.md section 4, candidate G)",
+ "freeze_after_s": 1.5,
+ "decay_s": 1.0,
+ "joints": {
+  "j1": {"bw_hz": 0.3, "clamp_nm": 2.0},
+  "j2": {"bw_hz": 0.3, "clamp_nm": 2.0},
+  "j3": {"bw_hz": 0.3, "clamp_nm": 2.0},
+  "j4": {"bw_hz": 0.3, "clamp_nm": 0.6},
+  "j5": {"bw_hz": 0.3, "clamp_nm": 0.6},
+  "j6": {"bw_hz": 0.3, "clamp_nm": 0.6}
+ }
+}

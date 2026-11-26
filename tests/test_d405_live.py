@@ -22,7 +22,7 @@ def test_frames_are_capture_frames_rgb_seconds_and_counted():
     assert 999.0 < f.color_timestamp < 1001.0                 # librealsense ms -> s
     assert f.color_timestamp_domain == "hardware_clock"
     assert frames[1].color_frame_number == frames[0].color_frame_number + 1
-    assert f.extra == {"exposure_us": 1500, "gain": 16}
+    assert f.extra == {"exposure_us": 1500, "gain": 16, "depth_exposure_us": None, "depth_gain": None}   # depth meta: none in the fake
     assert rs.pipelines[0].stopped                              # the context manager stops the pipeline
 
 
@@ -76,3 +76,68 @@ def test_device_helpers():
     assert dl.firmware_tuple("5.17.0.10") > dl.firmware_tuple("5.17.0.9") > dl.firmware_tuple("5.16.0.1")
     profiles = dl.supported_profiles(rs)
     assert "1280x720@30 rgb8" in profiles["color"] and "848x480@90 z16" in profiles["depth"]
+
+
+def test_sensor_options_are_recorded_without_writing():
+    from types import SimpleNamespace
+    from crackvision.d405_live import sensor_options
+
+    class Sensor:
+        writes = []
+
+        def supports(self, opt):
+            return opt in ("exposure", "gain", "visual_preset", "auto_gain_limit")
+
+        def get_option(self, opt):
+            if opt == "auto_gain_limit":
+                raise RuntimeError("HW not ready")
+            return {"exposure": 8000, "gain": 16, "visual_preset": 0}[opt]
+
+        def set_option(self, *a):
+            self.writes.append(a)
+
+        def as_roi_sensor(self):
+            return SimpleNamespace(get_region_of_interest=lambda: SimpleNamespace(min_x=0, min_y=0, max_x=847, max_y=479))
+
+    class Enum:
+        def __getattr__(self, n):
+            return n
+    rs = SimpleNamespace(option=Enum())
+    s = Sensor()
+    out = sensor_options(SimpleNamespace(first_depth_sensor=lambda: s), rs)
+    assert out == {"exposure": 8000.0, "gain": 16.0, "visual_preset": 0.0, "ae_roi": [0, 0, 847, 479]}
+    assert s.writes == []
+    assert "error" in sensor_options(SimpleNamespace(), rs)
+
+
+def test_ae_roi_is_applied_read_back_and_never_fatal():
+    import logging
+    from types import SimpleNamespace
+    import pytest
+    from crackvision.d405_live import ae_roi_box, apply_ae_roi
+
+    class RoiSensor:
+        def __init__(self, clamp=False, fail=False):
+            self.roi, self.clamp, self.fail = SimpleNamespace(min_x=0, min_y=0, max_x=847, max_y=479), clamp, fail
+
+        def get_region_of_interest(self):
+            return SimpleNamespace(**vars(self.roi))
+
+        def set_region_of_interest(self, roi):
+            if self.fail:
+                raise RuntimeError("HW not ready")
+            self.roi = SimpleNamespace(**vars(roi))
+            if self.clamp:
+                self.roi.max_x = 600
+
+    def dev(sensor):
+        return SimpleNamespace(first_depth_sensor=lambda: SimpleNamespace(as_roi_sensor=lambda: sensor))
+    log = logging.getLogger("t")
+    ok = apply_ae_roi(dev(RoiSensor()), "center", 848, 480, log)
+    assert ok == {"requested": [212, 120, 635, 359], "readback": [212, 120, 635, 359], "applied": True}
+    assert apply_ae_roi(dev(RoiSensor(clamp=True)), "center", 848, 480, log)["applied"] is False
+    bad = apply_ae_roi(dev(RoiSensor(fail=True)), "center", 848, 480, log)
+    assert bad["applied"] is False and "HW not ready" in bad["error"]
+    assert ae_roi_box("center", 1280, 720) == (320, 180, 959, 539)
+    with pytest.raises(ValueError):
+        ae_roi_box([10, 10, 12, 12], 848, 480)

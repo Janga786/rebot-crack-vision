@@ -1,0 +1,2900 @@
+{
+ "schema": "crackvision.handeye_poses/1",
+ "created_utc": "2026-11-12T06:47:05Z",
+ "producer": "tools/make_handeye_poses.py generate",
+ "args": {
+  "board": "/home/boosterk1/Projects/rebot_crack_vision/config/calibration/charuco_board.yaml",
+  "like": null,
+  "n": 18,
+  "n_validation": 4,
+  "board_x": 0.3,
+  "board_y": 0.0,
+  "board_z": 0.0,
+  "board_yaw_deg": 0.0,
+  "riser_gripper_clearance_m": 0.075,
+  "d_min": 0.15,
+  "d_max": 0.35,
+  "max_tilt_deg": 45.0,
+  "min_corners": 16,
+  "whole_margin_px": 15.0,
+  "max_sag_mrad": 30.0,
+  "max_pair_rot_deg": 110.0,
+  "max_j1": 0.8,
+  "max_j5": 0.9,
+  "max_j6": 1.0,
+  "samples": 6000000,
+  "pool": 1500,
+  "seed": 20261113,
+  "end_effector": null
+ },
+ "board": {
+  "file": "config/calibration/charuco_board.yaml",
+  "sha256": "9ab1252b1a4cba3507d343cbe351a1af29b1062172bb1ff2b709bd61dfb4f986",
+  "description": "6 x 6 squares of 30 mm, markers 22 mm, DICT_4X4_50"
+ },
+ "placement": {
+  "centre_m": [
+   0.3,
+   0.0,
+   0.0
+  ],
+  "board_z_m": 0.0,
+  "yaw_deg": 0.0,
+  "T_base_link_board": [
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.21
+   ],
+   [
+    1.0,
+    0.0,
+    0.0,
+    -0.09
+   ],
+   [
+    0.0,
+    0.0,
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "how": "the page flat on the table, the board's centre 30 cm in front of the J1 axis (base_link x = 0.3, y = 0.0), the printed top edge toward the robot, the text strip away from it, page edges square to the robot's forward direction; +-1.5 cm and +-5 deg are fine (the solver finds the board's pose itself)"
+ },
+ "camera": {
+  "color_intrinsics": {
+   "fx": 436.2304382324219,
+   "fy": 435.7750244140625,
+   "ppx": 418.736083984375,
+   "ppy": 248.59432983398438,
+   "model": "distortion.inverse_brown_conrady",
+   "coeffs": [
+    -0.05390405282378197,
+    0.05609230697154999,
+    0.0004913255106657743,
+    0.0002767232072073966,
+    -0.017763759940862656
+   ],
+   "width": 848,
+   "height": 480
+  },
+  "intrinsics_from": "data/recordings/preflight_20261111T210208Z/session.json",
+  "end_effector": {
+   "file": "config/robot/end_effector.fitted_2026-11-11.yaml",
+   "sha256": "a333084ed8d6259324dfea365860633306772af8385864da3eb69a73ac22f1b9",
+   "wrist_camera_value_status": "nominal"
+  }
+ },
+ "models": {
+  "urdf_sha256": "697012de95acb99bda4a257d327c955a174a5b528dbefd2e9a9aafc1851e5c5b",
+  "gravity_urdf_sha256": "f808f6f0d33274b226c7e59db6d27d1498feb7e0955a94fe30f3f215a7425fa6",
+  "gravity_model": {
+   "file": "config/robot/gravity_model.yaml",
+   "sha256": "d75f6c9e5f963cfb39b59dff20e872fe0897563e1e3697ad3e945e7eb49bddf1",
+   "extrapolated": true
+  },
+  "arm_guard_toml_sha256": "38b8c501c779d345b8683227d5f3e4399500b16adbbe8372178ee58abf4436ae"
+ },
+ "limits": {
+  "joint_limit_margin_rad": 0.05,
+  "gripper_link_z_min_m": 0.135,
+  "camera_body_z_min_m": 0.03,
+  "guard_keepout_margin_m": 0.01,
+  "speed_fraction_of_runner_caps": 0.6,
+  "runner_speed_caps_rad_s": [
+   0.6,
+   0.6,
+   0.6,
+   1.2,
+   1.2,
+   1.2
+  ],
+  "j2_torque_cap_nm": 10.0,
+  "j2_torque_limit_fraction": 0.85,
+  "predicted_j2_sag_limit_mrad": 30.0,
+  "predicted_sag_hard_limit_mrad": 50.0,
+  "sag_clearance_factor": 1.5,
+  "dwell_s": 4.0,
+  "wrist_limits_rad": {
+   "j1": 0.8,
+   "j5": 0.9,
+   "j6": 1.0
+  },
+  "sag_formula": "(G_model - RUNNER_SCALE * G_urdf) / KP, crackvision.gravity_model constants"
+ },
+ "search": {
+  "sampled": 6000000,
+  "sees_board": 144892,
+  "clear": 144890,
+  "gravity": 117426,
+  "sagged_clear": 100973,
+  "first_chunk_feasible": 1060,
+  "sampling_box_rad": [
+   [
+    -0.8,
+    -1.36,
+    -1.54,
+    -0.36,
+    -0.9,
+    -1.0
+   ],
+   [
+    0.8,
+    -0.05,
+    -0.05,
+    1.52,
+    0.9,
+    1.0
+   ]
+  ],
+  "feasible": 100973,
+  "whole_board": 35978,
+  "pool_fold_connectable": 1471
+ },
+ "reachability": {
+  "camera_to_board_centre_m_any_view": [
+   0.2409,
+   0.35
+  ],
+  "note": "over 100973 feasible poses with at least 16 board corners in the image",
+  "camera_to_board_centre_m_whole_board": [
+   0.251,
+   0.35
+  ]
+ },
+ "summary": {
+  "distance_to_board_centre_m": [
+   0.2624,
+   0.3498
+  ],
+  "tilt_from_board_normal_deg": [
+   9.5,
+   42.1
+  ],
+  "whole_board_in_view": 18,
+  "min_charuco_corners_detected_sim": 25,
+  "worst_abs_j2_torque_nm": 3.027,
+  "worst_j2_torque_fraction_of_cap": 0.3027,
+  "worst_abs_predicted_j2_sag_mrad": 25.8,
+  "worst_abs_predicted_j3_sag_mrad": 12.6,
+  "worst_abs_predicted_j4_sag_mrad": 7.6,
+  "min_gripper_link_z_m": 0.1453,
+  "min_camera_body_z_m": 0.1845,
+  "min_joint_limit_margin_rad": 0.1054,
+  "joint_ranges_rad": [
+   [
+    -0.687,
+    0.799
+   ],
+   [
+    -1.105,
+    -0.105
+   ],
+   [
+    -1.058,
+    -0.326
+   ],
+   [
+    0.477,
+    1.173
+   ],
+   [
+    -0.766,
+    0.852
+   ],
+   [
+    -0.797,
+    0.998
+   ]
+  ],
+  "rotation_spread_gripper": {
+   "about_base_xyz_range_deg": [
+    77.7,
+    41.7,
+    88.5
+   ],
+   "about_base_xyz_std_deg": [
+    21.5,
+    9.7,
+    27.6
+   ],
+   "principal_axes_range_deg": [
+    107.8,
+    51.0,
+    36.2
+   ],
+   "principal_axes_std_deg": [
+    33.4,
+    13.8,
+    9.5
+   ],
+   "pairwise_relative_rotation_deg": {
+    "min": 5.7,
+    "median": 41.7,
+    "max": 107.8,
+    "pairs": 153,
+    "pairs_in_tsai_window": 144
+   }
+  },
+  "n_solve": 18,
+  "n_validation": 4
+ },
+ "validation_summary": {
+  "distance_to_board_centre_m": [
+   0.2639,
+   0.3486
+  ],
+  "tilt_from_board_normal_deg": [
+   16.3,
+   35.4
+  ],
+  "whole_board_in_view": 4,
+  "min_charuco_corners_detected_sim": 25,
+  "worst_abs_j2_torque_nm": 1.291,
+  "worst_j2_torque_fraction_of_cap": 0.1291,
+  "worst_abs_predicted_j2_sag_mrad": 13.5,
+  "worst_abs_predicted_j3_sag_mrad": 12.4,
+  "worst_abs_predicted_j4_sag_mrad": 6.3,
+  "min_gripper_link_z_m": 0.1546,
+  "min_camera_body_z_m": 0.1984,
+  "min_joint_limit_margin_rad": 0.3171,
+  "joint_ranges_rad": [
+   [
+    -0.799,
+    0.006
+   ],
+   [
+    -0.839,
+    -0.564
+   ],
+   [
+    -0.91,
+    -0.497
+   ],
+   [
+    0.583,
+    1.253
+   ],
+   [
+    -0.638,
+    0.404
+   ],
+   [
+    -0.638,
+    0.717
+   ]
+  ]
+ },
+ "poses": [
+  {
+   "id": "p01",
+   "role": "solve",
+   "q_rad": [
+    -0.517407,
+    -0.399165,
+    -0.544558,
+    0.82584,
+    -0.175305,
+    -0.338647
+   ],
+   "camera_position_m": [
+    0.162,
+    -0.0468,
+    0.2681
+   ],
+   "optical_axis_base": [
+    0.2975,
+    -0.1518,
+    -0.9426
+   ],
+   "image_x_axis_base": [
+    -0.1344,
+    -0.9841,
+    0.1161
+   ],
+   "distance_to_board_centre_m": 0.3051,
+   "tilt_from_board_normal_deg": 19.5,
+   "aim_offset_deg": 20.1,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 69.6,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     274.0,
+     185.0
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.3992,
+     "joint": "j2",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.0135,
+     "pointing_error_deg": 0.0071,
+     "joint_difference_rad": 0.0401
+    },
+    "gripper_link_z_m": {
+     "value": 0.1666,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.2197,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.1855,
+     "base_column": 0.1211,
+     "upper_arm": 0.0844,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.2089,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1666
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 2.0,
+     "ok": true,
+     "min_gripper_z_m": 0.1666,
+     "min_camera_body_z_m": 0.2089,
+     "max_abs_j2_torque_nm": 1.004,
+     "max_abs_predicted_j2_sag_mrad": 3.4
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     -0.895,
+     -7.367,
+     -1.689,
+     -0.095,
+     -0.004
+    ],
+    "j2_torque": {
+     "nm": -0.895,
+     "fraction_of_cap": 0.0895,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     -0.604,
+     -6.453,
+     -1.439,
+     -0.024,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": -2.9,
+     "j3": -11.4,
+     "j4": -6.3,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.1581,
+     "camera_body_z_m": 0.2125,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "p02",
+   "role": "solve",
+   "q_rad": [
+    -0.683834,
+    -0.503637,
+    -0.764384,
+    1.173468,
+    -0.044709,
+    0.159331
+   ],
+   "camera_position_m": [
+    0.1197,
+    -0.096,
+    0.284
+   ],
+   "optical_axis_base": [
+    0.1824,
+    0.0704,
+    -0.9807
+   ],
+   "image_x_axis_base": [
+    -0.678,
+    -0.7133,
+    -0.1773
+   ],
+   "distance_to_board_centre_m": 0.3498,
+   "tilt_from_board_normal_deg": 11.3,
+   "aim_offset_deg": 24.6,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 33.0,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     228.0,
+     197.0
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.3965,
+     "joint": "j4",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.0103,
+     "pointing_error_deg": 0.0041,
+     "joint_difference_rad": 0.0233
+    },
+    "gripper_link_z_m": {
+     "value": 0.1739,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.237,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.2201,
+     "base_column": 0.0774,
+     "upper_arm": 0.0928,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.2089,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1703
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 2.65,
+     "ok": true,
+     "min_gripper_z_m": 0.1703,
+     "min_camera_body_z_m": 0.2089,
+     "max_abs_j2_torque_nm": 1.105,
+     "max_abs_predicted_j2_sag_mrad": 4.8
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     -1.102,
+     -6.75,
+     -1.411,
+     -0.052,
+     -0.012
+    ],
+    "j2_torque": {
+     "nm": -1.102,
+     "fraction_of_cap": 0.1102,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     -0.624,
+     -5.921,
+     -1.202,
+     -0.008,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": -4.8,
+     "j3": -10.4,
+     "j4": -5.2,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.1678,
+     "camera_body_z_m": 0.2314,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "p03",
+   "role": "solve",
+   "q_rad": [
+    -0.687431,
+    -0.504539,
+    -0.590094,
+    0.924807,
+    -0.297977,
+    0.323475
+   ],
+   "camera_position_m": [
+    0.145,
+    -0.1005,
+    0.2544
+   ],
+   "optical_axis_base": [
+    0.3862,
+    0.2698,
+    -0.8821
+   ],
+   "image_x_axis_base": [
+    -0.5828,
+    -0.6698,
+    -0.4601
+   ],
+   "distance_to_board_centre_m": 0.3144,
+   "tilt_from_board_normal_deg": 28.1,
+   "aim_offset_deg": 8.0,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 58.0,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     361.9,
+     226.9
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.5045,
+     "joint": "j2",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.0098,
+     "pointing_error_deg": 0.0037,
+     "joint_difference_rad": 0.0211
+    },
+    "gripper_link_z_m": {
+     "value": 0.1519,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.2007,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.1856,
+     "base_column": 0.1109,
+     "upper_arm": 0.0864,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.1988,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1517
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 2.39,
+     "ok": true,
+     "min_gripper_z_m": 0.1517,
+     "min_camera_body_z_m": 0.1988,
+     "max_abs_j2_torque_nm": 0.995,
+     "max_abs_predicted_j2_sag_mrad": 3.3
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     -0.535,
+     -7.313,
+     -1.487,
+     -0.141,
+     -0.022
+    ],
+    "j2_torque": {
+     "nm": -0.535,
+     "fraction_of_cap": 0.0535,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     -0.505,
+     -6.412,
+     -1.27,
+     -0.049,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": -0.3,
+     "j3": -11.3,
+     "j4": -5.4,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.1439,
+     "camera_body_z_m": 0.1935,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "p04",
+   "role": "solve",
+   "q_rad": [
+    -0.529976,
+    -0.651635,
+    -0.859383,
+    1.158874,
+    -0.153361,
+    0.843232
+   ],
+   "camera_position_m": [
+    0.1325,
+    -0.1054,
+    0.2872
+   ],
+   "optical_axis_base": [
+    0.439,
+    0.3878,
+    -0.8105
+   ],
+   "image_x_axis_base": [
+    -0.7773,
+    -0.2884,
+    -0.5591
+   ],
+   "distance_to_board_centre_m": 0.3488,
+   "tilt_from_board_normal_deg": 35.9,
+   "aim_offset_deg": 5.5,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 61.1,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     418.8,
+     206.7
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.4111,
+     "joint": "j4",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.0081,
+     "pointing_error_deg": 0.0089,
+     "joint_difference_rad": 0.0375
+    },
+    "gripper_link_z_m": {
+     "value": 0.1904,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.2385,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.2389,
+     "base_column": 0.0972,
+     "upper_arm": 0.1126,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.2089,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1815
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 2.98,
+     "ok": true,
+     "min_gripper_z_m": 0.1815,
+     "min_camera_body_z_m": 0.2089,
+     "max_abs_j2_torque_nm": 0.999,
+     "max_abs_predicted_j2_sag_mrad": 3.3
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     -0.284,
+     -6.84,
+     -1.336,
+     -0.086,
+     -0.022
+    ],
+    "j2_torque": {
+     "nm": -0.284,
+     "fraction_of_cap": 0.0284,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     -0.411,
+     -6.015,
+     -1.151,
+     -0.028,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": 1.3,
+     "j3": -10.3,
+     "j4": -4.6,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.1833,
+     "camera_body_z_m": 0.2325,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "p05",
+   "role": "solve",
+   "q_rad": [
+    -0.160606,
+    -0.468451,
+    -0.65247,
+    0.723757,
+    -0.162912,
+    0.642301
+   ],
+   "camera_position_m": [
+    0.1775,
+    -0.0429,
+    0.3095
+   ],
+   "optical_axis_base": [
+    0.5288,
+    0.4126,
+    -0.7417
+   ],
+   "image_x_axis_base": [
+    -0.28,
+    -0.7401,
+    -0.6114
+   ],
+   "distance_to_board_centre_m": 0.3356,
+   "tilt_from_board_normal_deg": 42.1,
+   "aim_offset_deg": 21.6,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 21.9,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     589.7,
+     262.6
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.4685,
+     "joint": "j2",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.007,
+     "pointing_error_deg": 0.0043,
+     "joint_difference_rad": 0.0114
+    },
+    "gripper_link_z_m": {
+     "value": 0.2215,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.2524,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.2225,
+     "base_column": 0.1461,
+     "upper_arm": 0.1226,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.2089,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1917
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 2.27,
+     "ok": true,
+     "min_gripper_z_m": 0.1917,
+     "min_camera_body_z_m": 0.2089,
+     "max_abs_j2_torque_nm": 1.01,
+     "max_abs_predicted_j2_sag_mrad": 3.4
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     -0.613,
+     -7.388,
+     -1.815,
+     -0.058,
+     -0.028
+    ],
+    "j2_torque": {
+     "nm": -0.613,
+     "fraction_of_cap": 0.0613,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     -0.531,
+     -6.472,
+     -1.549,
+     -0.019,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": -0.8,
+     "j3": -11.4,
+     "j4": -6.6,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.2119,
+     "camera_body_z_m": 0.2443,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "p06",
+   "role": "solve",
+   "q_rad": [
+    -0.269218,
+    -0.426021,
+    -0.380351,
+    0.604635,
+    -0.499182,
+    -0.089546
+   ],
+   "camera_position_m": [
+    0.1831,
+    0.0032,
+    0.2435
+   ],
+   "optical_axis_base": [
+    0.3595,
+    0.3183,
+    -0.8772
+   ],
+   "image_x_axis_base": [
+    0.2203,
+    -0.9424,
+    -0.2517
+   ],
+   "distance_to_board_centre_m": 0.2701,
+   "tilt_from_board_normal_deg": 28.7,
+   "aim_offset_deg": 19.5,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 42.4,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     572.2,
+     238.2
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.3804,
+     "joint": "j3",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.013,
+     "pointing_error_deg": 0.0039,
+     "joint_difference_rad": 0.0245
+    },
+    "gripper_link_z_m": {
+     "value": 0.1453,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.1912,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.1502,
+     "base_column": 0.1002,
+     "upper_arm": 0.0633,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.1912,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1453
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 2.0,
+     "ok": true,
+     "min_gripper_z_m": 0.1453,
+     "min_camera_body_z_m": 0.1912,
+     "max_abs_j2_torque_nm": 0.995,
+     "max_abs_predicted_j2_sag_mrad": 3.3
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     -0.429,
+     -7.737,
+     -1.663,
+     -0.179,
+     -0.018
+    ],
+    "j2_torque": {
+     "nm": -0.429,
+     "fraction_of_cap": 0.0429,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     -0.502,
+     -6.772,
+     -1.417,
+     -0.065,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": 0.7,
+     "j3": -12.1,
+     "j4": -6.1,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.1355,
+     "camera_body_z_m": 0.1823,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "p07",
+   "role": "solve",
+   "q_rad": [
+    -0.371609,
+    -0.581212,
+    -0.666988,
+    0.733274,
+    -0.32434,
+    -0.796984
+   ],
+   "camera_position_m": [
+    0.1869,
+    0.0024,
+    0.2967
+   ],
+   "optical_axis_base": [
+    0.4225,
+    -0.234,
+    -0.8756
+   ],
+   "image_x_axis_base": [
+    0.3635,
+    -0.8412,
+    0.4002
+   ],
+   "distance_to_board_centre_m": 0.3175,
+   "tilt_from_board_normal_deg": 28.9,
+   "aim_offset_deg": 14.0,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 72.7,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     312.1,
+     230.9
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.5812,
+     "joint": "j2",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.0409,
+     "pointing_error_deg": 0.0195,
+     "joint_difference_rad": 0.0631
+    },
+    "gripper_link_z_m": {
+     "value": 0.2056,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.2462,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.217,
+     "base_column": 0.1532,
+     "upper_arm": 0.1249,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.2089,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1917
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 2.32,
+     "ok": true,
+     "min_gripper_z_m": 0.1917,
+     "min_camera_body_z_m": 0.2089,
+     "max_abs_j2_torque_nm": 0.995,
+     "max_abs_predicted_j2_sag_mrad": 4.0
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     0.027,
+     -7.518,
+     -1.693,
+     -0.144,
+     0.006
+    ],
+    "j2_torque": {
+     "nm": 0.027,
+     "fraction_of_cap": 0.0027,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     -0.368,
+     -6.592,
+     -1.451,
+     -0.043,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": 4.0,
+     "j3": -11.6,
+     "j4": -6.1,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.195,
+     "camera_body_z_m": 0.2378,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "p08",
+   "role": "solve",
+   "q_rad": [
+    -0.191773,
+    -0.935975,
+    -0.805411,
+    0.80774,
+    -0.237574,
+    -0.627248
+   ],
+   "camera_position_m": [
+    0.2407,
+    0.0119,
+    0.2733
+   ],
+   "optical_axis_base": [
+    0.1325,
+    -0.0981,
+    -0.9863
+   ],
+   "image_x_axis_base": [
+    0.4492,
+    -0.8811,
+    0.1479
+   ],
+   "distance_to_board_centre_m": 0.2799,
+   "tilt_from_board_normal_deg": 9.5,
+   "aim_offset_deg": 5.6,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 22.1,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     413.6,
+     206.3
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.7623,
+     "joint": "j4",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.0334,
+     "pointing_error_deg": 0.0187,
+     "joint_difference_rad": 0.0597
+    },
+    "gripper_link_z_m": {
+     "value": 0.1663,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.2271,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.2115,
+     "base_column": 0.1615,
+     "upper_arm": 0.1512,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.2089,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1663
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 3.25,
+     "ok": true,
+     "min_gripper_z_m": 0.1663,
+     "min_camera_body_z_m": 0.2089,
+     "max_abs_j2_torque_nm": 2.233,
+     "max_abs_predicted_j2_sag_mrad": 20.3
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     2.233,
+     -7.539,
+     -1.36,
+     -0.155,
+     -0.001
+    ],
+    "j2_torque": {
+     "nm": 2.233,
+     "fraction_of_cap": 0.2233,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     0.207,
+     -6.606,
+     -1.162,
+     -0.042,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": 20.3,
+     "j3": -11.7,
+     "j4": -5.0,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.1511,
+     "camera_body_z_m": 0.2144,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "p09",
+   "role": "solve",
+   "q_rad": [
+    0.053944,
+    -0.845948,
+    -0.594085,
+    0.476629,
+    0.222512,
+    -0.115336
+   ],
+   "camera_position_m": [
+    0.2526,
+    0.0067,
+    0.258
+   ],
+   "optical_axis_base": [
+    0.2617,
+    -0.1862,
+    -0.947
+   ],
+   "image_x_axis_base": [
+    -0.0036,
+    -0.9814,
+    0.192
+   ],
+   "distance_to_board_centre_m": 0.2624,
+   "tilt_from_board_normal_deg": 18.7,
+   "aim_offset_deg": 10.5,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 26.1,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     346.0,
+     284.0
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.5941,
+     "joint": "j3",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.0097,
+     "pointing_error_deg": 0.0023,
+     "joint_difference_rad": 0.0039
+    },
+    "gripper_link_z_m": {
+     "value": 0.1566,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.2089,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.1803,
+     "base_column": 0.1303,
+     "upper_arm": 0.1336,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.2089,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1566
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 2.94,
+     "ok": true,
+     "min_gripper_z_m": 0.1566,
+     "min_camera_body_z_m": 0.2089,
+     "max_abs_j2_torque_nm": 1.965,
+     "max_abs_predicted_j2_sag_mrad": 18.5
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     1.965,
+     -7.901,
+     -1.649,
+     0.044,
+     -0.001
+    ],
+    "j2_torque": {
+     "nm": 1.965,
+     "fraction_of_cap": 0.1965,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     0.111,
+     -6.894,
+     -1.391,
+     0.033,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": 18.5,
+     "j3": -12.6,
+     "j4": -6.5,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.1393,
+     "camera_body_z_m": 0.1938,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "p10",
+   "role": "solve",
+   "q_rad": [
+    0.294529,
+    -0.658764,
+    -0.82903,
+    0.835302,
+    0.548515,
+    -0.329904
+   ],
+   "camera_position_m": [
+    0.2001,
+    0.0345,
+    0.3321
+   ],
+   "optical_axis_base": [
+    0.3403,
+    -0.4706,
+    -0.8141
+   ],
+   "image_x_axis_base": [
+    0.0885,
+    -0.8458,
+    0.526
+   ],
+   "distance_to_board_centre_m": 0.3485,
+   "tilt_from_board_normal_deg": 35.5,
+   "aim_offset_deg": 23.1,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 36.3,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     234.3,
+     244.4
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.6588,
+     "joint": "j2",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.0125,
+     "pointing_error_deg": 0.0041,
+     "joint_difference_rad": 0.0003
+    },
+    "gripper_link_z_m": {
+     "value": 0.2493,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.2822,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.2534,
+     "base_column": 0.1539,
+     "upper_arm": 0.1567,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.2089,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1917
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 2.88,
+     "ok": true,
+     "min_gripper_z_m": 0.1917,
+     "min_camera_body_z_m": 0.2089,
+     "max_abs_j2_torque_nm": 0.996,
+     "max_abs_predicted_j2_sag_mrad": 5.3
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     0.209,
+     -7.294,
+     -1.683,
+     0.138,
+     0.011
+    ],
+    "j2_torque": {
+     "nm": 0.209,
+     "fraction_of_cap": 0.0209,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     -0.32,
+     -6.351,
+     -1.394,
+     0.072,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": 5.3,
+     "j3": -11.8,
+     "j4": -7.2,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.2384,
+     "camera_body_z_m": 0.2725,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "p11",
+   "role": "solve",
+   "q_rad": [
+    0.586041,
+    -0.766939,
+    -0.684515,
+    0.803386,
+    0.18479,
+    -0.083809
+   ],
+   "camera_position_m": [
+    0.1882,
+    0.1186,
+    0.2618
+   ],
+   "optical_axis_base": [
+    0.1726,
+    -0.0683,
+    -0.9826
+   ],
+   "image_x_axis_base": [
+    0.5242,
+    -0.8382,
+    0.1503
+   ],
+   "distance_to_board_centre_m": 0.3084,
+   "tilt_from_board_normal_deg": 10.7,
+   "aim_offset_deg": 22.6,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 38.1,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     599.3,
+     247.8
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.6845,
+     "joint": "j3",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.0108,
+     "pointing_error_deg": 0.0045,
+     "joint_difference_rad": 0.0154
+    },
+    "gripper_link_z_m": {
+     "value": 0.1554,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.215,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.197,
+     "base_column": 0.147,
+     "upper_arm": 0.1242,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.2089,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1554
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 2.66,
+     "ok": true,
+     "min_gripper_z_m": 0.1554,
+     "min_camera_body_z_m": 0.2089,
+     "max_abs_j2_torque_nm": 1.129,
+     "max_abs_predicted_j2_sag_mrad": 12.2
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     1.129,
+     -7.578,
+     -1.453,
+     0.036,
+     -0.001
+    ],
+    "j2_torque": {
+     "nm": 1.129,
+     "fraction_of_cap": 0.1129,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     -0.087,
+     -6.626,
+     -1.228,
+     0.032,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": 12.2,
+     "j3": -11.9,
+     "j4": -5.6,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.1429,
+     "camera_body_z_m": 0.2038,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "p12",
+   "role": "solve",
+   "q_rad": [
+    0.36136,
+    -0.533017,
+    -0.725087,
+    0.879892,
+    0.461921,
+    0.396193
+   ],
+   "camera_position_m": [
+    0.1768,
+    0.01,
+    0.3186
+   ],
+   "optical_axis_base": [
+    0.3952,
+    -0.0112,
+    -0.9185
+   ],
+   "image_x_axis_base": [
+    -0.1985,
+    -0.9773,
+    -0.0735
+   ],
+   "distance_to_board_centre_m": 0.3417,
+   "tilt_from_board_normal_deg": 23.3,
+   "aim_offset_deg": 2.4,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 73.0,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     429.8,
+     262.9
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.533,
+     "joint": "j2",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.0294,
+     "pointing_error_deg": 0.0168,
+     "joint_difference_rad": 0.0447
+    },
+    "gripper_link_z_m": {
+     "value": 0.2178,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.2715,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.2286,
+     "base_column": 0.1318,
+     "upper_arm": 0.1283,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.2089,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1917
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 2.52,
+     "ok": true,
+     "min_gripper_z_m": 0.1917,
+     "min_camera_body_z_m": 0.2089,
+     "max_abs_j2_torque_nm": 1.002,
+     "max_abs_predicted_j2_sag_mrad": 3.3
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     -0.512,
+     -7.208,
+     -1.659,
+     0.129,
+     -0.012
+    ],
+    "j2_torque": {
+     "nm": -0.512,
+     "fraction_of_cap": 0.0512,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     -0.499,
+     -6.296,
+     -1.393,
+     0.063,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": -0.1,
+     "j3": -11.4,
+     "j4": -6.6,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.2089,
+     "camera_body_z_m": 0.2642,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "p13",
+   "role": "solve",
+   "q_rad": [
+    0.608871,
+    -0.500243,
+    -0.613065,
+    0.873603,
+    0.399288,
+    0.537502
+   ],
+   "camera_position_m": [
+    0.1676,
+    0.0492,
+    0.2798
+   ],
+   "optical_axis_base": [
+    0.3072,
+    0.1702,
+    -0.9363
+   ],
+   "image_x_axis_base": [
+    -0.0024,
+    -0.9837,
+    -0.1796
+   ],
+   "distance_to_board_centre_m": 0.3134,
+   "tilt_from_board_normal_deg": 20.6,
+   "aim_offset_deg": 20.1,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 59.7,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     563.7,
+     183.4
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.5002,
+     "joint": "j2",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.0421,
+     "pointing_error_deg": 0.0217,
+     "joint_difference_rad": 0.0554
+    },
+    "gripper_link_z_m": {
+     "value": 0.1755,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.23,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.1969,
+     "base_column": 0.123,
+     "upper_arm": 0.1008,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.2088,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1722
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 2.13,
+     "ok": true,
+     "min_gripper_z_m": 0.1722,
+     "min_camera_body_z_m": 0.2088,
+     "max_abs_j2_torque_nm": 0.995,
+     "max_abs_predicted_j2_sag_mrad": 3.3
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     -0.523,
+     -7.344,
+     -1.583,
+     0.121,
+     -0.015
+    ],
+    "j2_torque": {
+     "nm": -0.523,
+     "fraction_of_cap": 0.0523,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     -0.507,
+     -6.423,
+     -1.337,
+     0.06,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": -0.2,
+     "j3": -11.5,
+     "j4": -6.1,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.1668,
+     "camera_body_z_m": 0.2228,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "p14",
+   "role": "solve",
+   "q_rad": [
+    0.798877,
+    -0.271913,
+    -0.326439,
+    0.635789,
+    0.851523,
+    0.27724
+   ],
+   "camera_position_m": [
+    0.1507,
+    0.0516,
+    0.2518
+   ],
+   "optical_axis_base": [
+    0.5777,
+    -0.1323,
+    -0.8054
+   ],
+   "image_x_axis_base": [
+    -0.0294,
+    -0.9895,
+    0.1415
+   ],
+   "distance_to_board_centre_m": 0.2973,
+   "tilt_from_board_normal_deg": 36.3,
+   "aim_offset_deg": 5.5,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 54.0,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     435.0,
+     287.1
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.2719,
+     "joint": "j2",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.0456,
+     "pointing_error_deg": 0.0206,
+     "joint_difference_rad": 0.0374
+    },
+    "gripper_link_z_m": {
+     "value": 0.1668,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.2037,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.1446,
+     "base_column": 0.0946,
+     "upper_arm": 0.0559,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.1984,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.16
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 2.77,
+     "ok": true,
+     "min_gripper_z_m": 0.16,
+     "min_camera_body_z_m": 0.1984,
+     "max_abs_j2_torque_nm": 1.079,
+     "max_abs_predicted_j2_sag_mrad": 4.0
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     -1.079,
+     -7.562,
+     -1.669,
+     0.203,
+     -0.006
+    ],
+    "j2_torque": {
+     "nm": -1.079,
+     "fraction_of_cap": 0.1079,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     -0.677,
+     -6.566,
+     -1.366,
+     0.092,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": -4.0,
+     "j3": -12.4,
+     "j4": -7.6,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.1583,
+     "camera_body_z_m": 0.1955,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "p15",
+   "role": "solve",
+   "q_rad": [
+    0.633409,
+    -0.105385,
+    -0.370104,
+    0.889752,
+    0.686108,
+    0.997505
+   ],
+   "camera_position_m": [
+    0.1278,
+    -0.0169,
+    0.2412
+   ],
+   "optical_axis_base": [
+    0.6019,
+    0.2385,
+    -0.7621
+   ],
+   "image_x_axis_base": [
+    -0.3302,
+    -0.7946,
+    -0.5095
+   ],
+   "distance_to_board_centre_m": 0.2969,
+   "tilt_from_board_normal_deg": 40.3,
+   "aim_offset_deg": 10.9,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 69.1,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     497.2,
+     219.7
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.1054,
+     "joint": "j2",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.0781,
+     "pointing_error_deg": 0.0314,
+     "joint_difference_rad": 0.0592
+    },
+    "gripper_link_z_m": {
+     "value": 0.1527,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.1845,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.145,
+     "base_column": 0.095,
+     "upper_arm": 0.0427,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.1816,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1512
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 2.2,
+     "ok": true,
+     "min_gripper_z_m": 0.1512,
+     "min_camera_body_z_m": 0.1816,
+     "max_abs_j2_torque_nm": 1.941,
+     "max_abs_predicted_j2_sag_mrad": 10.8
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     -1.941,
+     -6.983,
+     -1.657,
+     0.184,
+     -0.026
+    ],
+    "j2_torque": {
+     "nm": -1.941,
+     "fraction_of_cap": 0.1941,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     -0.864,
+     -6.098,
+     -1.389,
+     0.083,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": -10.8,
+     "j3": -11.1,
+     "j4": -6.7,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.1465,
+     "camera_body_z_m": 0.179,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "p16",
+   "role": "solve",
+   "q_rad": [
+    0.002505,
+    -0.511695,
+    -0.806486,
+    1.090345,
+    -0.118943,
+    -0.591294
+   ],
+   "camera_position_m": [
+    0.1478,
+    0.047,
+    0.305
+   ],
+   "optical_axis_base": [
+    0.2694,
+    -0.1577,
+    -0.95
+   ],
+   "image_x_axis_base": [
+    0.4985,
+    -0.8212,
+    0.2777
+   ],
+   "distance_to_board_centre_m": 0.3442,
+   "tilt_from_board_normal_deg": 18.2,
+   "aim_offset_deg": 10.6,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 26.4,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     457.1,
+     176.4
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.4797,
+     "joint": "j4",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.0076,
+     "pointing_error_deg": 0.0066,
+     "joint_difference_rad": 0.0388
+    },
+    "gripper_link_z_m": {
+     "value": 0.2039,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.2564,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.2371,
+     "base_column": 0.098,
+     "upper_arm": 0.1188,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.2089,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1914
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 2.8,
+     "ok": true,
+     "min_gripper_z_m": 0.1914,
+     "min_camera_body_z_m": 0.2089,
+     "max_abs_j2_torque_nm": 1.083,
+     "max_abs_predicted_j2_sag_mrad": 4.3
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     -1.029,
+     -6.787,
+     -1.562,
+     -0.093,
+     0.003
+    ],
+    "j2_torque": {
+     "nm": -1.029,
+     "fraction_of_cap": 0.1029,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     -0.607,
+     -5.952,
+     -1.331,
+     -0.019,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": -4.2,
+     "j3": -10.4,
+     "j4": -5.8,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.1972,
+     "camera_body_z_m": 0.2507,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "p17",
+   "role": "solve",
+   "q_rad": [
+    -0.481595,
+    -1.010657,
+    -1.057618,
+    1.16434,
+    -0.765507,
+    -0.435131
+   ],
+   "camera_position_m": [
+    0.2273,
+    -0.0265,
+    0.3403
+   ],
+   "optical_axis_base": [
+    0.0897,
+    0.4622,
+    -0.8823
+   ],
+   "image_x_axis_base": [
+    0.2999,
+    -0.8572,
+    -0.4186
+   ],
+   "distance_to_board_centre_m": 0.349,
+   "tilt_from_board_normal_deg": 28.1,
+   "aim_offset_deg": 23.9,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 58.7,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     610.7,
+     246.3
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.4057,
+     "joint": "j4",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.0596,
+     "pointing_error_deg": 0.0336,
+     "joint_difference_rad": 0.0713
+    },
+    "gripper_link_z_m": {
+     "value": 0.2388,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.2858,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.2623,
+     "base_column": 0.155,
+     "upper_arm": 0.1657,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.2089,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1894
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 3.67,
+     "ok": true,
+     "min_gripper_z_m": 0.1894,
+     "min_camera_body_z_m": 0.2089,
+     "max_abs_j2_torque_nm": 2.174,
+     "max_abs_predicted_j2_sag_mrad": 19.5
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     2.174,
+     -6.925,
+     -1.016,
+     -0.368,
+     -0.022
+    ],
+    "j2_torque": {
+     "nm": 2.174,
+     "fraction_of_cap": 0.2174,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     0.226,
+     -6.079,
+     -0.866,
+     -0.139,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": 19.5,
+     "j3": -10.6,
+     "j4": -3.8,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.2276,
+     "camera_body_z_m": 0.2742,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "p18",
+   "role": "solve",
+   "q_rad": [
+    -0.30966,
+    -1.104703,
+    -0.958967,
+    1.104726,
+    0.236784,
+    0.685612
+   ],
+   "camera_position_m": [
+    0.2143,
+    -0.1214,
+    0.2601
+   ],
+   "optical_axis_base": [
+    -0.0253,
+    0.1857,
+    -0.9823
+   ],
+   "image_x_axis_base": [
+    -0.8482,
+    -0.524,
+    -0.0772
+   ],
+   "distance_to_board_centre_m": 0.2995,
+   "tilt_from_board_normal_deg": 10.8,
+   "aim_offset_deg": 23.0,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 35.1,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     236.3,
+     266.1
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.4653,
+     "joint": "j4",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.045,
+     "pointing_error_deg": 0.0237,
+     "joint_difference_rad": 0.085
+    },
+    "gripper_link_z_m": {
+     "value": 0.1499,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.2217,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.2173,
+     "base_column": 0.1417,
+     "upper_arm": 0.1556,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.2086,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1497
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 3.84,
+     "ok": true,
+     "min_gripper_z_m": 0.1497,
+     "min_camera_body_z_m": 0.2086,
+     "max_abs_j2_torque_nm": 3.027,
+     "max_abs_predicted_j2_sag_mrad": 25.8
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     3.027,
+     -7.042,
+     -0.849,
+     0.091,
+     -0.006
+    ],
+    "j2_torque": {
+     "nm": 3.027,
+     "fraction_of_cap": 0.3027,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     0.444,
+     -6.188,
+     -0.733,
+     0.05,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": 25.8,
+     "j3": -10.7,
+     "j4": -2.9,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.1365,
+     "camera_body_z_m": 0.2092,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "v01",
+   "role": "validation",
+   "q_rad": [
+    -0.060404,
+    -0.564107,
+    -0.497193,
+    0.582661,
+    0.036147,
+    0.717223
+   ],
+   "camera_position_m": [
+    0.1978,
+    -0.0473,
+    0.2544
+   ],
+   "optical_axis_base": [
+    0.4759,
+    0.3303,
+    -0.8151
+   ],
+   "image_x_axis_base": [
+    -0.4271,
+    -0.7234,
+    -0.5425
+   ],
+   "distance_to_board_centre_m": 0.2782,
+   "tilt_from_board_normal_deg": 35.4,
+   "aim_offset_deg": 12.5,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 20.8,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     515.1,
+     251.5
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.4972,
+     "joint": "j3",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.0188,
+     "pointing_error_deg": 0.0065,
+     "joint_difference_rad": 0.0321
+    },
+    "gripper_link_z_m": {
+     "value": 0.1588,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.1984,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.1753,
+     "base_column": 0.1253,
+     "upper_arm": 0.0974,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.1984,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1588
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 2.0,
+     "ok": true,
+     "min_gripper_z_m": 0.1588,
+     "min_camera_body_z_m": 0.1984,
+     "max_abs_j2_torque_nm": 0.995,
+     "max_abs_predicted_j2_sag_mrad": 5.8
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     0.253,
+     -7.828,
+     -1.723,
+     -0.005,
+     -0.026
+    ],
+    "j2_torque": {
+     "nm": 0.253,
+     "fraction_of_cap": 0.0253,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     -0.328,
+     -6.852,
+     -1.472,
+     0.005,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": 5.8,
+     "j3": -12.2,
+     "j4": -6.3,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.1467,
+     "camera_body_z_m": 0.1884,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "v02",
+   "role": "validation",
+   "q_rad": [
+    0.006449,
+    -0.760946,
+    -0.582221,
+    0.613924,
+    0.403999,
+    -0.081769
+   ],
+   "camera_position_m": [
+    0.2295,
+    -0.023,
+    0.2532
+   ],
+   "optical_axis_base": [
+    0.1622,
+    -0.3267,
+    -0.9311
+   ],
+   "image_x_axis_base": [
+    -0.1848,
+    -0.937,
+    0.2966
+   ],
+   "distance_to_board_centre_m": 0.2639,
+   "tilt_from_board_normal_deg": 21.4,
+   "aim_offset_deg": 24.7,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 17.0,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     221.1,
+     227.5
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.5822,
+     "joint": "j3",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.0095,
+     "pointing_error_deg": 0.0034,
+     "joint_difference_rad": 0.0039
+    },
+    "gripper_link_z_m": {
+     "value": 0.1546,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.2036,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.1792,
+     "base_column": 0.1292,
+     "upper_arm": 0.1178,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.2036,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1546
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 2.64,
+     "ok": true,
+     "min_gripper_z_m": 0.1546,
+     "min_camera_body_z_m": 0.2036,
+     "max_abs_j2_torque_nm": 1.291,
+     "max_abs_predicted_j2_sag_mrad": 13.5
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     1.291,
+     -7.777,
+     -1.558,
+     0.114,
+     0.003
+    ],
+    "j2_torque": {
+     "nm": 1.291,
+     "fraction_of_cap": 0.1291,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     -0.059,
+     -6.782,
+     -1.305,
+     0.063,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": 13.5,
+     "j3": -12.4,
+     "j4": -6.3,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.1407,
+     "camera_body_z_m": 0.191,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "v03",
+   "role": "validation",
+   "q_rad": [
+    -0.552436,
+    -0.646569,
+    -0.804889,
+    1.252874,
+    0.06863,
+    0.693541
+   ],
+   "camera_position_m": [
+    0.1126,
+    -0.1129,
+    0.2659
+   ],
+   "optical_axis_base": [
+    0.217,
+    0.244,
+    -0.9452
+   ],
+   "image_x_axis_base": [
+    -0.8899,
+    -0.3485,
+    -0.2943
+   ],
+   "distance_to_board_centre_m": 0.3444,
+   "tilt_from_board_normal_deg": 19.1,
+   "aim_offset_deg": 21.9,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 75.2,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     245.5,
+     234.2
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.3171,
+     "joint": "j4",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.0078,
+     "pointing_error_deg": 0.0075,
+     "joint_difference_rad": 0.0331
+    },
+    "gripper_link_z_m": {
+     "value": 0.1575,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.2207,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.2191,
+     "base_column": 0.0684,
+     "upper_arm": 0.0858,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.2022,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1526
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 2.79,
+     "ok": true,
+     "min_gripper_z_m": 0.1525,
+     "min_camera_body_z_m": 0.2022,
+     "max_abs_j2_torque_nm": 0.995,
+     "max_abs_predicted_j2_sag_mrad": 3.3
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     -0.386,
+     -6.766,
+     -1.121,
+     0.007,
+     -0.014
+    ],
+    "j2_torque": {
+     "nm": -0.386,
+     "fraction_of_cap": 0.0386,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     -0.434,
+     -5.95,
+     -0.965,
+     0.014,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": 0.5,
+     "j3": -10.2,
+     "j4": -3.9,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.1514,
+     "camera_body_z_m": 0.2154,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  },
+  {
+   "id": "v04",
+   "role": "validation",
+   "q_rad": [
+    -0.799419,
+    -0.838805,
+    -0.90965,
+    1.084558,
+    -0.637831,
+    -0.637834
+   ],
+   "camera_position_m": [
+    0.1858,
+    -0.072,
+    0.3214
+   ],
+   "optical_axis_base": [
+    0.236,
+    0.1517,
+    -0.9599
+   ],
+   "image_x_axis_base": [
+    0.0959,
+    -0.9866,
+    -0.1323
+   ],
+   "distance_to_board_centre_m": 0.3486,
+   "tilt_from_board_normal_deg": 16.3,
+   "aim_offset_deg": 6.5,
+   "view": {
+    "whole_board_in_view": true,
+    "outline_margin_px": 103.8,
+    "corners_in_image": 25,
+    "charuco_corners_detected_sim": 25,
+    "board_centre_px": [
+     396.6,
+     204.2
+    ]
+   },
+   "checks": {
+    "joint_limit_margin_rad": {
+     "min": 0.4854,
+     "joint": "j4",
+     "required": 0.05
+    },
+    "fk_agreement_max_abs": 0.0,
+    "ik_consistency": {
+     "ok": true,
+     "position_error_mm": 0.0798,
+     "pointing_error_deg": 0.0423,
+     "joint_difference_rad": 0.0844
+    },
+    "gripper_link_z_m": {
+     "value": 0.2148,
+     "required": 0.135,
+     "guard_floor": 0.045
+    },
+    "camera_body_z_m": {
+     "value": 0.2734,
+     "box": "camera_mount_link",
+     "required": 0.03
+    },
+    "guard_keepout_margins_m": {
+     "link4_5_6_floors": 0.2437,
+     "base_column": 0.1369,
+     "upper_arm": 0.146,
+     "required": 0.01
+    },
+    "survey_checker_problems": [],
+    "motion_clearance_fold_pose_fold": {
+     "min_body_z_m": 0.2089,
+     "lowest_box": "camera_mount_link",
+     "min_gripper_z_m": 0.1848
+    },
+    "approach_from_fold": {
+     "duration_s_x1": 3.16,
+     "ok": true,
+     "min_gripper_z_m": 0.1848,
+     "min_camera_body_z_m": 0.2089,
+     "max_abs_j2_torque_nm": 1.063,
+     "max_abs_predicted_j2_sag_mrad": 11.3
+    },
+    "gravity_model_torque_nm": [
+     0.0,
+     1.063,
+     -7.047,
+     -1.189,
+     -0.313,
+     -0.012
+    ],
+    "j2_torque": {
+     "nm": 1.063,
+     "fraction_of_cap": 0.1063,
+     "limit_fraction": 0.85
+    },
+    "runner_feed_forward_today_nm": [
+     0.0,
+     -0.071,
+     -6.187,
+     -1.017,
+     -0.113,
+     -0.0
+    ],
+    "predicted_sag_mrad": {
+     "j2": 11.3,
+     "j3": -10.7,
+     "j4": -4.3,
+     "j2_limit": 30.0,
+     "hard_limit": 50.0
+    },
+    "sagged_1p5x": {
+     "gripper_link_z_m": 0.2053,
+     "camera_body_z_m": 0.264,
+     "survey_checker_problems": []
+    }
+   },
+   "all_checks_pass": true
+  }
+ ],
+ "refreshed": [
+  {
+   "utc": "2026-11-15T01:27:53Z",
+   "what": "check values recomputed for the same poses",
+   "why": "2026-11-15 arm_guard gripper_link floor 0.07 -> 0.045 (operator); same poses"
+  }
+ ]
+}

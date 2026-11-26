@@ -288,7 +288,7 @@ def test_runner_problems_agrees_with_the_runners_own_loader(tmp_path):
             "for f in sys.argv[1:]:\n"
             "    try: d.load_gravity_model(f); print('ok')\n"
             "    except ValueError: print('refused')\n")
-    env = {k: v for k, v in __import__("os").environ.items() if k != "PYTHONPATH"}
+    env = {k: v for k, v in __import__("os").environ.items() if k != "PYTHONPATH"} | {"PYTHONDONTWRITEBYTECODE": "1"}
     out = subprocess.run([str(py), "-c", code, *files], cwd=RUNNER, env=env, capture_output=True, text=True,
                          timeout=120).stdout.split()
     assert out == ["ok" if not gmod.runner_problems(v) else "refused" for v in variants]

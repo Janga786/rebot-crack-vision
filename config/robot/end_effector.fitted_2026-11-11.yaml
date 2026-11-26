@@ -1,0 +1,138 @@
+# end_effector candidate fitted from the 2026-11-11 real search/scan data. INTERIM until the hand-eye calibration.
+# Same schema as config/robot/end_effector.yaml (crackvision.end_effector/1). Select it with config/project.yaml
+# calibration.end_effector. Collision boxes are the CAD ones, unchanged (camera_housing_link follows camera_link).
+# wrist_camera AND tool are fitted.
+schema: crackvision.end_effector/1
+parent_link: gripper_link
+tool:
+  frame: tool_tip
+  xyz_m:
+  - 0.0017
+  - -0.004
+  - 0.0484
+  rpy_rad:
+  - 0.0
+  - 0.0
+  - 0.0
+  pointing_axis:
+  - 1.0
+  - 0.0
+  - 0.0
+  value_status: nominal
+  provenance: fitted_from_search
+  source: 'Fitted 2026-11-11: the closed fingertip is visible in every wrist-camera frame (pixel ~(446,361), depth
+    0.138 m: (0.0082, 0.0358, 0.1382) m in the optical frame, 0.143 m from the optical centre; the CAD prior says
+    0.1015 m). Mapped through the fitted wrist_camera pose of this file. pointing_axis is left at +X of the URDF
+    gripper_link: the real finger axis is about 18 deg off it (toward +Z).'
+  fit_status: 'fitted_from_search (2026-11-11): the closed fingertip as the wrist camera sees it'
+  # the measurement itself, in the D405 colour optical frame (x right, y down, z along the view), m. The hand-eye
+  # solve (crackvision.handeye, 2026-11-12) re-maps it through the measured camera pose, since xyz_m above is this
+  # point mapped through the FITTED camera pose of this file.
+  observed_in_camera_optical_m:
+  - 0.0082
+  - 0.0358
+  - 0.1382
+  fitted_uncertainty:
+    position_sigma_m: 0.008
+    note: 7 views agree to 1.1/0.4/0.6 mm in the camera frame; the point is the camera-side edge of the fingertip,
+      the finger's far side is up to ~10 mm further along -z of the optical view (not seen)
+wrist_camera:
+  model: intel_realsense_d405
+  frame: camera_link
+  xyz_m:
+  - -0.0958
+  - -0.0063
+  - -0.0561
+  rpy_rad:
+  - -3.13051
+  - -0.56746
+  - -0.05646
+  value_status: nominal
+  provenance: fitted_from_search
+  mount: Seeed D405_305_Mount.step, stock ~15 deg downward pitch (Seeed-Projects/reBot-DevArm @590ff16c51099a15a34abb339c6364355fde9235,
+    hardware/reBot_B601_DM/3D_Printed_Parts/, sha256 99df53e11fcdd192830ef205d080db310448cc39b891b62a8f64316f6565c28d)
+    -- pose below is FITTED, see source
+  source: 'Fitted 2026-11-11 from 15 real views of the 14.6 mm crack plate (print02 search stops 0,1,2,4,5 + scan;
+    spec01/spec02 stop 0, spec02 scan; spec03/spec04 sweep stops 0,1 + 20 cm scans), measured joint angles from
+    the runner CSVs, 6-dof correction of the CAD prior: the plate plane seen by the depth camera must be level in
+    base_link, the crack centre must be the same point in every view of a session, and the table must lie at z =
+    0 +- 5 mm (plate top = +14.6 mm, thickness measured from depth). Result vs CAD prior: rotation 17.8 deg about
+    gripper (0.005,-0.986,-0.166), camera centre moved (-17.5, +2.7, +7.9) mm. Residuals: plate tilt 0.35 deg mean
+    / 0.76 max (CAD prior: 17.8), crack-centre spread per session <= 5.2 mm (CAD prior: up to 96 mm). Scripts: scratchpad/fable/{views,measure,gfit,final_ee,write_ee}.py.
+    Valid for J5, J6 near 0 (the crack poses); replace with the hand-eye calibration.'
+  assumptions:
+  - The table the plate lies on is the base plane z = 0 (sets the camera position along its optical axis; the tool
+    block below was derived with the same camera pose, so the tool-to-plate height does not depend on it).
+  - The plate and table are level in base_link.
+  - 'Where the 17.8 deg sits is NOT resolved: a J4 zero offset is excluded by the fit (0.04 +- 0.05 rad), but the
+    camera sees the gripper where the stock 15 deg mount puts it (finger face 14.4 deg to the optical axis). Most
+    consistent: the whole gripper + camera assembly is pitched ~18 deg relative to the URDF near the wrist flange.
+    This file only corrects where the CAMERA and the FINGERTIP are relative to the URDF gripper_link frame.'
+  derived:
+    optical_axis_in_parent:
+    - 0.8419
+    - -0.0476
+    - 0.5375
+    optical_centre_to_tool_tip_m: 0.1429
+    note: optical axis 32.6 deg off the URDF gripper +X (CAD prior 15.0)
+  fit_status: 'fitted_from_search (2026-11-11); NOT a hand-eye calibration. value_status stays ''nominal'' because
+    crackvision.kinematics accepts only nominal|measured: the loader then uses its nominal priors (10 mm, 5 deg)
+    and the commissioning gate is unchanged. The fit''s own estimate is in fitted_uncertainty.'
+  fitted_uncertainty:
+    position_sigma_m: 0.01
+    rotation_sigma_rad: 0.03491
+    note: 'rotation: pitch/roll to 0.2-0.5 deg (plate-plane residual 0.35 deg mean, 0.76 max over 15 views), about
+      the optical axis 2.1 deg; position: 4-11 mm across the optical axis, along it only through the assumption
+      that the table is the base plane z=0 (+-5 mm); without that assumption +-15 mm'
+collision_padding_m: 0.005
+collision:
+- id: camera_mount_link
+  frame: gripper_link
+  box_size_m:
+  - 0.0332
+  - 0.046
+  - 0.0709
+  xyz_m:
+  - -0.0931
+  - 0.0
+  - -0.0576
+  rpy_rad:
+  - 0.0
+  - 0.0
+  - 0.0
+  value_status: nominal
+  source: 'Axis-aligned bounds, in gripper_link, of the stock mount mesh (bowenszhu simulation/assets/seeed_original_d405_15deg.stl,
+    sha256 65e89c83...) placed as for wrist_camera: x [-0.1096,-0.0765], y [-0.023,0.023], z [-0.0930,-0.0221].'
+- id: camera_housing_link
+  frame: camera_link
+  box_size_m:
+  - 0.023
+  - 0.042
+  - 0.042
+  xyz_m:
+  - -0.0078
+  - -0.009
+  - 0.0
+  rpy_rad:
+  - 0.0
+  - 0.0
+  - 0.0
+  value_status: nominal
+  source: 'D405 aluminium housing collision box from realsense-ros 4.57.7 realsense2_description/urdf/_d405.urdf.xacro
+    (Apache-2.0): 23x42x42 mm, centred (3.7 mm - 11.5 mm, -9 mm, 0) in camera_link.'
+allowed_self_collisions:
+- - camera_housing_link
+  - gripper_link
+  - rigidly mounted; CAD clearance 9.2 mm is below the padded proxy
+- - camera_mount_link
+  - gripper_link
+  - screwed to the gripper rail bracket
+- - camera_housing_link
+  - camera_mount_link
+  - camera is clamped in the mount cradle
+- - camera_mount_link
+  - gripper_left
+  - fingers slide along Y only; CAD clearance >= 4.8 mm at full open
+- - camera_mount_link
+  - gripper_right
+  - fingers slide along Y only; CAD clearance >= 4.8 mm at full open

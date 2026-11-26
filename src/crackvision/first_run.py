@@ -684,6 +684,10 @@ REASON_WORDS = {
     "not_a_dark_ridge": "not a dark line on its background",
     "one_sided_edge": "a one-sided edge (a shadow or an object's outline)",
     "joint_like": "straight and even like a joint or a seam",
+    "text_like": "a row of small print (straight, dark-light-dark like letters), not a crack",
+    "no_groove": "a dark line with no groove under it (print, paint or a shadow on a flat surface)",
+    "raised": "higher than the surface around it (a cable or an object), not a groove",
+    "groove_unverified": "depth could not confirm a groove (too narrow, or no depth inside)",
 }
 
 

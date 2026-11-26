@@ -34,7 +34,7 @@ TRAJECTORY_SCHEMA = "crackvision.joint_trajectory/1"
 # ~/rebot_setup/demo_move.py PLAN_VEL_MAX: planned peak speed per joint it refuses above (J1-J3 DM4340P, J4-J6 DM4310)
 RUNNER_SPEED_CAP_RAD_S = np.array([0.60, 0.60, 0.60, 1.20, 1.20, 1.20])
 # arm_guard.toml [[keepout.floor]] gripper_link z_min; the runner's TABLE_Z_MIN is the same number
-GRIPPER_FLOOR_Z_M = 0.12
+GRIPPER_FLOOR_Z_M = 0.045   # 2026-11-15 operator: was 0.07 (spec06 traced ~6 cm over the plate)
 DT_S = 0.05
 REST_Q = np.array([0.0, -0.8, -1.0, 0.0, 0.0, 0.0])
 
@@ -200,7 +200,7 @@ def body_boxes(ik: "ArmIK", ee: kinematics.EndEffector | None = None) -> list[tu
     gripper (camera housing, camera mount), each padded on every side as the config says."""
     import yaml
     ee = ee or kinematics.load_end_effector()
-    cfg = yaml.safe_load(kinematics.DEFAULT_END_EFFECTOR.read_text())
+    cfg = yaml.safe_load(kinematics.end_effector_path().read_text())      # the file in force (CAD unless selected)
     pad = float(cfg.get("collision_padding_m", 0.0))
     out = []
     for c in cfg["collision"]:
@@ -350,7 +350,7 @@ def build_trajectory(ik: ArmIK, pieces: Sequence[Piece], q_start: Sequence[float
     if zg.min() < floor_z_m:
         k = int(zg.argmin())
         raise IKError(f"gripper_link would go to z {zg.min():.3f} m at t={t[k]:.2f} s, below {floor_z_m:.3f} m "
-                      "(arm_guard's floor is 0.12 m): raise the path")
+                      "(arm_guard's gripper_link floor): raise the path")
     v = np.abs(np.diff(q, axis=0)) / np.diff(t)[:, None]
     rep = TrajectoryReport(
         n_points=len(t), duration_s=round(float(t[-1]), 3),

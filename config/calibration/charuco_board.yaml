@@ -1,0 +1,52 @@
+# config/calibration/charuco_board.yaml - the ChArUco board of the hand-eye calibration (GEOM-05).
+# Written by tools/make_charuco_board.py together with docs/calibration/charuco_board_letter.pdf; do not hand-edit
+# (the detector, the solver, the pose planner and the simulation all load the board from here; pdf.sha256 ties
+# this file to the PDF that is printed). Sizes are the NOMINAL print at 100 %; the measured check square is
+# given to the solver (scripts/handeye.sh solve SESSION --check-square-mm X), never written here.
+schema: crackvision.charuco_board/1
+dictionary: DICT_4X4_50
+squares_x: 6
+squares_y: 6
+square_length_m: 0.03
+marker_length_m: 0.022
+legacy_pattern: false
+n_corners: 25
+n_markers: 18
+board_size_m: [0.18, 0.18]
+frame: 'OpenCV board frame: origin = the board''s top-left corner as printed, +x right, +y down the page, +z into
+  the paper; ChArUco corner id k sits at ((k % (squares_x-1)) + 1, (k // (squares_x-1)) + 1) * square_length_m'
+page:
+  name: us_letter
+  orientation: portrait
+  size_mm: [215.9, 279.4]
+  px_per_mm: 20
+  dpi: 508.0
+  size_px: [4318, 5588]
+  board_origin_mm: [17.95, 14.0]
+  board_size_mm: [180.0, 180.0]
+  quiet_zone_mm: 14.0
+  check_square:
+    size_mm: 50.0
+    origin_mm: [17.95, 211.7]
+    line_mm: 0.3
+    measure: outer edge to outer edge
+  text_origin_mm: [73.95, 211.7]
+pdf:
+  path: docs/calibration/charuco_board_letter.pdf
+  sha256: 14f17c6ca8dc1e277f9bad5712a4ac094afddcad1274b063ee51c5745c2b1dd8
+  image: 1 bit, lossless (CCITTFaxDecode)
+  verified:
+    pdf:
+      page_pt: [612.0, 792.0]
+      page_mm: [215.89999999999998, 279.4]
+      image_px: [4318, 5588]
+      image_filter: CCITTFaxDecode
+      pages: 1
+    px_per_mm_from_pdf: [20.000000000000004, 20.0]
+    square_mm_from_pdf_scale: [29.999999999999996, 30.0]
+    rasterised: true
+    raster_pixels_differing: 0
+    square_mm_measured: {x_mean: 30.0, y_mean: 30.0, min: 30.0, max: 30.000000000000007}
+    first_corner_mm: [47.975, 43.975]
+    check_square_mm_measured: [50.0, 50.0]
+generated: {tool: tools/make_charuco_board.py, opencv: 5.0.0}

@@ -96,7 +96,8 @@ def test_slow_to_fit_caps_every_joint():
 
 
 def test_build_trajectory_refuses_the_floor(ik):
-    pts = np.linspace([0.30, -0.03, 0.125], [0.30, 0.03, 0.125], 40)
+    z = GRIPPER_FLOOR_Z_M + 0.005          # under build_trajectory's default floor (GRIPPER_FLOOR_Z_M + 0.01)
+    pts = np.linspace([0.30, -0.03, z], [0.30, 0.03, z], 40)
     pc = Piece(pts, np.tile([0, 0, -1.0], (40, 1)), 0.03)
     q0 = ik.solve_global(pts[0], [0, 0, -1.0]).q
     with pytest.raises(IKError, match="below"):

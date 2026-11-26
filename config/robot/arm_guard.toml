@@ -196,7 +196,7 @@ j7 = [-0.60, 0.10]
 # Values are NOT measured against the real workcell yet (MOT-10, scene.yaml is nominal).
 [[keepout.floor]]
 link = "gripper_link"
-z_min = 0.12                   # the 2026-10-17 demo's table-clearance rule
+z_min = 0.045                  # 2026-11-15 (operator): 0.07 -> 0.045 to trace ~3 cm over the plate (spec06 at 0.07: fingertip measured 58-61 mm over the plate top by the camera, ~1 cm below plan). History: 0.12 (2026-10-17 demo rule) -> 0.04 -> 0.07 (2026-11-11)
 [[keepout.floor]]
 link = "link6"
 z_min = 0.08

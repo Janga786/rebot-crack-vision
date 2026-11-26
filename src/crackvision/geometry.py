@@ -341,3 +341,108 @@ def fit_plane(points_xyz: np.ndarray) -> PlaneFit:
     residuals = centered @ normal
     rms = float(np.sqrt(np.mean(residuals**2)))
     return PlaneFit(normal=normal, centroid=centroid, rms_residual_m=rms)
+
+
+@dataclass
+class CavitySample:
+    """Crack-cavity depth at one path pixel: how far the crack interior lies behind the local surface plane."""
+
+    row: int
+    col: int
+    cavity_depth_m: float  # NaN if invalid; measured along the plane normal, + = into the surface
+    valid: bool
+    reason: str  # "" if valid
+    plane_rms_m: float  # NaN if no plane
+    n_surface_valid: int
+    n_interior: int
+    n_interior_valid: int
+    invalid_fraction: float  # of the interior pixels; NaN if there are none
+
+
+REASON_NO_INTERIOR_PIXELS = "no_interior_pixels"
+REASON_NO_VALID_INTERIOR_DEPTH = "no_valid_interior_depth"
+REASON_INSUFFICIENT_INTERIOR_VALID = "insufficient_interior_valid"
+
+
+def measure_cavity_depth(
+    depth_image_raw: np.ndarray,
+    surface_exclude_mask: np.ndarray,
+    interior_mask: np.ndarray,
+    row: int,
+    col: int,
+    intrinsics: Intrinsics,
+    depth_scale_m_per_unit: float,
+    inner_radius_px: int,
+    outer_radius_px: int,
+    valid_range_m: tuple[float, float] = DEFAULT_VALID_DEPTH_RANGE_M,
+    min_fraction_valid: float = 0.3,
+    min_surface_points: int = 6,
+    min_fraction_interior_valid: float = 0.2,
+    interior_percentile: float = 95.0,
+) -> CavitySample:
+    """Measure crack-cavity depth at `(row, col)`: surface plane from an annulus, minus the depth inside the crack.
+
+    The counterpart of `sample_surface_depth_annulus`, which deliberately avoids the cavity. The plane is fitted
+    to the valid pixels of the ring `inner_radius_px <= dist <= outer_radius_px` outside `surface_exclude_mask`,
+    with one outlier-trimming refit. The interior is `interior_mask` within `inner_radius_px`, the whole mouth: off the
+    optical axis the ray through the mouth's centre lands on a wall, so the deepest visible point can be anywhere in
+    it. The depth reported is the `interior_percentile` of the interior's distances behind the plane, which reads that
+    point without trusting one flying pixel. It is a lower bound: a floor the camera cannot see is not measured.
+
+    The caller sizes the ring from the local crack width: a fixed ring (`lift3d`'s 3-8 px) lies wholly inside a wide
+    crack at close range. Every interior pixel with no valid depth counts in `invalid_fraction`; that dropout is a
+    result here, not an error. Under `min_fraction_interior_valid` the sample is invalid, never a shallow reading from
+    the few mouth pixels that survived.
+    """
+    if inner_radius_px < 0 or outer_radius_px <= inner_radius_px:
+        raise ValueError("require 0 <= inner_radius_px < outer_radius_px")
+
+    depth_image_raw = np.asarray(depth_image_raw)
+    height, width = depth_image_raw.shape
+    r0, r1 = max(0, row - outer_radius_px), min(height, row + outer_radius_px + 1)
+    c0, c1 = max(0, col - outer_radius_px), min(width, col + outer_radius_px + 1)
+    rr, cc = np.meshgrid(np.arange(r0, r1), np.arange(c0, c1), indexing="ij")
+    dist2 = (rr - row) ** 2 + (cc - col) ** 2
+
+    def invalid(reason: str, rms: float, n_surface: int, n_in: int, n_in_valid: int, fraction: float) -> CavitySample:
+        return CavitySample(row, col, float("nan"), False, reason, rms, n_surface, n_in, n_in_valid, fraction)
+
+    interior = (dist2 <= inner_radius_px**2) & np.asarray(interior_mask, dtype=bool)[r0:r1, c0:c1]
+    n_interior = int(interior.sum())
+    if n_interior == 0:
+        return invalid(REASON_NO_INTERIOR_PIXELS, float("nan"), 0, 0, 0, float("nan"))
+    in_rows, in_cols = rr[interior], cc[interior]
+    in_points, in_valid, _ = deproject_pixels_from_image(
+        intrinsics, in_rows, in_cols, depth_image_raw, depth_scale_m_per_unit, valid_range_m
+    )
+    n_in_valid = int(in_valid.sum())
+    invalid_fraction = 1.0 - n_in_valid / n_interior
+
+    ring = (dist2 >= inner_radius_px**2) & (dist2 <= outer_radius_px**2)
+    ring &= ~np.asarray(surface_exclude_mask, dtype=bool)[r0:r1, c0:c1]
+    n_ring = int(ring.sum())
+    if n_ring == 0:
+        return invalid(REASON_NO_ANNULUS_CANDIDATES, float("nan"), 0, n_interior, n_in_valid, invalid_fraction)
+    ring_points, ring_valid, _ = deproject_pixels_from_image(
+        intrinsics, rr[ring], cc[ring], depth_image_raw, depth_scale_m_per_unit, valid_range_m
+    )
+    surface = ring_points[ring_valid]
+    n_surface = surface.shape[0]
+    if n_surface < min_surface_points or n_surface / n_ring < min_fraction_valid:
+        reason = REASON_NO_VALID_DEPTH_IN_ANNULUS if n_surface == 0 else REASON_INSUFFICIENT_VALID_FRACTION
+        return invalid(reason, float("nan"), n_surface, n_interior, n_in_valid, invalid_fraction)
+
+    fit = fit_plane(surface)
+    keep = np.abs((surface - fit.centroid) @ fit.normal) <= max(2.5 * fit.rms_residual_m, 1e-4)
+    if int(keep.sum()) >= min_surface_points:
+        fit = fit_plane(surface[keep])
+    if n_in_valid == 0 or n_in_valid / n_interior < min_fraction_interior_valid:
+        reason = REASON_NO_VALID_INTERIOR_DEPTH if n_in_valid == 0 else REASON_INSUFFICIENT_INTERIOR_VALID
+        return invalid(reason, fit.rms_residual_m, n_surface, n_interior, n_in_valid, invalid_fraction)
+
+    # fit_plane canonicalises n_z >= 0, i.e. pointing away from the camera, so + is behind the surface.
+    behind = (in_points[in_valid] - fit.centroid) @ fit.normal
+    return CavitySample(
+        row, col, float(np.percentile(behind, interior_percentile)), True, "", fit.rms_residual_m,
+        n_surface, n_interior, n_in_valid, invalid_fraction,
+    )

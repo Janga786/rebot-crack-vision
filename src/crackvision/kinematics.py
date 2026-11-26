@@ -254,8 +254,36 @@ def _load_block_sigma(block: dict, name: str, needs_rotation: bool, nominal_pos:
     raise KinematicsError(f"end_effector.yaml block {name!r} has unknown value_status {status!r}")
 
 
+END_EFFECTOR_ENV = "CRACKVISION_END_EFFECTOR"
+
+
+def end_effector_path(root: Path | str | None = None) -> Path:
+    """The end-effector file in force.
+
+    `config/robot/end_effector.yaml` holds the CAD values and is never edited by a calibration: a hand-eye result is
+    written to a new file (`config/robot/end_effector.handeye_<date>.yaml`, crackvision.handeye) and selected here:
+      1. the environment variable CRACKVISION_END_EFFECTOR (one run),
+      2. `calibration.end_effector` in config/project.yaml (repo-relative or absolute),
+      3. otherwise DEFAULT_END_EFFECTOR, the CAD file (the behaviour before 2026-11-05).
+    A selected file that does not exist is an error, never a silent fall-back to CAD."""
+    import os
+    root = Path(root) if root is not None else find_root()
+    chosen, where = os.environ.get(END_EFFECTOR_ENV), f"${END_EFFECTOR_ENV}"
+    if not chosen:
+        cfg_file = root / "config" / "project.yaml"
+        raw = yaml.safe_load(cfg_file.read_text()) if cfg_file.is_file() else {}
+        chosen, where = ((raw or {}).get("calibration", {}) or {}).get("end_effector"), "config/project.yaml calibration.end_effector"
+    if not chosen:
+        return DEFAULT_END_EFFECTOR if root == find_root() else root / "config" / "robot" / "end_effector.yaml"
+    path = Path(chosen).expanduser()
+    path = path if path.is_absolute() else root / path
+    if not path.is_file():
+        raise KinematicsError(f"{where} selects {chosen!r}, but {path} does not exist")
+    return path
+
+
 def load_end_effector(path: Path | str = None) -> EndEffector:
-    path = Path(path) if path is not None else DEFAULT_END_EFFECTOR
+    path = Path(path) if path is not None else end_effector_path()
     sha256 = file_sha256(path)
     with open(path, "r") as f:
         cfg = yaml.safe_load(f)

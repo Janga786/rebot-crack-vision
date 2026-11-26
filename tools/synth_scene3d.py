@@ -709,6 +709,11 @@ def _ensure_project_scaffold(out: Path) -> None:
     project_yaml = out / "config" / "project.yaml"
     if not project_yaml.is_file():
         shutil.copy(real_project_yaml, project_yaml)
+        import yaml       # the documented defaults (as tests/conftest.py pin_test_defaults), not a run's switches
+        doc = yaml.safe_load(project_yaml.read_text()) or {}
+        doc.setdefault("crack_filter", {})["groove_filter"] = False
+        doc.setdefault("path3d", {})["lift_method"] = "annulus"
+        project_yaml.write_text(yaml.safe_dump(doc, sort_keys=False))
     cfg = load_config(root=out)
     for directory in cfg.paths.values():
         Path(directory).mkdir(parents=True, exist_ok=True)

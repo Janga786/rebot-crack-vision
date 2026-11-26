@@ -25,6 +25,17 @@ inference:
   not_on_device:  false
   npp:            3
   nps:            3
+  # Multi-scale inference (crackvision.live_predictor, docs/DEPTH_ACCURACY_2026-11-09.md). Both unset = one pass at
+  # the frame's own size, as before.
+  # 2026-11-12: refine_scales ON for the scan (camera_pipeline.filter_burst): on the 12 real 11-11 frames of the
+  # printed plate [1, 2] took the centreline error 0.59-0.85 -> 0.40-0.54 mm, the found length 50-75 -> 76-89 % and
+  # the width bias +3..+6 -> ~+-1 mm; [1, 2, 3] then: mean recall 0.822 -> 0.864, p95 1.07 -> 0.98 mm, precision
+  # 0.77 -> 0.83, for ~0.9 s more per scan (evidence/perception/real-plate-2026-11-12/). Decisions are unchanged.
+  refine_scales: [1.0, 2.0, 3.0]
+  #   refine_scales: [1.0, 2.0]   the gate decides on the usual map; accepted cracks are then outlined from the mean
+  #                               of the maps at these sizes (thinner, longer). Decisions cannot change.
+  #   scales: [1.0, 2.0]          the gate itself runs on the multi-scale map. NOT recommended yet: on the saved
+  #                               2026-10-30 frames it pushes one real crack under the 0.8 confidence gate.
 visualization:
   overlay_alpha:   0.5
   crack_color:     [255, 0, 0]
@@ -39,6 +50,10 @@ realsense:
   depth: {width: 848, height: 480, fps: 30, format: z16}
   align_to: color
   warmup_frames: 30
+  # Opt-in (2026-11-12): meter auto-exposure on a smaller region than the default central 3/4: center (the middle half each
+  # way: the table under a camera looking down, not the floor / legs at the edges) or [min_x, min_y, max_x, max_y].
+  # null = the camera's own region (central 3/4, every run so far). Read back + recorded in session_info["ae_roi"].
+  ae_roi: null
 # Which components of the model's mask count as a crack (crackvision.crack_filter, docs/perception/
 # CRACK_SELECTION_RESEARCH.md). Measured 2026-10-28: real cracks mean p 0.87-0.97, noise blobs 0.58-0.75; the
 # crack-free desk frame's false positive sits at 1.9 m, 34 mm wide, on a 22 mm plane residual.
@@ -73,3 +88,76 @@ crack_filter:
   border_px: 24
   burst_vote_frames: 3        # capture / search-capture: model on the 3 sharpest frames of the burst
   burst_vote_min: 2           # pixel kept when above grow_p in at least 2 of them
+  # 2026-11-05 (docs/OVERNIGHT_2026-11-05.md):
+  text_veto: true             # reject a straight component whose darkness is interrupted like a row of small print
+  groove_filter: false        # with depth: reject a resolvable dark line with no groove (print, shadow) and raised
+                              # things (cable). OFF for paper crack prints (they have no groove); ON for the specimen
+  groove_require_verified: false   # with groove_filter: also reject what depth could not confirm (narrow / no depth)
+  groove_sigma: 3.0           # groove threshold = groove_sigma x measured depth noise at that distance ...
+  groove_min_mm: 1.0          # ... but at least this
+  groove_min_dark_width_px: 14.0   # a dark line narrower than this is "depth-unverified", not "flat". 2026-11-12, REAL
+                                   # plate (evidence/perception/real-plate-2026-11-12/): the D405 reads ~10 % of a
+                                   # 2-12 mm deep groove at 13-25 cm for dark widths of 4-11 px, and at 15 cm the crack
+                                   # was 6.7 px wide: at the old 7 px a closer scan would have REJECTED the real crack as
+                                   # "flat" (no_groove). (Synthetic had said 4-6 px at 25-30 cm.)
+  groove_min_valid_fraction: 0.3
+  depth_noise_k_mm_per_m2: 5.46    # sigma_z = k z^2, measured from saved real frames (tools/measure_depth_noise.py)
+# crackvision.text_veto thresholds (measured 2026-11-05 on the saved frames; text 0.52-1.11 dips per height, cracks <= 0.25)
+text_veto:
+  regions: false              # the row detector (rows of small dark blobs): misses most 3-4 px print, off
+  profile_max_straightness: 0.42
+  profile_min_dips_per_h: 0.40
+  profile_min_dip_depth: 0.30
+  profile_min_len_px: 40
+# crack -> 3D path (crackvision.crack_path3d). path3d.lift_method: annulus = lift3d as accepted (default);
+# band_plane = a local RANSAC plane through the depth beside the crack (docs/OVERNIGHT_2026-11-05.md)
+path3d:
+  lift_method: annulus
+crack_path3d:
+  margin_mm: 1.0
+  band_mm: 6.0
+  window_mm: 24.0
+  min_spur_mm: 2.0
+
+# Depth from more than one frame (crackvision.depth_fusion) and grooves found in it (crackvision.depth_groove):
+# tools/depth_benchmark.py, docs/DEPTH_ACCURACY_2026-11-09.md. Offline tools only; nothing in the arm pipeline reads
+# these yet.
+depth_fusion:
+  min_valid_fraction: 0.5          # a pixel needs depth in this share of a burst's frames
+  outlier_k: 3.5                   # per-pixel rejection, robust sigmas (flying pixels)
+  disparity_sigma_px: 0.0436       # single-frame noise (measured, saved real frames)
+  fixed_pattern_px: 0.020          # what averaging from one pose does not remove (measured upper bound)
+depth_groove:
+  surface_window_mm: 12.0          # the local surface is the median over this window
+  min_depth_mm: 1.0                # shallower is texture, a pit or a spall
+  sigma_k: 5.0                     # and at least this many robust sigmas of the map's own depth noise
+  min_length_mm: 6.0
+  min_views: 1
+
+# 2026-11-10 (docs/ACCURACY_2026-11-10.md). All offline tools and opt-in APIs: nothing in the arm pipeline or the gate
+# reads these sections. Each lists only the settings worth knowing; the rest are the dataclass defaults in the module.
+# crackvision.stereo: our own matching on the D405's left/right images, relative to the surface plane
+# (scripts/capture_stereo.py, tools/stereo_groove_study.py).
+stereo:
+  window_px: 9                     # correlation window along the baseline
+  window_rows: 1                   # and across it: 1 row mixes the fewest depths in a groove that runs along the baseline
+  step_px: 0.25
+  max_depth_below_mm: 14.0         # search range under the surface (the plate is 15 mm thick, the crack at most 11.7 mm deep)
+  min_score: 0.6
+  min_margin: 0.05
+# crackvision.pointcloud: one view's depth as a cloud, a surface that may bend, depth below it
+# (tools/pointcloud_study.py, tools/depth_evidence_study.py).
+pointcloud:
+  local_window_px: 61              # each pixel's own surface plane is fitted in this window
+  groove_min_mm: 1.0
+  groove_sigma_k: 4.0              # x the larger of the model noise and the measured roughness of the surface
+  groove_min_length_px: 25
+# crackvision.width_profile: sub-pixel crack width from the grey profile across the crack (tools/width_study.py).
+# crackvision.ridge: dark-ridge filter, gap bridging, clDice (tools/ridge_study.py). Defaults in the modules; add a
+# `width_profile:` or `ridge:` section here only to override them.
+
+# Which end-effector file is in force (crackvision.kinematics.end_effector_path). The CAD file is never edited: after
+# `scripts/handeye.sh validate` passes, point this at config/robot/end_effector.handeye_<date>.yaml. Unset = CAD.
+calibration:
+  end_effector: config/robot/end_effector.handeye_20261115.yaml   # hand-eye he01 (2026-11-15), kept by the operator although validate FAILED its 3 mm bar: held-out spread 16.4 mm rms / 25.7 max vs the 11-11 fit 30.1 / 44.3 and CAD 32.6 / 62.7 on the same 4 poses; file sigma 17 mm (held-out) -> trace hover max(5 cm, 3 sigma)
+  # previous: config/robot/end_effector.fitted_2026-11-11.yaml   # 2026-11-11 fit from 15 search views (camera ~18 deg pitch, fingertip)

@@ -1,0 +1,68 @@
+# config/motion/specimen_trace.yaml — written by tools/make_specimen_trace.py; do not hand-edit.
+schema: crackvision.specimen_trace/1
+specimen: crack_01
+line: main
+status: prepared offline 2026-11-05; never run on the arm
+placement:
+  plate_centre_base_m:
+  - 0.22
+  - 0.0
+  yaw_deg: 315.0
+  riser_mm: 0.0
+  plate_top_z_m: 0.015
+  corners_base_m:
+    origin_fiducial_0_corner:
+    - 0.1316
+    - 0.0177
+    - 0.015
+    plus_x_corner:
+    - 0.2377
+    - -0.0884
+    - 0.015
+    far_corner:
+    - 0.3084
+    - -0.0177
+    - 0.015
+    plus_y_corner:
+    - 0.2023
+    - 0.0884
+    - 0.015
+trace:
+  standoff_requested_mm: 30.0
+  tool_tip_above_plate_mm: 120.0
+  tilt_deg: 10.0
+  length_mm: 145.7
+  duration_s: 10.8
+  speed_mm_s: 20.0
+j2_gravity_torque:
+  trace_peak_nm: 4.74
+  whole_run_peak_nm: 4.74
+  cap_nm: 10.0
+  fraction_of_cap: 0.474
+  model: config/robot/gravity_model.yaml (extrapolated until the gravity survey is
+    run)
+placements_tried: 240
+placements_feasible: 240
+rehearsals:
+- slow: 1.0
+  demo_extra: --gains j2=100/4,j3=80/4
+  ok: true
+  outcome: completed
+  keepout_margin_mm: 15
+- slow: 2.0
+  demo_extra: --gains j2=100/4,j3=80/4
+  ok: true
+  outcome: completed
+  keepout_margin_mm: 15
+- slow: 1.0
+  demo_extra: --gains j2=100/4,j3=80/4 --gravity-model /home/boosterk1/Projects/rebot_crack_vision/config/robot/gravity_model.yaml
+  ok: true
+  outcome: completed
+  keepout_margin_mm: 15
+- slow: 2.0
+  demo_extra: --gains j2=100/4,j3=80/4 --gravity-model /home/boosterk1/Projects/rebot_crack_vision/config/robot/gravity_model.yaml
+  ok: true
+  outcome: completed
+  keepout_margin_mm: 15
+regenerate: ./env.sh python tools/make_specimen_trace.py
+trajectory: data/specimen_trace/specimen_crack_01_trace.json (git-ignored; regenerate)

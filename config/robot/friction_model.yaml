@@ -1,0 +1,150 @@
+# config/robot/friction_model.yaml - friction levels for the B601-DM friction feed-forward
+# (crackvision.friction_model/1, written by tools/control_research/make_friction_model.py;
+# docs/motion/CONTROL_RESEARCH_2026-11-17.md sections 2.4, 2.5, 4 and 10).
+# YAML in JSON style: the runner's environment has no PyYAML and reads it with json. Do not hand-edit: refit instead.
+# Used only when the operator passes ~/rebot_setup/demo_move.py --friction-model THIS_FILE (per run, together with
+# --gravity-model). Without the flag the runner keeps its flat friction x tanh(v_ref / 0.02) term.
+# The runner (ff_laws.DahlFriction) sends eta * (f0_nm + mu * |gravity feed-forward|) on the side the reference last
+# moved to, switched over about z0_rad of reference travel after a reversal; only "schema" and "joints" are read.
+# How it was made: least squares on the moving samples of the 2026-11-11 and 11-15 runs, both directions, gravity
+# bodies fitted jointly (fit_model.py), torque = G + (f0 + mu*|G|) sign(v) + b v + J a; mu fitted for J2 only.
+# "model_free_nm" = half the gap between the median torque - gravity moving + and moving -, per gravity-load bin
+# (count-weighted mean); "fit_on_the_same_bins_nm" = what the fit predicts for those bins, including its viscous part at
+# their speeds. f0_nm is the zero-speed level: J4's friction rises from about 0.04 Nm below 0.01 rad/s to 0.12 Nm at
+# 0.05 rad/s (viscous 0.4 Nm s/rad), so its model-free number (0.12, at a median 0.07 rad/s) is twice its f0.
+{
+ "schema": "crackvision.friction_model/1",
+ "created_utc": "2026-11-18T01:03:50Z",
+ "producer": "tools/control_research/make_friction_model.py",
+ "runs": ["plate_a_first (20261115)", "print02_trace (20261111)", "scan (20261111)", "search (20261111)", "solve_r1_01 (20261115)", "solve_r1_02 (20261115)", "solve_r1_03 (20261115)", "solve_r1_04 (20261115)", "spec01_first (20261111)", "spec02_first (20261111)", "spec03_first (20261111)", "spec04_first (20261111)", "spec05_first (20261115)", "spec06_first (20261115)", "spec07_first (20261115)", "validation_r1_01 (20261115)"],
+ "excluded_runs": [],
+ "method": "moving samples (|v| > 0.004 rad/s, not settle, regular cycles), both directions; gravity bodies fitted jointly (ridge toward gravity_model.yaml); load = |gravity of gravity_model.yaml|; mu for J2 only; eta 0.9 and z0 0.0015 rad as simulated (candidate D)",
+ "fit": {
+  "j1": {
+   "f0_nm": 0.941,
+   "mu": 0.0,
+   "viscous_nm_s_rad": 0.038,
+   "inertia_kg_m2": 0.4102,
+   "model_free_nm": 0.952,
+   "model_free_median_speed_rad_s": 0.054,
+   "fit_on_the_same_bins_nm": 0.943,
+   "loro_residual_nm": 0.171,
+   "loro_residual_mrad": 1.7
+  },
+  "j2": {
+   "f0_nm": 0.424,
+   "mu": 0.274,
+   "viscous_nm_s_rad": -0.305,
+   "inertia_kg_m2": 0.6915,
+   "model_free_nm": 1.088,
+   "model_free_median_speed_rad_s": 0.099,
+   "fit_on_the_same_bins_nm": 1.099,
+   "model_free_line": {
+    "f0_nm": 0.365,
+    "mu": 0.277
+   },
+   "model_free_bins": [
+    [0.89, 0.58],
+    [0.36, 0.555],
+    [1.43, 0.73],
+    [2.69, 1.023],
+    [3.84, 1.562],
+    [5.0, 1.647],
+    [6.03, 1.993],
+    [7.33, 2.489]
+   ],
+   "loro_residual_nm": 0.273,
+   "loro_residual_mrad": 2.7
+  },
+  "j3": {
+   "f0_nm": 1.771,
+   "mu": 0.0,
+   "viscous_nm_s_rad": -0.089,
+   "inertia_kg_m2": 0.4942,
+   "model_free_nm": 1.752,
+   "model_free_median_speed_rad_s": 0.088,
+   "fit_on_the_same_bins_nm": 1.762,
+   "loro_residual_nm": 0.606,
+   "loro_residual_mrad": 7.6
+  },
+  "j4": {
+   "f0_nm": 0.056,
+   "mu": 0.0,
+   "viscous_nm_s_rad": 0.41,
+   "inertia_kg_m2": 0.2306,
+   "model_free_nm": 0.121,
+   "model_free_median_speed_rad_s": 0.072,
+   "fit_on_the_same_bins_nm": 0.091,
+   "loro_residual_nm": 0.211,
+   "loro_residual_mrad": 5.3
+  },
+  "j5": {
+   "f0_nm": 0.089,
+   "mu": 0.0,
+   "viscous_nm_s_rad": 0.339,
+   "inertia_kg_m2": 0.152,
+   "model_free_nm": 0.096,
+   "model_free_median_speed_rad_s": 0.016,
+   "fit_on_the_same_bins_nm": 0.097,
+   "loro_residual_nm": 0.067,
+   "loro_residual_mrad": 1.7
+  },
+  "j6": {
+   "f0_nm": 0.093,
+   "mu": 0.0,
+   "viscous_nm_s_rad": 0.131,
+   "inertia_kg_m2": 0.0241,
+   "model_free_nm": 0.094,
+   "model_free_median_speed_rad_s": 0.021,
+   "fit_on_the_same_bins_nm": 0.096,
+   "loro_residual_nm": 0.085,
+   "loro_residual_mrad": 2.1
+  }
+ },
+ "runner_flat_friction_nm": {
+  "j1": 1.0,
+  "j2": 1.0,
+  "j3": 2.0,
+  "j4": 0.5,
+  "j5": 0.3,
+  "j6": 0.1
+ },
+ "joints": {
+  "j1": {
+   "f0_nm": 0.941,
+   "mu": 0.0,
+   "eta": 0.9,
+   "z0_rad": 0.0015
+  },
+  "j2": {
+   "f0_nm": 0.424,
+   "mu": 0.274,
+   "eta": 0.9,
+   "z0_rad": 0.0015
+  },
+  "j3": {
+   "f0_nm": 1.771,
+   "mu": 0.0,
+   "eta": 0.9,
+   "z0_rad": 0.0015
+  },
+  "j4": {
+   "f0_nm": 0.056,
+   "mu": 0.0,
+   "eta": 0.9,
+   "z0_rad": 0.0015
+  },
+  "j5": {
+   "f0_nm": 0.089,
+   "mu": 0.0,
+   "eta": 0.9,
+   "z0_rad": 0.0015
+  },
+  "j6": {
+   "f0_nm": 0.093,
+   "mu": 0.0,
+   "eta": 0.9,
+   "z0_rad": 0.0015
+  }
+ }
+}

@@ -89,6 +89,7 @@ class LivePredictor:
             raise RuntimeError("CUDA is not available; pass device='cpu' (slow) or check nvidia-smi")
         self.tta = tta
         self.device = str(dev)
+        self.scales, self.scale_merge = scales_from_config(cfg)     # ((1.0,), "mean") unless inference.scales is set
         self.predictor = _fast_predictor_class()(
             tile_step_size=float(inf.get("step_size", 0.5)),
             use_gaussian=True,
@@ -123,5 +124,54 @@ class LivePredictor:
         return np.asarray(seg).reshape(rgb.shape[:2]).astype(np.uint8), crack
 
     def predict_probs(self, rgb: np.ndarray) -> np.ndarray:
-        """uint8 RGB (H, W, 3) -> float32 (H, W) crack-class softmax; predict() is unchanged."""
-        return self.predict_with_probs(rgb)[1]
+        """uint8 RGB (H, W, 3) -> float32 (H, W) crack-class softmax; predict() is unchanged. With config
+        `inference.scales` set to more than [1.0] this is predict_probs_multiscale at those scales."""
+        if self.scales == (1.0,):
+            return self.predict_with_probs(rgb)[1]
+        return self.predict_probs_multiscale(rgb, self.scales, self.scale_merge)
+
+    def predict_probs_multiscale(self, rgb: np.ndarray, scales=(1.0, 2.0), merge: str = "mean") -> np.ndarray:
+        """Crack probability from the same network run on the image at several sizes (multi-scale test-time
+        augmentation, König et al. 2021, arXiv:2008.06266): the image is resized by each scale (cubic), predicted,
+        and the probability resized back (area average when shrinking); the results are averaged ("mean") or the
+        largest taken ("max"). A crack one or two pixels wide is three or four wide at scale 2, which is what the
+        network was trained on. scales=(1.0,) is predict_probs exactly. The weights are not touched."""
+        import cv2
+        if merge not in ("mean", "max"):
+            raise ValueError(f"merge must be 'mean' or 'max', got {merge!r}")
+        scales = tuple(float(s) for s in scales)
+        if not scales or any(s <= 0 for s in scales):
+            raise ValueError(f"scales must be positive, got {scales}")
+        h, w = rgb.shape[:2]
+        out = []
+        for s in scales:
+            if abs(s - 1.0) < 1e-9:
+                out.append(self.predict_with_probs(rgb)[1])
+                continue
+            size = (int(round(w * s)), int(round(h * s)))
+            big = cv2.resize(rgb, size, interpolation=cv2.INTER_CUBIC if s > 1 else cv2.INTER_AREA)
+            pr = self.predict_with_probs(np.ascontiguousarray(big))[1]
+            out.append(cv2.resize(pr, (w, h), interpolation=cv2.INTER_AREA if s > 1 else cv2.INTER_LINEAR))
+        if len(out) == 1:
+            return out[0].astype(np.float32)
+        stack = np.stack(out)
+        return (stack.mean(axis=0) if merge == "mean" else stack.max(axis=0)).astype(np.float32)
+
+
+def refine_scales_from_config(cfg: Any) -> tuple[float, ...] | None:
+    """Config `inference.refine_scales` (e.g. [1.0, 2.0]) or None: the scales of the second probability map that
+    crack_filter.refine_accepted outlines accepted cracks with. The gate itself always runs on `inference.scales`."""
+    raw = (getattr(cfg, "raw", None) or {}).get("inference", {}) or {}
+    sc = raw.get("refine_scales")
+    if not sc:
+        return None
+    return tuple(float(s) for s in (sc if isinstance(sc, (list, tuple)) else [sc]))
+
+
+def scales_from_config(cfg: Any) -> tuple[tuple[float, ...], str]:
+    """(scales, merge) from config `inference.scales` / `inference.scale_merge`; ((1.0,), "mean") when absent."""
+    raw = (getattr(cfg, "raw", None) or {}).get("inference", {}) or {}
+    scales = raw.get("scales") or [1.0]
+    if isinstance(scales, (int, float)):
+        scales = [scales]
+    return tuple(float(s) for s in scales), str(raw.get("scale_merge", "mean"))
