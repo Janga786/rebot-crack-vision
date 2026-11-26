@@ -1,308 +1,227 @@
-# reBot B601-DM bridge crack-inspection arm
+# reBot crack-inspection arm
 
-My Fort Lewis College senior-design project (Sep 2026 to present, advisor Dr. Yiyan Li): a reBot B601-DM
-arm (six joints plus a gripper) with a wrist-mounted Intel RealSense D405 camera, being adapted to find and
-trace cracks in concrete. We are a two-person team. My teammate is building a second arm from scratch; I am
-the only person working on this reBot arm.
+**A six-joint robot arm that finds a crack with its wrist camera, locates it in 3D and traces it, built and
+measured on real hardware.** This is my senior-design project at Fort Lewis College (September 2026 to present).
 
-## What I built on the arm
+Jangara Bliss · B.S. Computer Engineering, expected May 2027 · advisor Dr. Yiyan Li ·
+[project page](https://janga786.github.io/projects/rebot-crack-inspection/) ·
+[56-second overview video](evidence/operator/lab-session-2026-11-15/video/spec07_showcase.mp4) ·
+[controller write-up](docs/motion/CONTROLLER_TUNING.md)
 
-All results below are from runs I attended in person on the physical arm. Full write-up, raw logs and figures:
-[`docs/motion/CONTROLLER_TUNING.md`](docs/motion/CONTROLLER_TUNING.md).
+<p align="center">
+  <img src="docs/media/hero_trace.gif" width="100%"
+       alt="Wrist-camera view of a real run: the crack mask in red on a 3D-printed plate, the fingertip following the crack, and the camera-measured height and distance from the crack line">
+</p>
 
-- **Motor bring-up and control loop.** All seven Damiao motors run over the CAN bus in MIT mode. A 200 Hz host
-  loop streams each motor its setpoint, stiffness and damping gains, and feed-forward torque
-  ([`demo_move.py`](evidence/operator/controller-tuning-2026-10/code/demo_move.py),
-  [`first_move_j1.py`](evidence/operator/controller-tuning-2026-10/code/first_move_j1.py)).
-- **Kinematics and planning.** A 6-row geometric Jacobian, mapping joint velocities to the tool's linear and
-  angular velocity (`geometric_jacobian` in
-  [`presentation/demo/arm_kinematics.py`](presentation/demo/arm_kinematics.py), used by the offline demo
-  planner); the damped-least-squares IK and path follower that generate the trajectories run on the arm
-  ([`src/crackvision/arm_ik.py`](src/crackvision/arm_ik.py)); and a minimum-jerk planner (`min_jerk` in
-  [`demo_move.py`](evidence/operator/controller-tuning-2026-10/code/demo_move.py), derivation in
-  [write-up §3](docs/motion/CONTROLLER_TUNING.md#3-reference-trajectories)).
-- **Simulation before hardware.** Motion scripts and their abort checks are tested first against a simulated
-  motor bus ([`fakebus.py`](evidence/operator/controller-tuning-2026-10/code/fakebus.py), write-up §10), and
-  trajectories are rehearsed in simulation (`run-trajectory.sh --rehearse`) before they run on the arm
-  ([`docs/motion/FIRST_GUARDED_RUN.md`](docs/motion/FIRST_GUARDED_RUN.md)). Since 2026-10-21, every motor command passes
-  [`arm_guard`](docs/motion/ARM_GUARD.md), a last-line safety filter.
-- **Measured the real gravity load.** The elbow kept falling short of its target. A slow torque test on the
-  elbow (J3) found 6.6 N·m of gravity load, against 2.7 N·m computed from the vendor URDF
-  ([write-up §6](docs/motion/CONTROLLER_TUNING.md#6-identification-of-the-real-loads)).
-- **Gravity and friction feed-forward plus retuned gains** cut the holding error on loaded joints from
-  0.04–0.05 rad to 0.005 rad or less, measured in post-tuning single-joint holds after a 0.10 rad move
-  (41 logged runs: 28 completed; aborted, refused and read-only runs are logged too). With several joints moving
-  at once the error is larger: in the first multi-joint move J3's hold error grew to 0.0096 rad, because its
-  gravity load changes as J2 moves, and a 52 s seven-joint demo tracked every joint within about 0.025 rad
-  ([write-up §9](docs/motion/CONTROLLER_TUNING.md#9-multi-joint-moves-and-the-demos)).
+Real run `spec07` on 2026-11-15, drawn from that run's own camera frames and logs. **The specimen is a 3D-printed
+plate with a crack-shaped groove, not concrete, and the fingertip hovers about 4 cm above it.** The arm does not
+touch the surface yet. Both limits are deliberate at this stage and are listed under
+[Limits and open problems](#limits-and-open-problems).
 
-Videos of the physical arm:
-[commanded trajectory](docs/media/trajectory_live.mp4) and
-[kinematics on hardware](docs/media/kinematics_live.mp4)
-(also on the [project page](https://janga786.github.io/projects/rebot-crack-inspection/)).
+## Results at a glance
+
+Every number is from a powered run I attended at the arm, or from a script run on that run's saved data. The
+conditions matter, so they are in the table.
+
+| What | Measured | Conditions | Record |
+|---|---|---|---|
+| Search, scan and trace in one go | **27 of 29** attempts traced the crack; the other 2 were refused by the runner's own pre-trace check | 2026-11-21, 3D-printed plate, one plate position; every run detects and plans again from scratch | [session](evidence/operator/lab-session-2026-11-20/README.md) |
+| Fingertip distance from the true crack centreline | **6.2 mm** median (mean of 15 runs, sd 0.8); best single runs 1.0 and 1.5 mm | Measured by the camera against the plate's ground truth, independent of the arm's kinematics; 45 mm hover | [11-21](evidence/operator/lab-session-2026-11-20/README.md), [11-18](evidence/operator/lab-session-2026-11-18/README.md) |
+| Tracking error on the crack | **4.82 → 2.04 mm** rms after I replaced the friction feed-forward | 3 runs against 9 runs on the same day; joint tracking only, not calibration | [session](evidence/operator/lab-session-2026-11-20/README.md), [study](docs/motion/CONTROL_RESEARCH_2026-11-17.md) |
+| Crack centreline from the segmentation model | **0.45 mm** mean error, 0.98 mm at the 95th percentile, recall 0.86 | 12 real camera frames at 13 to 24 cm; public weights with no training; my 0.90 recall target was **not met** | [report](evidence/perception/real-plate-2026-11-12/crack_detection_real.md) |
+| Elbow gravity load | **6.6 N·m** measured against 2.7 N·m from the vendor's model | Slow torque test on joint 3 | [write-up §6](docs/motion/CONTROLLER_TUNING.md#6-identification-of-the-real-loads) |
+| Holding error on loaded joints | **0.04–0.05 → ≤ 0.005 rad** | Single-joint holds after tuning; 41 logged runs | [write-up](docs/motion/CONTROLLER_TUNING.md) |
+| Control loop | **200 Hz** to 7 motors over CAN; period median 5.000 ms, 99th percentile 5.1–5.4 ms | Host loop, motors in MIT (impedance) mode | [log analysis](evidence/operator/smooth-run-2026-11-11/log_analysis_2026-11-12/README.md) |
+| Camera-to-arm calibration | **Failed** my 3 mm check: 16.4 mm rms on held-out poses (the CAD value gives 32.6 mm) | 18 poses plus 4 held out; kept because it beats CAD; the cause is narrowed to joint 1 | [session](evidence/operator/lab-session-2026-11-15/README.md) |
+| Powered runs in November | **98** over four sessions (7, 8, 9 and 74), every one logged; 1 abort | On top of the 41-run tuning campaign in October | session records below |
+
+## How it works
+
+```mermaid
+flowchart LR
+  subgraph P["Perception"]
+    A["Wrist camera<br/>RealSense D405, colour + depth"] --> B["Crack mask<br/>nnU-Net, public OpenCrack weights"]
+    B --> C["Crack gate<br/>confidence, shape, text veto, depth step"]
+    C --> D["Skeleton and ordered path"]
+  end
+  subgraph G["Geometry"]
+    D --> E["Lift to 3D<br/>plane fitted to the surface"]
+    E --> F["Camera to arm base<br/>hand-eye transform"]
+  end
+  subgraph M["Motion"]
+    F --> H["Inverse kinematics and<br/>minimum-jerk trajectory"]
+    H --> I["Rehearsal on a<br/>simulated motor bus"]
+    I --> J["arm_guard<br/>last-line command filter"]
+    J --> K["200 Hz loop<br/>gravity + friction feed-forward"]
+    K --> L["7 Damiao motors over CAN<br/>position loop inside each motor"]
+  end
+  L -. "encoders, 200 Hz log" .-> K
+  A -. "frames during the trace" .-> T["Trace tracker<br/>measures the offset; shadow mode"]
+```
+
+One command runs the whole sequence: the arm sweeps three views, merges what the model saw, scans the best
+candidate, plans a path along it, traces, and goes home (`scripts/crack_pipeline.sh smooth`). Each trajectory is
+played against a simulated motor bus first. On the arm, every motor command then passes `arm_guard`, which checks
+it against joint ranges, step and speed limits, gain and torque caps and keep-out margins before it reaches the bus.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/media/arm_with_d405.jpg" alt="The reBot B601-DM arm in the lab with the D405 camera on its wrist"></td>
+<td width="50%"><img src="docs/media/arm_trajectory_live.gif" alt="The physical arm running a commanded trajectory"></td>
+</tr>
+<tr>
+<td>The arm: a Seeed reBot B601-DM (six joints and a gripper) with the D405 on the stock wrist mount.</td>
+<td>The physical arm under commanded motion, October 2026 (<a href="docs/media/trajectory_live.mp4">full video</a>, <a href="docs/media/kinematics_live.mp4">kinematics demo</a>).</td>
+</tr>
+</table>
+
+## My role, and how this was built
+
+- **Team.** Two-person senior-design team (Robotic Arm Bridge Repair), advised by Dr. Yiyan Li. My teammate is
+  building a second arm from scratch. I am the only person working on this reBot arm, and the work in this
+  repository is mine.
+- **What I did.** I designed the system and its safety gating, chose the methods, brought up and operated the arm,
+  and made the tuning and safety decisions. I was at the arm with the power switch for every powered run.
+- **AI use.** A large share of the code, the analysis scripts and the first drafts of the reports were written by
+  AI coding agents (Anthropic's Claude Code) working from task cards and session plans I specified
+  ([`plan/cards/`](plan/cards), [`task_cards/`](task_cards), `docs/LAB_SESSION_*.md`). In some lab sessions an agent
+  also typed the prepared commands into the runner once I had given the go at the arm; each session record says
+  so. I treat agent output as a claim to be checked: a result counts only when a script produces it from logged
+  data, and the logs and scripts are in [`evidence/`](evidence). I am responsible for every number here.
+- **Third-party work.** The arm, its motors and the camera are commercial products. The crack-segmentation weights
+  are the public OpenCrack nnU-Net, used as released with no training of my own
+  ([notices](docs/LICENSE-NOTICES.md)).
+
+## What I found
+
+Each item is a problem the hardware showed me, what I did about it, and what I measured afterwards.
+
+**1. The vendor's model was wrong about gravity.** The elbow kept falling short of its target. A slow torque test
+measured 6.6 N·m of gravity load on joint 3 where the vendor URDF predicts 2.7. I identified gravity and friction on
+the arm, added both as feed-forward and retuned the gains, and the holding error on loaded joints fell from
+0.04–0.05 rad to 0.005 rad or less ([write-up](docs/motion/CONTROLLER_TUNING.md)).
 
 <p align="center">
   <img src="evidence/operator/controller-tuning-2026-10/figures/f02_j3_compensation_progression.png" width="70%"
-       alt="Elbow (J3) lift on the real arm: tracking error with no feed-forward, URDF gravity, scaled gravity, and friction feed-forward">
+       alt="Elbow lift on the real arm: tracking error with no feed-forward, URDF gravity, scaled gravity, and friction feed-forward">
 </p>
 
-**Scope.** These were runs I attended in person, not commissioning. Joint limits are still the vendor URDF values,
-the only e-stop during the tuning runs was the 24 V supply switch, and the camera-to-gripper transform is a
-nominal CAD value until hand-eye calibration is done.
+**2. The safety layers refuse, and the refusals are logged.** Since 2026-10-21 every motor command passes
+[`arm_guard`](docs/motion/ARM_GUARD.md), a last-line filter in front of the motor driver. A command that breaks a
+rule is never sent: the guard holds the arm and latches. Its rules are tested by fuzzing with a hostile planner.
+The planner and runner in front of it refuse too, before any motion: camera views that would have put the gripper
+within 15 mm of the floor limit, a plate placed where joint 2 would need 10.06 N·m against its 10 N·m cap, and two
+traces whose pre-trace check did not finish within its 30 s limit. A refused run is logged and skipped, never
+worked around ([safety case](docs/integration/SAFETY_CASE.md)).
 
-## Crack-segmentation pipeline
+**3. The first crack search picked the wrong thing.** On 2026-10-30 the arm's final target was the printed caption
+under a crack photo, which had passed every check. I added a test that rejects rows of small print, a groove test
+from depth, and a 3D-printed specimen with exact ground truth so that detection could be scored
+([report](docs/OVERNIGHT_2026-11-05.md)). On 12 real frames of that specimen the centreline error is 0.45 mm, but
+recall is 0.86 against my 0.90 target because the thinnest 0.6 mm crack ends are missed at 13 to 24 cm.
 
-The perception pipeline turns an RGB image of a concrete or masonry surface into a binary crack mask and a
-one-pixel crack skeleton. It uses the publicly released OpenCrack nnU-Net weights as released, with no training
-of my own. Phase 1 asked one question: can a zero-shot, publicly released crack-segmentation model do useful
-work on this hardware and imagery, or does the project need its own labelling and training? Phase 1 left out
-depth projection, hand-eye calibration, robot integration and fine-tuning, each recorded as an ADR in
-[`docs/adr/`](docs/adr). Phase 2 has since started adding depth, frames and motion planning
-([ADR-011](docs/adr/011-phase2-full-pipeline-scope.md)); any fine-tuning waits on an evaluation on real imagery.
+**4. My first accurate traces were luck.** The traces of 2026-11-11 landed 3–4 mm from the crack. An audit of the
+logs the next day showed three errors of 25 to 70 mm in the CAD camera and tool model cancelling each other, with
+the fingertip passing 12 mm above the plate where the plan believed 80 mm
+([audit](evidence/operator/smooth-run-2026-11-11/trace_accuracy_audit_2026-11-12/README.md)). I stopped trusting the
+arm's own kinematics for accuracy and built a camera-only measurement of the fingertip against the registered
+plate, which every number above uses.
 
-<p align="center">
-  <img src="presentation/figures/fig01_pipeline_result.png" width="100%"
-       alt="Input image, binary mask, overlay and centerline from a real GPU inference run">
-</p>
+**5. The calibration failed its own test, and I kept the failure in the record.** The hand-eye calibration of
+2026-11-15 gave 16.4 mm rms on held-out poses against a 3 mm requirement. The board detection is good to about
+2 mm, so the error is on the arm side: it follows the joint angles (R² 0.94) and flips sign with joint 1, and a
+joint-1 angle scale of 0.88–0.93 alone halves it. Measuring joint 1 against its encoder is the next step
+([session](evidence/operator/lab-session-2026-11-15/README.md)).
 
-**Status.** The model runs on the real D405 (live view about 17 mask updates a second). On 2026-10-30 the arm
-completed its first crack search on a printed crack: every stop that saw the crack accepted it, but the scan
-step aborted when the camera dropped off USB, so no crack was traced
-([evidence](evidence/operator/first-crack-run-2026-10-30/README.md)). No accuracy number on real D405 imagery is
-claimed yet ([`docs/D405_TEST_PLAN.md`](docs/D405_TEST_PLAN.md)), and the model over-fires on masonry joints
-and similar crack-like texture.
+**6. Predict from the logs, then test on the arm.** A study of the 200 Hz logs showed that the tracking error
+during a trace is mostly friction divided by joint stiffness, traced to three faults in the friction feed-forward
+([study](docs/motion/CONTROL_RESEARCH_2026-11-17.md)). A joint simulation fitted to the logs predicted 1.8 mm rms
+with a corrected friction model. The arm then measured 1.67 mm against 5.66 mm before (one pair of runs on
+2026-11-18), and 2.04 against 4.82 mm when repeated on 2026-11-21. The same simulation predicted that a
+disturbance observer would do better still (1.15 mm). It did not (1.95 mm), so it stays off.
 
-## Quickstart
+**7. The depth camera can detect the groove but not measure it.** The D405 reads only 5 to 11 % of the true groove
+depth per view, because stereo matching fills in a narrow groove. That is enough to tell a real crack from a
+printed line, and not enough to report crack depth
+([report](evidence/perception/real-plate-2026-11-12/README.md)).
 
-1. Put images in `data/input_originals/`
-2. Run `./run_test.sh`
-3. Open `data/comparisons/`
+## Limits and open problems
 
-(Run everything through `./env.sh` or `./run_test.sh`, which isolate the project's Python 3.11 env
-from ROS; full setup from a clean clone is in [`docs/RUNBOOK.md`](docs/RUNBOOK.md).)
+- **No concrete yet.** Every trace is on one 3D-printed plate (150 × 100 mm, groove 0.6–4.9 mm wide and 2–12 mm
+  deep, generated from a seed so the ground truth is exact: [`specimens/`](specimens)). The public model also
+  over-fires on masonry joints and similar texture.
 
-## What this does
+  <img src="docs/media/specimen_crack_01.png" width="80%" alt="The test specimen: top view of the 150 by 100 mm plate with its crack and four fiducial holes, and a cross-section of the groove">
 
-```
-   RGB image                binary mask              1-pixel skeleton
-data/input_originals/  ->  OpenCrack nnU-Net v2  ->  {0,1} mask  ->  overlay / comparison
-                              (2D, fold 0)          data/predictions/    data/overlays/
-                                                                          data/comparisons/
-                                                            |
-                                                            v
-                                              remove_small_objects + skeletonize
-                                                            |
-                                                            v
-                                                data/skeletons/ (1-px {0,255} raster)
-```
+- **No contact.** The fingertip hovers 45 mm above the surface. Nothing is repaired or touched.
+- **The trace is open loop.** A tracker that measures the fingertip's offset from the crack during the trace runs
+  on the arm in shadow mode only: it measures and writes nothing to the controller. Closing that loop has been run
+  in simulation only ([tracker](docs/perception/TRACE_TRACKER.md)).
+- **Trace accuracy is 6 mm when repeated.** Single runs reached 1.0 and 1.5 mm, but 15 repeats gave a 6.2 mm
+  median. The difference is not explained yet; the plane fitted for the plan, the re-placed plate and the
+  calibration are the candidates.
+- **The arm is not commissioned.** Joint limits are still the vendor's values. The only e-stop is the 24 V switch,
+  which drops a raised arm. The motors' own CAN watchdog is off, so a dead host leaves each motor on its last
+  command ([TODO](TODO.md)).
+- **One unexplained abort.** A gravity-survey run on 2026-11-21 stopped on the runner's own tracking limit and
+  parked safely. A taut camera cable is suspected and not verified.
 
-Every stage preserves the frame invariant: a `(row, col)` in the mask is the same `(row, col)` in
-the original image — nothing resizes, crops or pads (`docs/INTERFACES.md` §0.5). That invariant is
-what later lets a `(row, col)` be looked up in an aligned depth frame to build a 3D robot
-trajectory — the next phase, not this one.
+## Current work
 
-## Current scope / Not yet implemented
+I am studying how much of the remaining tracking error repeats from run to run, and whether learning from it on
+each path (iterative learning control and learned corrections) beats the feed-forward baselines above. The
+decision rules and predictions are written down before the arm data is collected. Arm time for it is planned for
+30 November to 11 December 2026. That work is being prepared for peer review and will be added here afterwards.
 
-Phase 1 (`task_cards/TC-001`…`TC-016`, this repository's original deliverable) is RGB-in,
-mask/skeleton-out, on files on disk. It deliberately does **not** include:
+## Repository map
 
-- **Depth projection or camera calibration** — RGB is consumed first; depth comes later
-  (`docs/adr/002-rgb-first-depth-later.md`).
-- **Ordered path extraction from the skeleton** — the 1-pixel raster is this phase's perception
-  endpoint; turning it into an ordered traversal path is out of scope here
-  (`docs/adr/008-mask-to-skeleton-endpoint.md`).
-- **Robot control, hand-eye calibration or ROS 2 integration**
-  (`docs/adr/009-robot-ros-integration-deferred.md`).
-- **Any model training or fine-tuning** — the OpenCrack weights are used exactly as released
-  (`docs/adr/010-no-training-this-phase.md`).
-- **A quantitative zero-shot accuracy claim on real D405 imagery** — the D405 is now connected
-  (status above), but no measured accuracy on real imagery is claimed yet; see
-  [`docs/D405_TEST_PLAN.md`](docs/D405_TEST_PLAN.md) for the planned evaluation and
-  `tools/dataset_manifest.py` for the manifest tooling that will back it.
-
-A later phase of this same repository (`docs/adr/011-phase2-full-pipeline-scope.md`,
-`docs/adr/012-frames-and-conventions.md`) has since started lifting these deferrals in dependency
-order (depth backprojection, frame conventions, robot motion planning); that work lives alongside
-this pipeline but is outside what Phase 1 / `TC-016` documents. `docs/ARCHITECTURE.md` and
-`docs/TECHNICAL_APPROACH.md` are the entry points if you want the fuller picture.
-
-## Setup from scratch
-
-See [`docs/RUNBOOK.md`](docs/RUNBOOK.md) for numbered, copy-pasteable steps from a clean clone to a
-first result, plus a troubleshooting table for the failure modes newcomers actually hit.
-
-## Commands
-
-Every CLI accepts the common flags documented in `docs/INTERFACES.md` §0.3
-(`--root`, `--config`, `-v/--verbose`, `-q/--quiet`, `--dry-run`, `--skip-existing`) and exits
-0/1/2/3 per `docs/INTERFACES.md` §0.2. Always invoke through `./env.sh`.
-
-| Command | Purpose |
+| Path | What is there |
 |---|---|
-| `./run_test.sh` | One-command pipeline: `check_env` → `prepare_inputs` → `inference` → `visualize` → `skeleton` → `summarize_run`. |
-| `./env.sh python scripts/check_env.py` | Level-1 environment check (Python/CUDA/nnU-Net/model files). |
-| `./env.sh python scripts/fetch_model.py` | Downloads the OpenCrack nnU-Net weights and writes `config/model_manifest.json`. |
-| `./env.sh python scripts/verify_model.py` | Verifies the on-disk model tree against the manifest (`--check-hashes` for full sha256 verification). |
-| `./env.sh python scripts/smoke_test.py` | Level-2 synthetic end-to-end smoke test — real checkpoint, synthetic images, no user data needed. |
-| `./env.sh python -m crackvision.prepare_inputs` | Converts arbitrary imagery in `data/input_originals/` to 3-channel RGB PNGs and writes `data/case_map.json`. |
-| `./env.sh python -m crackvision.inference` | Runs `nnUNetv2_predict_from_modelfolder` over `data/nnunet_input/`. |
-| `./env.sh python -m crackvision.visualize` | Renders `data/predictions/` into human-viewable masks/overlays/comparisons. |
-| `./env.sh python -m crackvision.skeleton` | Cleans and skeletonizes a mask to a 1-pixel centerline in `data/skeletons/`. |
-| `./env.sh python scripts/summarize_run.py` | Prints the per-case summary table `run_test.sh` uses at the end of a run. |
-| `./env.sh python scripts/check_realsense.py` | Verifies the RealSense software stack; works with no camera attached. |
-| `./env.sh python scripts/camera.py check\|snap\|live\|record` | The physical D405: first-connection evidence, capture + full crack pipeline, live model view in a browser, lossless recording ([docs/camera/D405_SETUP.md](docs/camera/D405_SETUP.md)). |
-| `./env.sh python scripts/capture_d405.py` | Captures depth-aligned RGB + raw depth from a D405 (or `--synthetic` with no hardware). |
-| `./env.sh python tools/dataset_manifest.py` | `init`/`scan`/`validate`/`summary` for the D405 evaluation manifest (`docs/D405_TEST_PLAN.md`). |
-| `./env.sh pytest tests/ -v` | The unit/integration/contract test suite; no GPU or camera needed (725 passed, 26 skipped on a CPU-only machine, 2026-11-09, about two minutes). |
+| [`src/crackvision/`](src/crackvision) | The pipeline: segmentation, crack gate, skeleton and paths, 3D lift, hand-eye calibration, IK, trajectory checks, trace tracker (61 modules, about 32,000 lines) |
+| [`packages/arm_guard/`](packages/arm_guard) | The last-line motor-command filter and its tests |
+| [`tools/`](tools), [`scripts/`](scripts) | Benchmarks, studies, trajectory generators, the one-command pipeline |
+| [`tests/`](tests) | About 1,190 test functions; no GPU, camera or arm needed for most |
+| [`evidence/operator/`](evidence/operator) | One folder per session on the arm: what ran, what failed, the numbers and the scripts behind them |
+| [`evidence/perception/`](evidence/perception) | Detection, depth and tracker evaluations on saved real frames and on synthetic renders |
+| [`docs/`](docs/README.md) | Design and decisions: [architecture](docs/ARCHITECTURE.md), 21 [decision records](docs/adr), [safety case](docs/integration/SAFETY_CASE.md), [risk register](docs/RISKS.md), session plans, [command reference](docs/README.md) |
+| [`specimens/`](specimens) | The printable crack plate, generated from a seed with exact ground truth |
+| [`ros2_ws/`](ros2_ws) | ROS 2 packages: robot description, MoveIt planning, camera node |
 
-## Project layout
+The raw 200 Hz logs and camera frames of the November sessions (about 1.7 GB) are kept in my private working
+repository to keep this one small. Each session folder here has the summaries, the analysis and the scripts, and
+says what was left out. I am glad to share the raw data on request.
 
-```
-src/crackvision/       prepare_inputs · inference · visualize · skeleton · naming · config · paths
-                        (plus realsense_capture, recording, geometry, skeleton_graph — later phases)
-scripts/                check_env · fetch_model · verify_model · smoke_test · check_realsense ·
-                        capture_d405 · summarize_run
-tools/                  dataset_manifest.py — D405 evaluation-manifest tooling
-tests/                  unit, integration, and contract tests (no GPU or camera required)
-docs/                   ARCHITECTURE · INTERFACES · RISKS · VALIDATION_PLAN · D405_TEST_PLAN ·
-                        TECHNICAL_APPROACH · MACHINE_STATE · RUNBOOK · ENVIRONMENT_SNAPSHOT ·
-                        LICENSE-NOTICES · COMPLETION_LOG · REVIEW_LOG · adr/
-task_cards/             the 16 Phase-1 specs this pipeline was built from, plus the (frozen) status
-                        board; later work is specified as cards under `plan/`
-presentation/           slide deck, figures, and the vision → path → arm demo
-config/project.yaml     every tunable; no magic numbers in source
-config/model_manifest.json   the pinned model download: repo id, revision, per-file sha256
-packages/arm_guard/      last-line motor-command safety filter (docs/motion/ARM_GUARD.md)
-env.sh                  the launcher — scrubs ROS off the interpreter path, then runs your command
-run_test.sh             the one-command orchestrator (see Commands, above)
+## Run it without hardware
+
+```bash
+./env.sh pytest tests/ -q                     # the test suite; setup in docs/RUNBOOK.md
+bash scripts/synthetic_benchmark.sh --quick   # scores detection and 3D paths on rendered views of the specimen (GPU)
+./run_test.sh                                 # crack segmentation on your own images in data/input_originals/
 ```
 
-## Status log
+Setup from a clean clone, and every other command, is in [`docs/RUNBOOK.md`](docs/RUNBOOK.md) and
+[`docs/README.md`](docs/README.md).
 
-The dated project log, newest phase first. Weekly write-ups are in [`docs/progress/`](docs/progress).
+## Timeline
 
-> **Status log (Phase 2, 2026-10-14 to 10-30).**
-> - Phase 1 (above) is complete.
-> - Phase 2 ([ADR-011](docs/adr/011-phase2-full-pipeline-scope.md)) extends it to ordered crack paths,
->   depth → 3D, eye-in-hand hand-eye calibration, MoveIt planning and gated commissioning. The work is
->   tracked as cards under [`plan/`](plan) and weekly write-ups in [`docs/progress/`](docs/progress).
-> - The end-of-arm model is in [ADR-014](docs/adr/014-end-effector-frames-and-task-phases.md): a wrist D405
->   on Seeed's stock mount, a `tool_tip` distinct from the grasp-centre `gripper_tcp`, and separate
->   view and trace phases.
-> - **Physical arm (2026-10-14 / 10-17): first powered runs.** All 7 motors over CAN at 200 Hz in MIT mode,
->   gravity and friction feed-forward identified on hardware (elbow gravity load measured at 6.6 N·m vs
->   2.7 N·m in the URDF), and loaded-joint hold error cut from 0.04–0.05 rad to ≤ 0.005 rad in
->   post-tuning holds, across a 41-run logged campaign (28 completed; aborted, refused, and read-only
->   checks logged too). A 52 s seven-joint demo tracked every joint within about 0.025 rad. Write-up and raw logs:
->   [`docs/motion/CONTROLLER_TUNING.md`](docs/motion/CONTROLLER_TUNING.md). These were attended
->   runs, not commissioning. Video of the physical arm under commanded motion:
->   [`docs/media/trajectory_live.mp4`](docs/media/trajectory_live.mp4) and
->   [`docs/media/kinematics_live.mp4`](docs/media/kinematics_live.mp4).
-> - Still nominal until measured: camera extrinsic, tool tip, workcell, and joint limits (vendor URDF values).
->   Pending: D405 hand-eye calibration and gated commissioning (MOT-05 / MOT-09).
-> - **First guarded trajectory on the physical arm (2026-10-22):** shown in simulation first, then run on my
->   go. It completed with tracking within 0.023 rad and no guard fault. A visible 3.3 Hz shoulder/elbow
->   wobble was traced to low damping, and kd 4 cut it about in half
->   ([evidence](evidence/operator/first-guarded-run-2026-10-22/README.md),
->   [session summary](docs/SESSION_2026-10-21_22.md)).
-> - **Arm safety (2026-10-21):** every motor command now passes [`arm_guard`](docs/motion/ARM_GUARD.md), a
->   last-line filter in front of `motorbridge`, with a startup position check. A trajectory runner on my
->   controller was rehearsed ahead of the first guarded run, which completed on 2026-10-22 (bullet above):
->   [`FIRST_GUARDED_RUN.md`](docs/motion/FIRST_GUARDED_RUN.md).
->   Remaining steps (CAN watchdog, measured joint limits) are in [`TODO.md`](TODO.md).
-> - **Camera (2026-10-22): the real D405 is connected and running the model.** `scripts/camera.py check` (first
->   connection + evidence), `record --video` (30 fps, lossless + MP4), `snap` (capture -> full crack pipeline ->
->   overlays, mm scale from depth) and `live` (30 fps video in a browser, crack mask from the model 17 times a second). Setup:
->   [`docs/camera/D405_SETUP.md`](docs/camera/D405_SETUP.md); first-connection report:
->   [`docs/camera/D405_FIRST_CONNECTION.md`](docs/camera/D405_FIRST_CONNECTION.md).
+| Date | Milestone |
+|---|---|
+| 2026-09-16 | Project start: segmentation pipeline on files, with public weights |
+| 2026-10-10 | Arm bring-up: 7 motors on the CAN bus |
+| 2026-10-14 to 10-17 | Gravity and friction identified on hardware; 41-run tuning campaign |
+| 2026-10-21 to 10-22 | `arm_guard` in front of every command; first guarded trajectory; camera connected |
+| 2026-10-30 | First crack search on the arm: picked a caption, then the camera dropped off USB |
+| 2026-11-05 to 11-10 | Perception rebuilt offline: text veto, printable specimen, synthetic benchmark, hand-eye kit |
+| 2026-11-11 | First complete search, scan and trace on the 3D-printed plate |
+| 2026-11-12 | Audit: the first traces were accurate by cancelling errors |
+| 2026-11-15 | Hand-eye calibration (failed its check, kept); first camera-measured trace accuracy |
+| 2026-11-18 | Friction-model feed-forward tested on the arm; live tracker in shadow mode |
+| 2026-11-21 | 74-run session: repeatability, feed-forward comparison, speed |
 
-## Results interpretation
+## License and citation
 
-- **Predictions in `data/predictions/` are `{0,1}`-valued uint8 PNGs and LOOK SOLID BLACK. This is
-  correct, not a bug.** `NaturalImage2DIO.write_seg` writes raw label values; at any normal display
-  gamma, `{0,1}` is indistinguishable from black. Do not rescale these files.
-- Use `data/overlays/` (crack highlighted on the original) and `data/comparisons/`
-  (original | mask | overlay, side by side) to actually look at a result.
-- The model over-fires on masonry/tile joints, mortar lines and other crack-like texture — see its
-  own model card's Limitations section (cached locally at `models/opencrack-nnunet/README.md` after
-  `fetch_model.py` runs).
+My own code and documentation are released under the [MIT License](LICENSE). Third-party models, libraries and the
+vendor URDF keep their own licences ([notices](docs/LICENSE-NOTICES.md)). To cite this repository, use
+[`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" link).
 
-## Attribution
-
-Fort Lewis College senior-design project (Robotic Arm Bridge Repair Team), advised by Dr. Yiyan Li. We are a
-two-person team: my teammate is building a second arm from scratch, and I am the only person working on this
-reBot arm.
-
-Third-party work this project builds on:
-
-
-- **OpenCrack nnU-Net** — `fadeevla/opencrack-nnunet`, CC-BY-4.0.
-- **nnU-Net v2** — Isensee, F. et al., *nnU-Net: a self-configuring method for deep learning-based
-  biomedical image segmentation*, Nature Methods 18, 203–211 (2021). Apache-2.0.
-
-- **reBot B601-DM vendor URDF** — the copy in [`presentation/sim/`](presentation/sim/reBot_B601_DM_with_gripper.urdf)
-  comes from the `rebotarm_bringup` package of the arm's ROS 2 controller; the motors are driven through the
-  third-party `motorbridge` library (not included here).
-
-Full third-party notices and citations: [`docs/LICENSE-NOTICES.md`](docs/LICENSE-NOTICES.md).
-
-## License
-
-This project's own code and documentation are released under the MIT License ([`LICENSE`](LICENSE)).
-Third-party models, libraries and the vendor URDF keep their own licences, listed in
-[`docs/LICENSE-NOTICES.md`](docs/LICENSE-NOTICES.md).
-
-Crack imagery in `presentation/assets/` is synthetic, generated by this project's own smoke test.
-
-## Documentation index
-
-**Start here:** [`docs/RUNBOOK.md`](docs/RUNBOOK.md) (setup) ·
-[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (design) ·
-[`docs/TECHNICAL_APPROACH.md`](docs/TECHNICAL_APPROACH.md) (how it works, written for the deck).
-
-**Planning and contracts**
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — component boundaries, pipeline, environment/GPU
-  strategy, known risks.
-- [`docs/INTERFACES.md`](docs/INTERFACES.md) — normative I/O contracts every CLI/module must satisfy.
-- [`docs/RISKS.md`](docs/RISKS.md) — risk register (R-01…, including the `{0,1}` prediction trap).
-- [`docs/VALIDATION_PLAN.md`](docs/VALIDATION_PLAN.md) — the three testing levels this project uses.
-- [`docs/D405_TEST_PLAN.md`](docs/D405_TEST_PLAN.md) — the planned zero-shot evaluation design.
-- [`docs/MACHINE_STATE.md`](docs/MACHINE_STATE.md) — target machine inventory (OS/CPU/GPU) as
-  directly probed.
-- [`docs/adr/`](docs/adr) — every deferral/design decision, numbered (`000`…`021`).
-
-**Reproducibility**
-- [`docs/RUNBOOK.md`](docs/RUNBOOK.md) — from a clean clone to a first result, plus troubleshooting.
-- [`docs/ENVIRONMENT_SNAPSHOT.md`](docs/ENVIRONMENT_SNAPSHOT.md) — frozen dependency/version record.
-- [`docs/host/REPRO_AUDIT.md`](docs/host/REPRO_AUDIT.md) — fresh-clone path-relocatability and
-  from-lock-file reproducibility audit (`scripts/audit_fresh_clone.sh`), with RUNBOOK findings.
-- [`docs/LICENSE-NOTICES.md`](docs/LICENSE-NOTICES.md) — third-party model/library attribution.
-
-**History**
-- [`docs/COMPLETION_LOG.md`](docs/COMPLETION_LOG.md) — append-only build history (evidence per card).
-- [`docs/REVIEW_LOG.md`](docs/REVIEW_LOG.md) — append-only review history (acceptance checks re-run per card).
-- [`task_cards/TASK_INDEX.md`](task_cards/TASK_INDEX.md) — the original Phase-1 dependency map and
-  status board (frozen as history; later cards are under [`plan/cards/`](plan/cards)).
-- `task_cards/TC-001-*.md` through `TC-016-*.md` — the individual Phase-1 task specs this pipeline was
-  built from.
-
-**Arm, camera and later-phase docs**
-- [`docs/motion/CONTROLLER_TUNING.md`](docs/motion/CONTROLLER_TUNING.md) — controller tuning of the physical
-  arm: control law, gravity identification, gain sweeps, demos, raw logs.
-- [`docs/host/HOST_MANIFEST.md`](docs/host/HOST_MANIFEST.md) — host version pinning and drift checks.
-- [`docs/motion/ROBOT_MODEL.md`](docs/motion/ROBOT_MODEL.md) — reBot B601-DM model reconciliation.
-- [`docs/motion/ROS_WORKSPACE.md`](docs/motion/ROS_WORKSPACE.md) — ROS 2 overlay workspace + headless
-  MoveIt mock planning.
-- [`docs/camera/D405_SETUP.md`](docs/camera/D405_SETUP.md) — the D405: hardware facts, cable and port, firmware, and
-  running the crack model on the live camera (`scripts/camera.py`)
-- [`docs/motion/FIRST_GUARDED_RUN.md`](docs/motion/FIRST_GUARDED_RUN.md) — runbook: the first trajectory on the
-  powered arm with arm_guard in front of it
-- [`docs/motion/ARM_GUARD.md`](docs/motion/ARM_GUARD.md) — the last-line motor-command filter; open items in
-  [`TODO.md`](TODO.md).
-- [`docs/progress/README.md`](docs/progress/README.md) — the project's running progress log.
-
-**Presentation**
-- [`presentation/index.html`](presentation/index.html) — a self-contained slide deck (arrow keys to
-  navigate, `Ctrl-P` to export a PDF); [`presentation/SLIDES.md`](presentation/SLIDES.md) carries the
-  same content as speaker notes, and every figure is regenerated from committed artefacts by
-  `presentation/tools/make_figures.py`.
+Contact: [janga786.github.io](https://janga786.github.io) · [LinkedIn](https://www.linkedin.com/in/jangarabliss/)

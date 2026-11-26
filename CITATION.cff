@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "reBot crack-inspection arm: 200 Hz CAN motor control, hand-eye geometry and crack tracing on a reBot B601-DM"
+type: software
+authors:
+  - family-names: Bliss
+    given-names: Jangara
+    affiliation: "Fort Lewis College"
+repository-code: "https://github.com/Janga786/rebot-crack-vision"
+url: "https://janga786.github.io/projects/rebot-crack-inspection/"
+license: MIT
+date-released: "2026-11-26"
+keywords:
+  - robotics
+  - robot arm
+  - motor control
+  - system identification
+  - hand-eye calibration
+  - crack segmentation
+abstract: >-
+  Senior-design project at Fort Lewis College (advisor: Dr. Yiyan Li). A six-joint reBot B601-DM arm with a
+  wrist-mounted Intel RealSense D405 finds a crack on a 3D-printed specimen, locates it in 3D and traces it.
+  The repository holds the control, safety, perception and geometry code, and the records of every session on
+  the arm.

@@ -1,6 +1,68 @@
 # TODO — where the arm-safety and camera work stand and what comes next
 
+> **Status note, 2026-11-26.** Items 0 to 3 below were last revised on 2026-10-23. Since then `arm_guard` has run in front of every powered run (98 runs in four November sessions). The CAN watchdog, measured joint limits and a proper e-stop are still open. Current state: [README](README.md).
+
 **Read this first if you are picking up the arm-safety work (items 0–3) or the D405 camera pipeline (C).** Last updated 2026-10-23.
+
+**2026-11-12 (overnight, workstation + read-only camera checks; nothing on the arm): the next lab session is
+prepared in [docs/LAB_SESSION_2026-11-12.md](docs/LAB_SESSION_2026-11-12.md)**: 1. hand-eye calibration, 2. depth
+test on the printed plate (new: `crackvision.depth_session`, `crack_pipeline.sh depth / depth-sim / depth-report`),
+3. full pipeline (`smooth`). Fixed/added: hand-eye poses re-chosen for the fitted camera (4 of 22 CAD-chosen poses
+saw < 12 corners under it); the hand-eye result keeps the real fingertip (it fell back to the CAD tip, ~5 cm off);
+`smooth_run` refuses a trace over the J2 feed-forward cap before sending it (crack beyond ~0.29 m); two bugs in
+`tools/stereo_groove_study.py --real` (crash on rejected components; groove measured against the table). Log
+analysis of the 11-11 runs: `evidence/operator/smooth-run-2026-11-11/log_analysis_2026-11-12/README.md` (J2 rest
+error = gravity +- a 16.5 mrad friction band; loop gaps come from the runner's segment check; the camera's own
+depth reads ~20-40 % of the groove at 20 cm; fingertip came within ~1 cm of the plate on spec03/04 traces).
+
+**2026-11-12 (research loop, after the prep): see [docs/OVERNIGHT_2026-11-12.md](docs/OVERNIGHT_2026-11-12.md).**
+Open from it: the trace frames have the gripper in front of the plate; on real 11-11 frames turned to trace views
+45 of 60 register (within 0.92 mm, 14 from 3 holes, flagged), the rest are mostly the plate off the image edge or the outline hidden: check
+the real `trace_accuracy` rows after the first smooth run with the fitted end-effector. The ROS-side end-effector
+loader still rejects the fitted / hand-eye files' extra keys (a decision: allow those keys there, or drop them).
+Mount vs flange pitch needs an inclinometer, not camera data.
+
+**2026-11-10, pipeline readiness audit (camera -> search -> scan -> plan -> trace).** An independent read-only audit
+plus the no-hardware demo, preflight and a fake-camera run of the live capture loop. Fixed in `crack_trace.py` and
+`scripts/crack_pipeline.sh` (capture side only; arm_guard, the runner and every limit untouched):
+- a stop or the scan pose now counts as reached when the runner's reference rests on it and the measured joints are
+  within 120 mrad (was 50 / 40 mrad of the measured pose: with the 43-81 mrad J2 sag of 2026-10-30 the scan could
+  not settle and search stop 4 was skipped); the measured pose is still what the geometry uses;
+- a missed search stop no longer loses the stops after it, and a partial sweep is printed as a WARNING and recorded
+  (`partial`, `skipped` in `search_result.json`); an old `search_result.json` is deleted at the start;
+- the camera is opened through `ResilientCamera` in search and scan: a cable dropout is logged and reconnected, the
+  stop is retried or skipped, the result is always written; the scan burst is retried up to three times while the
+  arm rests;
+- the scan burst discards 5 frames first (the first frame handed out was the one taken when the camera opened);
+- **the arm is not started unless the capture is ready**: the capture writes `--ready-file` once camera and model are
+  up; `search` / `scan` wait for it and exit 3 without calling the runner otherwise;
+- the per-stop / scan timeout counts from the moment the run moves (the operator's Enter may take up to 30 min);
+- `scan-plan` rehearses at x1 and x2.
+Still the operator's, not software: D405 on USB 3 with the cable strain-relieved (preflight FAILs without it; it was
+not attached today, so none of this has run on the real camera or arm); **J2 tracking error reached 89 mrad in the
+2026-10-30 search against the runner's 100 mrad abort and the trace is predicted at 77**: run the gravity survey
+(and refit) before the trace, or expect a controlled abort. Not fixed (minor): `scan.json` is shared between
+cases, so a hand-run `scan CASE` after a failed `scan-plan` uses the previous pose (the `session` command stops
+correctly).
+
+**2026-11-10:** second accuracy round (own stereo matcher on the left/right images, point clouds with a local
+surface, per-component depth evidence, sub-pixel width, ridge filter) is in
+[docs/ACCURACY_2026-11-10.md](docs/ACCURACY_2026-11-10.md). Open: `scripts/capture_stereo.py` has never run on the
+D405 (run `--list` first); the stereo result says the chip may read the groove's rim, not its floor, which the
+bench captures in that report's §8 decide; nothing new is wired into the gate or `crack_trace`.
+
+**2026-11-09:** depth and outline accuracy work (burst / multi-view depth fusion, groove visibility, depth-only
+groove detection, multi-scale outline refinement) is in
+[docs/DEPTH_ACCURACY_2026-11-09.md](docs/DEPTH_ACCURACY_2026-11-09.md), with the bench captures it needs (its §6).
+Open: no real groove measured yet; refinement is not wired into `crack_trace`; close-range scan poses above the
+crack are not planned for the arm; 1280x720 against 848x480 is undecided.
+
+**2026-11-05:** the perception work of the night of 2026-11-04 (text veto, groove test, specimen harness, synthetic
+benchmark, capture tool, hand-eye kit, trace over the specimen) and what the lab day should do with it are in
+[docs/OVERNIGHT_2026-11-05.md](docs/OVERNIGHT_2026-11-05.md) and
+[docs/LAB_RUNBOOK_2026-11-05.md](docs/LAB_RUNBOOK_2026-11-05.md). Open from that night: the groove filter's
+thresholds need the real print; the search capture still skips a stop when J2 sags more than 50 mrad
+(`crack_trace.wait_settled`); the measured end-effector file's `uncertainty` key is refused by the ROS-side loader.
 
 ## Where we are
 
