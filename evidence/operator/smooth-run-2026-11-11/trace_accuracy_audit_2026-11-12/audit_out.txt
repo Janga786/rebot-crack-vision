@@ -1,0 +1,128 @@
+==============================================================================================================
+spec03
+  registration: outline+fiducials, reproj rms 0.91 px (max 1.26), plate-plane rms 0.2575060726619079 mm, PnP vs depth-plane normal 0.6706736057733195 deg, warnings []
+  camera centre in plate frame: [ 85.8 116.9 186.4] mm
+  plate in base, FIT camera: {'top_z_mm_at_crack': 13.2, 'top_z_mm_corners': [13.1, 13.6, 13.3, 12.8], 'normal': [0.0027, 0.003, 1.0], 'tilt_deg': 0.23, 'plate_x_axis_yaw_deg': -91.9, 'main_start_mm': [260.3, 58.6, 13.0], 'main_end_mm': [232.0, -58.6, 13.4], 'main_mid_mm': [255.7, -3.2, 13.2], 'origin_mm': [208.3, 60.4, 13.1]}
+  plate in base, CAD camera: {'top_z_mm_at_crack': -16.2, 'top_z_mm_corners': [-34.5, -22.4, 6.9, -5.2], 'normal': [-0.2887, 0.0933, 0.9529], 'tilt_deg': 17.66, 'plate_x_axis_yaw_deg': -93.2, 'main_start_mm': [331.4, 42.3, -19.2], 'main_end_mm': [301.5, -74.4, -16.9], 'main_mid_mm': [325.5, -19.2, -15.0], 'origin_mm': [281.7, 43.9, -34.5]}
+  stop 0: hold (18.49, 21.01) s (q spread 0.0 mrad), outline+fiducials, reproj 0.78 px
+  stop 1: hold (26.62, 29.18) s (q spread 0.0 mrad), outline+fiducials, reproj 1.08 px
+  stop 2: hold (34.79, 38.05) s (q spread 0.0 mrad), outline+fiducials, reproj 1.23 px
+  multi-view consistency (FIT camera): {'views': ['scan', 'stop0', 'stop1', 'stop2'], 'top_z_mm': [13.2, 14.8, 14.7, 14.7], 'tilt_deg': [0.23, 0.09, 0.36, 0.78], 'centreline_vs_scan_mm': [{'view': 'stop0', 'mean': 2.9, 'max': 3.1}, {'view': 'stop1', 'mean': 3.3, 'max': 3.9}, {'view': 'stop2', 'mean': 4.2, 'max': 4.5}]}
+  multi-view consistency (CAD camera): {'views': ['scan', 'stop0', 'stop1', 'stop2'], 'top_z_mm': [-16.2, -21.5, -6.6, -12.2], 'tilt_deg': [17.66, 17.75, 17.45, 17.06], 'centreline_vs_scan_mm': [{'view': 'stop0', 'mean': 27.5, 'max': 29.2}, {'view': 'stop1', 'mean': 15.3, 'max': 15.6}, {'view': 'stop2', 'mean': 37.3, 'max': 38.4}]}
+  plan: seg_004.json, 62 surface pts, hover 80 mm along n_plan [-0.292  0.098  0.951] (tilt from base z 17.9 deg), length 119.5 mm
+  check: commanded-joint FK_CAD within 1.5 mm of the reconstructed tool path at 147/251 points; on those max 0.92 mm
+  planned surface (CAD cam) vs true: xy dist to true main centreline min 63.9 / med 69.6 / p95 70.6 / max 70.8 (mean 68.6, n=62); mean offset xy [64.2, -19.4] mm; height above true top min -30.5 / med -29.3 / p95 -27.1 / max -26.9 (mean -28.9, n=62); covers true arc [18.6, 151.9] of 155.9 mm
+  relifted surface (FIT cam) vs true: xy dist to true main centreline min 0.0 / med 0.8 / p95 1.8 / max 2.4 (mean 0.9, n=62); mean offset xy [0.2, 0.0] mm; height above true top min -0.1 / med 0.1 / p95 0.3 / max 0.3 (mean 0.1, n=62); covers true arc [6.4, 153.7] of 155.9 mm
+  trace block: CSV t 55.09..79.94 s (24.85 s; trajectory 12.43 s x slow 2.0), end-point match 0.05 mrad
+  trace piece: t 62.61..77.33 s (1468 samples @100 Hz); max |FK_CAD(ref) - planned tool path| 1.49 mm
+  tracking (FIT tip, meas vs ref, trace piece): lateral min 3.0 / med 6.4 / p95 10.9 / max 12.5 (mean 6.7, n=1468); vertical min -18.7 / med -13.6 / p95 -10.1 / max -10.0 (mean -13.9, n=1468); to commanded path min 10.4 / med 14.8 / p95 18.6 / max 20.4 (mean 15.1, n=1468); mean vec [-6.6, 0.4, -13.9]; joint err median (ref-pos) [-0.0, 64.3, 2.7, -4.1, 1.8, -0.2] mrad
+  clearance above TRUE plate top: FIT tip @meas min 11.9 / med 16.7 / p95 20.3 / max 20.5 (mean 17.0, n=1468) (whole segment min 11.9); FIT tip @ref min 29.8 / med 30.7 / p95 32.6 / max 32.7 (mean 30.9, n=1468); CAD tool @ref min 45.5 / med 46.6 / p95 49.0 / max 49.2 (mean 47.0, n=1468); plan believed 80; tip over plate 100% ; gripper_link z min 36.8 mm
+  error budget on the trace piece (mm; mean +- std over samples) [cross-track, along-track, height]:
+    perception                 cross    +0.4 +-  0.9  along    +0.1  height    +0.1 +-  0.2   |xy| med   0.8
+    camera_calibration         cross   +54.7 +- 18.7  along    -7.1  height   -29.2 +-  1.0   |xy| med  71.6
+    hover_along_plan_normal    cross   -18.9 +-  6.4  along    +0.6  height   +76.1 +-  0.0   |xy| med  24.6
+    tool_calibration           cross   -34.1 +- 12.4  along   +10.8  height   -16.1 +-  0.5   |xy| med  45.8
+    tracking                   cross    -4.9 +-  2.4  along    +1.8  height   -13.9 +-  2.2   |xy| med   6.4
+    total                      cross    -2.8 +-  6.1  along    +6.1  height   +17.0 +-  2.1   |xy| med   8.9
+  END-TO-END: fitted fingertip (measured joints) xy distance to the true centreline min 0.1 / med 3.2 / p95 7.4 / max 8.5 (mean 3.6, n=1468); covers true arc [25.4, 146.0] of 155.9 mm
+  tracking, xy distance to the commanded tip path (lag removed): min 2.8 / med 6.3 / p95 8.4 / max 10.5 (mean 6.1, n=1468)
+  camera-fit sensitivity (optical-frame perturbation; fingertip re-mapped from its camera observation; obs->tool vs yaml 0.06 mm): nominal {'e2e_xy_median_mm': 3.2, 'clearance_median_mm': 16.7, 'clearance_min_mm': 11.9}
+     rotx-2deg    e2e xy med   1.9  clearance med  16.4 min  12.1   (crack itself moves   7.0 mm in base)
+     tx-10mm      e2e xy med   4.2  clearance med  16.2 min  10.5   (crack itself moves  10.0 mm in base)
+     rotx+2deg    e2e xy med   5.4  clearance med  17.0 min  11.7   (crack itself moves   7.0 mm in base)
+     tx+10mm      e2e xy med   3.2  clearance med  17.2 min  13.3   (crack itself moves  10.0 mm in base)
+     roty-2deg    e2e xy med   3.5  clearance med  17.0 min   9.9   (crack itself moves   7.0 mm in base)
+     ty-10mm      e2e xy med   3.2  clearance med  16.8 min  11.6   (crack itself moves  10.0 mm in base)
+     roty+2deg    e2e xy med   3.3  clearance med  16.4 min  13.9   (crack itself moves   7.0 mm in base)
+     ty+10mm      e2e xy med   3.4  clearance med  16.6 min  12.2   (crack itself moves  10.0 mm in base)
+     rotz-2deg    e2e xy med   3.9  clearance med  16.9 min  11.6   (crack itself moves   0.3 mm in base)
+     tz-10mm      e2e xy med   3.3  clearance med  16.7 min  11.7   (crack itself moves  10.0 mm in base)
+     rotz+2deg    e2e xy med   3.5  clearance med  16.4 min  12.2   (crack itself moves   0.3 mm in base)
+     tz+10mm      e2e xy med   3.3  clearance med  16.6 min  12.0   (crack itself moves  10.0 mm in base)
+  fitted tip mm per mrad at the median trace pose: j1 [0.01 0.25 0.  ], j2 [0.11 0.   0.23], j3 [-0.37 -0.01 -0.24], j4 [-0.27 -0.01 -0.01]
+  tip error for J2 16.5 / J3 9.4 / J1 9 mrad: {'j2_16p5': [1.8, 0.0, 3.8], 'j3_9p4': [-3.5, -0.1, -2.2], 'j1_9': [0.1, 2.3, 0.0]}
+==============================================================================================================
+spec04
+  registration: outline+fiducials, reproj rms 1.01 px (max 1.36), plate-plane rms 0.2634785661831937 mm, PnP vs depth-plane normal 0.6055546796305731 deg, warnings []
+  camera centre in plate frame: [ 86.3 117.  186. ] mm
+  plate in base, FIT camera: {'top_z_mm_at_crack': 13.1, 'top_z_mm_corners': [13.0, 13.6, 13.4, 12.8], 'normal': [0.0019, 0.0038, 1.0], 'tilt_deg': 0.24, 'plate_x_axis_yaw_deg': -91.8, 'main_start_mm': [260.3, 58.7, 12.9], 'main_end_mm': [232.3, -58.5, 13.4], 'main_mid_mm': [255.9, -3.1, 13.1], 'origin_mm': [208.4, 60.4, 13.0]}
+  plate in base, CAD camera: {'top_z_mm_at_crack': -16.3, 'top_z_mm_corners': [-34.6, -22.3, 7.0, -5.3], 'normal': [-0.2895, 0.0941, 0.9525], 'tilt_deg': 17.72, 'plate_x_axis_yaw_deg': -93.1, 'main_start_mm': [331.4, 42.5, -19.4], 'main_end_mm': [301.7, -74.3, -16.8], 'main_mid_mm': [325.6, -19.1, -15.0], 'origin_mm': [281.7, 43.9, -34.6]}
+  stop 0: hold (19.19, 22.85) s (q spread 0.0 mrad), outline+fiducials, reproj 0.79 px
+  stop 1: hold (28.47, 32.12) s (q spread 0.4 mrad), outline+fiducials, reproj 1.08 px
+  stop 2: hold (37.73, 42.45) s (q spread 0.0 mrad), outline+fiducials, reproj 1.23 px
+  multi-view consistency (FIT camera): {'views': ['scan', 'stop0', 'stop1', 'stop2'], 'top_z_mm': [13.1, 14.9, 14.7, 14.8], 'tilt_deg': [0.24, 0.07, 0.55, 0.79], 'centreline_vs_scan_mm': [{'view': 'stop0', 'mean': 3.0, 'max': 3.2}, {'view': 'stop1', 'mean': 3.5, 'max': 3.9}, {'view': 'stop2', 'mean': 4.3, 'max': 4.6}]}
+  multi-view consistency (CAD camera): {'views': ['scan', 'stop0', 'stop1', 'stop2'], 'top_z_mm': [-16.3, -21.5, -6.6, -12.2], 'tilt_deg': [17.72, 17.74, 17.24, 17.11], 'centreline_vs_scan_mm': [{'view': 'stop0', 'mean': 27.5, 'max': 29.2}, {'view': 'stop1', 'mean': 15.1, 'max': 15.6}, {'view': 'stop2', 'mean': 37.5, 'max': 38.6}]}
+  plan: seg_004.json, 61 surface pts, hover 80 mm along n_plan [-0.303  0.101  0.948] (tilt from base z 18.6 deg), length 118.4 mm
+  check: commanded-joint FK_CAD within 1.5 mm of the reconstructed tool path at 146/249 points; on those max 1.00 mm
+  planned surface (CAD cam) vs true: xy dist to true main centreline min 63.7 / med 69.5 / p95 70.7 / max 70.8 (mean 68.5, n=61); mean offset xy [64.2, -18.7] mm; height above true top min -31.0 / med -29.5 / p95 -27.2 / max -27.0 (mean -29.1, n=61); covers true arc [18.6, 151.9] of 155.9 mm
+  relifted surface (FIT cam) vs true: xy dist to true main centreline min 0.0 / med 0.7 / p95 1.7 / max 2.4 (mean 0.7, n=61); mean offset xy [0.1, -0.1] mm; height above true top min -0.2 / med 0.1 / p95 0.2 / max 0.2 (mean 0.0, n=61); covers true arc [8.4, 153.3] of 155.9 mm
+  trace block: CSV t 63.79..88.50 s (24.71 s; trajectory 12.36 s x slow 2.0), end-point match 0.04 mrad
+  trace piece: t 71.30..85.88 s (1436 samples @100 Hz); max |FK_CAD(ref) - planned tool path| 1.48 mm
+  tracking (FIT tip, meas vs ref, trace piece): lateral min 2.6 / med 7.2 / p95 9.9 / max 11.1 (mean 7.0, n=1436); vertical min -17.9 / med -13.0 / p95 -11.6 / max -10.8 (mean -13.8, n=1436); to commanded path min 11.1 / med 14.4 / p95 18.3 / max 19.8 (mean 15.1, n=1436); mean vec [-6.9, 0.2, -13.8]; joint err median (ref-pos) [-0.1, 62.0, -0.2, -2.2, 2.0, -0.2] mrad
+  clearance above TRUE plate top: FIT tip @meas min 11.7 / med 16.2 / p95 17.9 / max 20.2 (mean 16.1, n=1436) (whole segment min 11.7); FIT tip @ref min 28.7 / med 29.8 / p95 31.6 / max 31.8 (mean 29.9, n=1436); CAD tool @ref min 44.7 / med 46.1 / p95 48.5 / max 48.8 (mean 46.5, n=1436); plan believed 80; tip over plate 100% ; gripper_link z min 37.3 mm
+  error budget on the trace piece (mm; mean +- std over samples) [cross-track, along-track, height]:
+    perception                 cross    +0.2 +-  0.8  along    +0.0  height    +0.1 +-  0.2   |xy| med   0.5
+    camera_calibration         cross   +54.8 +- 21.0  along    -3.2  height   -29.3 +-  1.0   |xy| med  71.5
+    hover_along_plan_normal    cross   -19.5 +-  7.3  along    -0.7  height   +75.7 +-  0.0   |xy| med  25.5
+    tool_calibration           cross   -34.8 +- 13.6  along    +8.7  height   -16.6 +-  0.5   |xy| med  45.7
+    tracking                   cross    -5.2 +-  2.5  along    +1.5  height   -13.8 +-  1.7   |xy| med   7.2
+    total                      cross    -4.6 +-  5.2  along    +6.3  height   +16.1 +-  1.7   |xy| med   8.6
+  END-TO-END: fitted fingertip (measured joints) xy distance to the true centreline min 0.0 / med 4.2 / p95 7.6 / max 8.8 (mean 4.3, n=1436); covers true arc [32.0, 146.0] of 155.9 mm
+  tracking, xy distance to the commanded tip path (lag removed): min 2.6 / med 6.3 / p95 8.2 / max 9.1 (mean 6.4, n=1436)
+  camera-fit sensitivity (optical-frame perturbation; fingertip re-mapped from its camera observation; obs->tool vs yaml 0.06 mm): nominal {'e2e_xy_median_mm': 4.3, 'clearance_median_mm': 16.2, 'clearance_min_mm': 11.7}
+     rotx-2deg    e2e xy med   2.5  clearance med  15.8 min  11.8   (crack itself moves   7.0 mm in base)
+     tx-10mm      e2e xy med   5.2  clearance med  15.7 min  10.3   (crack itself moves  10.0 mm in base)
+     rotx+2deg    e2e xy med   6.2  clearance med  16.6 min  11.6   (crack itself moves   7.0 mm in base)
+     tx+10mm      e2e xy med   3.9  clearance med  16.6 min  13.1   (crack itself moves  10.0 mm in base)
+     roty-2deg    e2e xy med   4.3  clearance med  15.7 min   9.7   (crack itself moves   7.0 mm in base)
+     ty-10mm      e2e xy med   4.5  clearance med  16.4 min  11.5   (crack itself moves  10.0 mm in base)
+     roty+2deg    e2e xy med   4.2  clearance med  16.0 min  13.7   (crack itself moves   7.0 mm in base)
+     ty+10mm      e2e xy med   4.0  clearance med  15.9 min  11.9   (crack itself moves  10.0 mm in base)
+     rotz-2deg    e2e xy med   4.3  clearance med  16.5 min  11.4   (crack itself moves   0.3 mm in base)
+     tz-10mm      e2e xy med   4.9  clearance med  16.3 min  11.6   (crack itself moves  10.0 mm in base)
+     rotz+2deg    e2e xy med   4.8  clearance med  15.8 min  12.0   (crack itself moves   0.3 mm in base)
+     tz+10mm      e2e xy med   3.5  clearance med  16.1 min  11.8   (crack itself moves  10.0 mm in base)
+  fitted tip mm per mrad at the median trace pose: j1 [0.01 0.25 0.  ], j2 [0.11 0.   0.23], j3 [-0.37 -0.01 -0.24], j4 [-0.27 -0.01 -0.02]
+  tip error for J2 16.5 / J3 9.4 / J1 9 mrad: {'j2_16p5': [1.8, 0.0, 3.8], 'j3_9p4': [-3.5, -0.1, -2.3], 'j1_9': [0.1, 2.3, 0.0]}
+==============================================================================================================
+print02
+  registration: outline+fiducials, reproj rms 0.88 px (max 1.20), plate-plane rms 0.4675224737344715 mm, PnP vs depth-plane normal 1.0590178774529269 deg, warnings []
+  camera centre in plate frame: [ 71.4 121.2 242.6] mm
+  plate in base, FIT camera: {'top_z_mm_at_crack': 14.6, 'top_z_mm_corners': [15.0, 15.2, 14.2, 14.0], 'normal': [0.0104, 0.0008, 0.9999], 'tilt_deg': 0.6, 'plate_x_axis_yaw_deg': -91.7, 'main_start_mm': [249.5, 58.3, 14.5], 'main_end_mm': [221.7, -59.0, 14.9], 'main_mid_mm': [245.2, -3.5, 14.6], 'origin_mm': [197.5, 59.8, 15.0]}
+  plate in base, CAD camera: {'top_z_mm_at_crack': -13.1, 'top_z_mm_corners': [-30.3, -20.3, 8.5, -1.5], 'normal': [-0.2852, 0.0781, 0.9553], 'tilt_deg': 17.2, 'plate_x_axis_yaw_deg': -92.8, 'main_start_mm': [337.3, 40.9, -15.4], 'main_end_mm': [308.2, -76.0, -14.5], 'main_mid_mm': [331.8, -20.7, -11.9], 'origin_mm': [287.5, 42.4, -30.3]}
+  multi-view consistency (FIT camera): {'views': ['scan'], 'top_z_mm': [14.6], 'tilt_deg': [0.6], 'centreline_vs_scan_mm': []}
+  multi-view consistency (CAD camera): {'views': ['scan'], 'top_z_mm': [-13.1], 'tilt_deg': [17.2], 'centreline_vs_scan_mm': []}
+  plan: print02_trace.json, 60 surface pts, hover 162 mm along n_plan [-0.345  0.099  0.933] (tilt from base z 21.0 deg), length 116.1 mm
+  check: commanded-joint FK_CAD within 1.5 mm of the reconstructed tool path at 146/206 points; on those max 1.30 mm
+  planned surface (CAD cam) vs true: xy dist to true main centreline min 79.4 / med 86.0 / p95 87.0 / max 87.3 (mean 84.6, n=60); mean offset xy [80.6, -21.2] mm; height above true top min -28.1 / med -27.0 / p95 -24.8 / max -24.7 (mean -26.7, n=60); covers true arc [18.6, 99.3] of 155.9 mm
+  relifted surface (FIT cam) vs true: xy dist to true main centreline min 0.0 / med 0.9 / p95 2.0 / max 2.6 (mean 0.8, n=60); mean offset xy [0.0, -0.1] mm; height above true top min -0.5 / med 0.0 / p95 0.4 / max 0.4 (mean 0.0, n=60); covers true arc [8.6, 152.2] of 155.9 mm
+  trace block: CSV t 18.55..38.95 s (20.40 s; trajectory 10.20 s x slow 2.0), end-point match 0.05 mrad
+  trace piece: t 21.52..35.98 s (1439 samples @100 Hz); max |FK_CAD(ref) - planned tool path| 1.45 mm
+  tracking (FIT tip, meas vs ref, trace piece): lateral min 0.4 / med 2.1 / p95 4.1 / max 5.2 (mean 2.2, n=1439); vertical min -15.7 / med -9.7 / p95 -7.5 / max -7.5 (mean -10.1, n=1439); to commanded path min 7.7 / med 9.8 / p95 13.6 / max 15.9 (mean 10.2, n=1439); mean vec [-2.1, 0.3, -10.1]; joint err median (ref-pos) [0.2, 49.6, -0.7, -2.1, 2.6, -0.2] mrad
+  clearance above TRUE plate top: FIT tip @meas min 89.2 / med 93.9 / p95 97.5 / max 98.4 (mean 94.5, n=1439) (whole segment min 89.2); FIT tip @ref min 102.7 / med 104.9 / p95 106.2 / max 106.4 (mean 104.7, n=1439); CAD tool @ref min 122.1 / med 123.1 / p95 125.4 / max 125.6 (mean 123.4, n=1439); plan believed 162; tip over plate 100% ; gripper_link z min 118.3 mm
+  error budget on the trace piece (mm; mean +- std over samples) [cross-track, along-track, height]:
+    perception                 cross    +0.1 +-  1.0  along    +0.0  height    +0.0 +-  0.3   |xy| med   0.8
+    camera_calibration         cross   +69.8 +- 25.7  along    -2.1  height   -26.9 +-  0.9   |xy| med  88.3
+    hover_along_plan_normal    cross   -45.7 +- 16.6  along    -2.4  height  +150.3 +-  0.0   |xy| med  58.0
+    tool_calibration           cross   -35.0 +- 13.7  along    +7.6  height   -18.8 +-  0.7   |xy| med  44.9
+    tracking                   cross    -1.6 +-  1.0  along    +0.3  height   -10.1 +-  1.8   |xy| med   2.1
+    total                      cross   -12.4 +-  5.9  along    +3.3  height   +94.5 +-  2.0   |xy| med  17.3
+  END-TO-END: fitted fingertip (measured joints) xy distance to the true centreline min 7.3 / med 13.9 / p95 16.0 / max 17.2 (mean 13.6, n=1439); covers true arc [32.5, 136.2] of 155.9 mm
+  tracking, xy distance to the commanded tip path (lag removed): min 0.3 / med 2.0 / p95 3.6 / max 4.8 (mean 2.0, n=1439)
+  camera-fit sensitivity (optical-frame perturbation; fingertip re-mapped from its camera observation; obs->tool vs yaml 0.06 mm): nominal {'e2e_xy_median_mm': 13.9, 'clearance_median_mm': 93.8, 'clearance_min_mm': 89.4}
+     rotx-2deg    e2e xy med  10.0  clearance med  92.9 min  88.9   (crack itself moves   8.8 mm in base)
+     tx-10mm      e2e xy med  15.0  clearance med  93.4 min  87.7   (crack itself moves  10.0 mm in base)
+     rotx+2deg    e2e xy med  17.8  clearance med  95.0 min  89.8   (crack itself moves   8.8 mm in base)
+     tx+10mm      e2e xy med  13.2  clearance med  94.6 min  91.0   (crack itself moves  10.0 mm in base)
+     roty-2deg    e2e xy med  12.9  clearance med  94.6 min  87.4   (crack itself moves   8.8 mm in base)
+     ty-10mm      e2e xy med  14.1  clearance med  94.7 min  89.7   (crack itself moves  10.0 mm in base)
+     roty+2deg    e2e xy med  13.5  clearance med  94.3 min  91.4   (crack itself moves   8.8 mm in base)
+     ty+10mm      e2e xy med  13.9  clearance med  93.0 min  89.0   (crack itself moves  10.0 mm in base)
+     rotz-2deg    e2e xy med  14.1  clearance med  94.3 min  89.2   (crack itself moves   0.5 mm in base)
+     tz-10mm      e2e xy med  15.1  clearance med  94.1 min  89.4   (crack itself moves  10.0 mm in base)
+     rotz+2deg    e2e xy med  14.4  clearance med  93.5 min  89.5   (crack itself moves   0.5 mm in base)
+     tz+10mm      e2e xy med  12.8  clearance med  93.6 min  89.3   (crack itself moves  10.0 mm in base)
+  fitted tip mm per mrad at the median trace pose: j1 [ 0.    0.23 -0.  ], j2 [0.03 0.   0.21], j3 [-0.29 -0.02 -0.27], j4 [-0.27 -0.02 -0.03]
+  tip error for J2 16.5 / J3 9.4 / J1 9 mrad: {'j2_16p5': [0.5, 0.0, 3.4], 'j3_9p4': [-2.7, -0.2, -2.6], 'j1_9': [0.0, 2.1, -0.0]}
+
+wrote /tmp/claude-1000/-home-boosterk1/6de7efff-a635-4062-9723-be62a8da4f21/scratchpad/iter7/audit_out.json

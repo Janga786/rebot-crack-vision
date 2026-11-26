@@ -1,0 +1,308 @@
+{
+  "script": "demo_move.py",
+  "version": "2026-11-11.2",
+  "choreo": "trajectory",
+  "slow": 2.0,
+  "speed": 1.0,
+  "trajectory": {
+    "schema": "crackvision.joint_trajectory/1",
+    "created_utc": "2026-11-15T00:52:07Z",
+    "producer": "tools/make_handeye_poses.py plan",
+    "purpose": "test",
+    "planning_frame": "base_link",
+    "joint_names": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6"
+    ],
+    "notes": "hand-eye calibration, validation_r1 1/1: the wrist camera views the ChArUco board from 4 pose(s) (v01, v02, v03, v04), resting 4 s at each while crackvision.handeye_capture records the image and the measured joint angles; joint-space min-jerk moves at <= 60 % of the runner caps",
+    "limits_file": {
+      "path": "config/robot/b601_dm_limits.yaml",
+      "sha256": null
+    },
+    "end_effector_config_sha256": null,
+    "scene_config_sha256": null,
+    "source": {
+      "paths3d": null
+    },
+    "handeye": {
+      "schema": "crackvision.handeye_plan/1",
+      "prefix": "validation_r1",
+      "batch": 1,
+      "n_batches": 1,
+      "dwell_s": 4.0,
+      "stops": [
+        {
+          "index": 0,
+          "pose_id": "v01",
+          "q_rad": [
+            -0.060404,
+            -0.564107,
+            -0.497193,
+            0.582661,
+            0.036147,
+            0.717223
+          ],
+          "t0_s": 0.0,
+          "t1_s": 4.0
+        },
+        {
+          "index": 1,
+          "pose_id": "v02",
+          "q_rad": [
+            0.006449,
+            -0.760946,
+            -0.582221,
+            0.613924,
+            0.403999,
+            -0.081769
+          ],
+          "t0_s": 6.1,
+          "t1_s": 10.1
+        },
+        {
+          "index": 2,
+          "pose_id": "v03",
+          "q_rad": [
+            -0.552436,
+            -0.646569,
+            -0.804889,
+            1.252874,
+            0.06863,
+            0.693541
+          ],
+          "t0_s": 13.05,
+          "t1_s": 17.05
+        },
+        {
+          "index": 3,
+          "pose_id": "v04",
+          "q_rad": [
+            -0.799419,
+            -0.838805,
+            -0.90965,
+            1.084558,
+            -0.637831,
+            -0.637834
+          ],
+          "t0_s": 20.55,
+          "t1_s": 24.55
+        }
+      ],
+      "checks": {
+        "duration_s": 24.55,
+        "n_points": 204,
+        "approach_s": 2.0,
+        "return_s": 3.16,
+        "peak_speed_fraction_of_cap": [
+          0.592,
+          0.292,
+          0.236,
+          0.338,
+          0.315,
+          0.594
+        ],
+        "slow_to_fit_factor": 1.0,
+        "motion_clearance": {
+          "min_body_z_m": 0.1984,
+          "lowest_box": "camera_mount_link",
+          "min_gripper_z_m": 0.1532
+        },
+        "min_gripper_z_m": 0.1532,
+        "min_camera_body_z_m": 0.1984,
+        "min_guard_keepout_margin_m": 0.0407,
+        "max_abs_j2_torque_nm": 1.291,
+        "max_abs_j2_torque_fraction_of_cap": 0.1291,
+        "max_abs_predicted_j2_sag_mrad": 13.5,
+        "max_abs_model_torque_nm_j3_j4": [
+          8.03,
+          2.0
+        ]
+      },
+      "poses_file_sha256": "6f01851eb493dea4283cc0b041815ee663b9301f0ba592ebbc759f371fb38d09"
+    },
+    "path": "/home/boosterk1/Projects/rebot_crack_vision/data/handeye/he01/plan/validation_r1_01.json",
+    "sha256": "656ab9cb9c6ae753770abc3c4583189d6c23e5568b42fce5d704fbec964a6948",
+    "n_points": 204
+  },
+  "plan_cap": {
+    "4340P": 0.6,
+    "4310": 1.2
+  },
+  "vel_abort": {
+    "4340P": 1.0,
+    "4310": 1.6
+  },
+  "operator_go": "operator ran run-trajectory.sh",
+  "gains": {
+    "j1": [
+      100.0,
+      4.0
+    ],
+    "j2": [
+      100.0,
+      4.0
+    ],
+    "j3": [
+      80.0,
+      4.0
+    ],
+    "j4": [
+      40.0,
+      1.0
+    ],
+    "j5": [
+      40.0,
+      1.0
+    ],
+    "j6": [
+      40.0,
+      1.0
+    ],
+    "j7": [
+      40.0,
+      0.5
+    ]
+  },
+  "gains_override": {
+    "j2": [
+      100.0,
+      4.0
+    ],
+    "j3": [
+      80.0,
+      4.0
+    ]
+  },
+  "ff_bias": {},
+  "gravity_scale": {
+    "j1": 1.0,
+    "j2": 0.6,
+    "j3": 2.5,
+    "j4": 2.5,
+    "j5": 1.0,
+    "j6": 1.0,
+    "j7": 0.0
+  },
+  "gravity_model": null,
+  "friction": {
+    "j1": 1.0,
+    "j2": 1.0,
+    "j3": 2.0,
+    "j4": 0.5,
+    "j5": 0.3,
+    "j6": 0.1,
+    "j7": 0.0
+  },
+  "friction_override": {},
+  "simulated": false,
+  "start": {
+    "j1": -0.01354217529296875,
+    "j2": 0.00019073486328125,
+    "j3": -0.01392364501953125,
+    "j4": 0.02040863037109375,
+    "j5": 0.035286903381347656,
+    "j6": 0.00019073486328125,
+    "j7": -0.00095367431640625
+  },
+  "j1_offset": 0.00591278076171875,
+  "path_kinds": [
+    [
+      "approach",
+      4.0
+    ],
+    [
+      "trajectory",
+      49.1
+    ],
+    [
+      "return",
+      6.317
+    ]
+  ],
+  "guard_preflight": {
+    "problems": [],
+    "warnings": [],
+    "offsets": {
+      "j1": 0.0,
+      "j2": 0.0,
+      "j3": 0.0,
+      "j4": 0.0,
+      "j5": 0.0,
+      "j6": 0.0,
+      "j7": 0.0
+    },
+    "n_ticks": 12885,
+    "min_keepout_m": 0.04074105378771008,
+    "gravity_margin_nm": {
+      "j1": 10.0,
+      "j2": 9.332,
+      "j3": 2.987,
+      "j4": 0.804,
+      "j5": 2.387,
+      "j6": 2.5,
+      "j7": 2.5
+    }
+  },
+  "planned_peak_rad_s": {
+    "j1": 0.23150684081869874,
+    "j2": 0.2644251562500001,
+    "j3": 0.26999987933481573,
+    "j4": 0.32191560394834173,
+    "j5": 0.18931929097565536,
+    "j6": 0.3566877559619532,
+    "j7": 0.0
+  },
+  "chain": [],
+  "second_go": "Enter (run-trajectory.sh)",
+  "outcome": "completed",
+  "trigger": null,
+  "stats": {
+    "n_cmd": 13067,
+    "max_err": {
+      "j1": 0.009084879223689946,
+      "j2": 0.01731784787656865,
+      "j3": 0.03598976460962089,
+      "j4": 0.02468577879787648,
+      "j5": 0.013154982072877797,
+      "j6": 0.01096102075613059,
+      "j7": 0.00095367431640625
+    },
+    "max_gap_s": 0.01573448581621051,
+    "parked": false,
+    "wait_logged": true
+  },
+  "csv": "/home/boosterk1/rebot_setup/runs/traj_validation_r1_01_20261115T005232Z.csv",
+  "all_disabled_confirmed": true,
+  "guard": {
+    "simulated": false,
+    "config_sha256": "cf0298c554248220551668c7a14e5a12ed73ce2fe6d5d3127b94ece313c7c23f",
+    "latched_at_end": "",
+    "events": [
+      {
+        "t_wall": 1794703952.2833254,
+        "kind": "bus",
+        "msg": "opened /dev/ttyACM0",
+        "pid": 736925
+      },
+      {
+        "t_wall": 1794703959.8070688,
+        "kind": "startup",
+        "msg": "startup check passed",
+        "pid": 736925,
+        "readings": {
+          "j1": -0.01354217529296875,
+          "j2": 0.00019073486328125,
+          "j3": -0.01392364501953125,
+          "j4": 0.02040863037109375,
+          "j5": 0.035286903381347656,
+          "j6": 0.00019073486328125,
+          "j7": -0.00095367431640625
+        }
+      }
+    ]
+  }
+}

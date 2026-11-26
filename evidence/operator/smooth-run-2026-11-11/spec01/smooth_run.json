@@ -1,0 +1,98 @@
+{
+ "schema": "crackvision.smooth_run/1",
+ "case": "spec01",
+ "events": [
+  {
+   "t_s": 10.97,
+   "what": "ready: camera + crack model up; waiting for the go at the fold"
+  },
+  {
+   "t_s": 30.83,
+   "what": "search stop 1/6: looking",
+   "camera_m": [
+    0.26,
+    -0.15,
+    0.25
+   ]
+  },
+  {
+   "t_s": 31.9,
+   "what": "CRACK FOUND at stop 1: search stops here",
+   "length_mm": 130,
+   "p": 0.92,
+   "centre_m": [
+    0.3187,
+    -0.06,
+    -0.0189
+   ],
+   "edge": false
+  },
+  {
+   "t_s": 32.26,
+   "what": "home: the arm returns to the fold and switches off",
+   "why": "scan pose: gripper_link would go to z 0.039 m on the way to the scan pose (floor 0.04 m): raise --scan-view-m"
+  }
+ ],
+ "config": {
+  "specimen": true,
+  "groove_filter": true,
+  "lift_method": "band_plane"
+ },
+ "search_stops": [
+  [
+   0.26,
+   -0.15,
+   0.25
+  ],
+  [
+   0.26,
+   0.0,
+   0.25
+  ],
+  [
+   0.26,
+   0.15,
+   0.25
+  ],
+  [
+   0.36,
+   0.15,
+   0.25
+  ],
+  [
+   0.36,
+   0.0,
+   0.25
+  ],
+  [
+   0.36,
+   -0.15,
+   0.25
+  ]
+ ],
+ "first": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/spec01_first.json",
+ "search": {
+  "found_at_stop": 0,
+  "located": {
+   "crack_px": 2626,
+   "centroid_px": [
+    235.7,
+    237.0
+   ],
+   "depth_m": 0.2527,
+   "target_base_m": [
+    0.3187,
+    -0.06,
+    -0.0189
+   ],
+   "touches_border": false,
+   "extent_base_m": 0.112,
+   "id": 1,
+   "score": 119.26,
+   "length_mm": 130.2,
+   "width_mm": 6.78,
+   "mean_p": 0.916
+  }
+ },
+ "camera_dropouts": []
+}

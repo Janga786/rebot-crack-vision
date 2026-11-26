@@ -1,0 +1,41 @@
+traj_spec02_first_20261111T210
+  c0:path/0             6.8..  15.8 tip(fit,meas) min 124.0 mm [at ref 134.1, CAD-planned 177.9] gripper_link(meas) min 143.9 mm ; J2 err there  7.8 mrad
+  c0:path/1            15.8..  16.7 tip(fit,meas) min 132.3 mm [at ref 143.6, CAD-planned 157.8] gripper_link(meas) min 144.0 mm ; J2 err there 31.0 mrad
+  c1:chain_hold/-5     16.8..  20.5 tip(fit,meas) min 132.3 mm [at ref 143.6, CAD-planned 157.8] gripper_link(meas) min 144.1 mm ; J2 err there 31.0 mrad
+  c1:path/0            20.5..  28.2 tip(fit,meas) min  28.4 mm [at ref  34.1, CAD-planned  48.2] gripper_link(meas) min  41.2 mm ; J2 err there 31.1 mrad
+  c2:chain_hold/-5     28.2..  30.9 tip(fit,meas) min  28.4 mm [at ref  34.1, CAD-planned  48.2] gripper_link(meas) min  41.2 mm ; J2 err there 31.1 mrad
+  c2:path/0            30.9..  41.0 tip(fit,meas) min  21.3 mm [at ref  37.1, CAD-planned  52.7] gripper_link(meas) min  33.8 mm ; J2 err there 60.6 mrad
+traj_spec03_first_20261111T211
+  c0:path/0             7.7..  17.5 tip(fit,meas) min 130.7 mm [at ref 141.6, CAD-planned 188.7] gripper_link(meas) min 144.3 mm ; J2 err there  3.9 mrad
+  c0:path/1            17.5..  18.5 tip(fit,meas) min 132.8 mm [at ref 143.6, CAD-planned 157.8] gripper_link(meas) min 144.8 mm ; J2 err there 33.9 mrad
+  c1:chain_hold/-5     18.5..  21.0 tip(fit,meas) min 132.8 mm [at ref 143.6, CAD-planned 157.8] gripper_link(meas) min 144.8 mm ; J2 err there 33.9 mrad
+  c1:path/0            21.0..  26.6 tip(fit,meas) min 127.1 mm [at ref 143.6, CAD-planned 157.8] gripper_link(meas) min 137.7 mm ; J2 err there 66.0 mrad
+  c2:chain_hold/-5     26.6..  29.2 tip(fit,meas) min 132.3 mm [at ref 143.6, CAD-planned 157.8] gripper_link(meas) min 143.9 mm ; J2 err there 59.5 mrad
+  c2:path/0            29.2..  34.8 tip(fit,meas) min 132.3 mm [at ref 143.6, CAD-planned 157.8] gripper_link(meas) min 143.9 mm ; J2 err there 59.3 mrad
+  c3:chain_hold/-5     34.8..  38.0 tip(fit,meas) min 132.8 mm [at ref 143.6, CAD-planned 157.8] gripper_link(meas) min 144.9 mm ; J2 err there 32.0 mrad
+  c3:path/0            38.1..  46.1 tip(fit,meas) min  80.2 mm [at ref  88.6, CAD-planned 102.7] gripper_link(meas) min  92.7 mm ; J2 err there 37.1 mrad
+  c4:chain_hold/-5     46.1..  55.1 tip(fit,meas) min  80.3 mm [at ref  86.3, CAD-planned 100.4] gripper_link(meas) min  93.2 mm ; J2 err there 29.9 mrad
+  c4:path/0            55.1..  79.9 tip(fit,meas) min  25.0 mm [at ref  43.6, CAD-planned  59.1] gripper_link(meas) min  36.8 mm ; J2 err there 69.5 mrad
+  c5:chain_hold/-5     79.9..  80.5 tip(fit,meas) min  66.8 mm [at ref  81.3, CAD-planned  97.8] gripper_link(meas) min  80.2 mm ; J2 err there 50.8 mrad
+  c5:path/0            80.5..  89.6 tip(fit,meas) min  66.8 mm [at ref  81.3, CAD-planned  97.8] gripper_link(meas) min  80.2 mm ; J2 err there 50.8 mrad
+traj_spec04_first_20261111T212
+  c0:path/0             8.4..  18.2 tip(fit,meas) min 130.8 mm [at ref 141.6, CAD-planned 188.8] gripper_link(meas) min 143.5 mm ; J2 err there  3.1 mrad
+  c0:path/1            18.2..  19.2 tip(fit,meas) min 132.7 mm [at ref 143.6, CAD-planned 157.8] gripper_link(meas) min 144.7 mm ; J2 err there 34.7 mrad
+  c1:chain_hold/-5     19.2..  22.9 tip(fit,meas) min 132.7 mm [at ref 143.6, CAD-planned 157.8] gripper_link(meas) min 144.7 mm ; J2 err there 34.7 mrad
+  c1:path/0            22.9..  28.5 tip(fit,meas) min 126.8 mm [at ref 143.6, CAD-planned 157.8] gripper_link(meas) min 137.4 mm ; J2 err there 65.5 mrad
+  c2:chain_hold/-5     28.5..  32.1 tip(fit,meas) min 131.9 mm [at ref 143.6, CAD-planned 157.8] gripper_link(meas) min 143.5 mm ; J2 err there 60.3 mrad
+  c2:path/0            32.1..  37.7 tip(fit,meas) min 131.7 mm [at ref 143.6, CAD-planned 157.8] gripper_link(meas) min 143.5 mm ; J2 err there 35.9 mrad
+  c3:chain_hold/-5     37.7..  42.5 tip(fit,meas) min 133.0 mm [at ref 143.6, CAD-planned 157.8] gripper_link(meas) min 145.1 mm ; J2 err there 32.4 mrad
+  c3:path/0            42.5..  50.5 tip(fit,meas) min  79.9 mm [at ref  86.0, CAD-planned 100.1] gripper_link(meas) min  92.4 mm ; J2 err there 30.5 mrad
+  c4:chain_hold/-5     50.5..  63.8 tip(fit,meas) min  79.9 mm [at ref  86.0, CAD-planned 100.1] gripper_link(meas) min  92.9 mm ; J2 err there 30.5 mrad
+  c4:path/0            63.8..  88.5 tip(fit,meas) min  24.8 mm [at ref  42.5, CAD-planned  58.5] gripper_link(meas) min  37.3 mm ; J2 err there 69.3 mrad
+  c5:chain_hold/-5     88.5..  89.1 tip(fit,meas) min  66.1 mm [at ref  80.2, CAD-planned  97.3] gripper_link(meas) min  80.1 mm ; J2 err there 52.0 mrad
+  c5:path/0            89.1..  98.2 tip(fit,meas) min  66.1 mm [at ref  80.2, CAD-planned  97.3] gripper_link(meas) min  80.1 mm ; J2 err there 52.0 mrad
+traj_print02_trace_20261111T20
+  c0:path/0             9.4..  18.5 tip(fit,meas) min 130.2 mm [at ref 142.4, CAD-planned 190.8] gripper_link(meas) min 161.2 mm ; J2 err there  0.6 mrad
+  c0:path/1            18.5..  39.0 tip(fit,meas) min 104.0 mm [at ref 119.6, CAD-planned 137.2] gripper_link(meas) min 118.3 mm ; J2 err there 60.1 mrad
+  c0:path/2            39.0..  46.9 tip(fit,meas) min 129.3 mm [at ref 138.2, CAD-planned 178.9] gripper_link(meas) min 159.6 mm ; J2 err there  5.8 mrad
+traj_scan_20261111T200931Z
+  c0:path/0             7.7..  17.4 tip(fit,meas) min 130.4 mm [at ref 142.6, CAD-planned 191.0] gripper_link(meas) min 149.3 mm ; J2 err there -0.6 mrad
+  c0:path/1            17.4..  47.4 tip(fit,meas) min 138.6 mm [at ref 148.4, CAD-planned 162.6] gripper_link(meas) min 150.8 mm ; J2 err there 31.8 mrad
+  c0:path/2            47.4..  57.1 tip(fit,meas) min 130.8 mm [at ref 148.3, CAD-planned 164.6] gripper_link(meas) min 143.5 mm ; J2 err there 63.7 mrad

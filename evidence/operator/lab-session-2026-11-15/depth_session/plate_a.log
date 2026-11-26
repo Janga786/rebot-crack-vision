@@ -1,0 +1,22 @@
+2026-11-15 01:01:06,247 INFO    depth_session: views: h30 [0.25, 0.0, 0.315], h25 [0.25, 0.0, 0.265]
+2026-11-15 01:01:08,025 INFO    depth_session: camera connected (1 attempt(s)), USB 3.2
+[   3.2 s] ready: camera checked; waiting for the go at the fold  views=h30,h25
+[  22.0 s] at h30: capturing  camera=[0.25, 0.0, 0.315]
+2026-11-15 01:01:29,506 INFO    depth_session: camera connected (1 attempt(s)), USB 3.2
+2026-11-15 01:01:33,746 INFO    depth_session: stereo: auto: exposure 31979.0 us, gain 16.0, median grey 24.0
+2026-11-15 01:01:33,789 INFO    depth_session: stereo: exposure 127916 us is longer than a frame at 30 fps: the camera will slow down for this set
+2026-11-15 01:01:37,725 INFO    depth_session: stereo: x4: exposure 127916.0 us, median grey 36.0, saturated 0.0 %
+2026-11-15 01:01:37,747 INFO    depth_session: stereo: exposure 165000 us is longer than a frame at 30 fps: the camera will slow down for this set
+2026-11-15 01:01:41,894 INFO    depth_session: stereo: x8: exposure 165000.0 us, median grey 41.0, saturated 0.0 %
+[  41.6 s] h30 done  burst=30, stereo=ok, plate=centre [0.29692, -0.02749] top z 0.02153 tilt 2.549 deg
+[  41.9 s] re-centred on the measured plate  shift_mm=54.4
+[  52.1 s] at h25: capturing  camera=[0.297, -0.027, 0.265]
+2026-11-15 01:01:59,583 INFO    depth_session: camera connected (1 attempt(s)), USB 3.2
+2026-11-15 01:02:03,787 INFO    depth_session: stereo: auto: exposure 31979.0 us, gain 16.0, median grey 25.0
+2026-11-15 01:02:03,829 INFO    depth_session: stereo: exposure 127916 us is longer than a frame at 30 fps: the camera will slow down for this set
+2026-11-15 01:02:07,764 INFO    depth_session: stereo: x4: exposure 127916.0 us, median grey 36.0, saturated 0.0 %
+2026-11-15 01:02:07,787 INFO    depth_session: stereo: exposure 165000 us is longer than a frame at 30 fps: the camera will slow down for this set
+2026-11-15 01:02:11,935 INFO    depth_session: stereo: x8: exposure 165000.0 us, median grey 42.0, saturated 0.0 %
+2026-11-15 01:02:14,266 INFO    depth_session: camera connected (1 attempt(s)), USB 3.2
+[  74.7 s] h25 done  burst=30, stereo=ok, plate=centre [0.29841, -0.0291] top z 0.02146 tilt 3.296 deg
+[  74.7 s] home: the arm returns to the fold and switches off  why=all views captured

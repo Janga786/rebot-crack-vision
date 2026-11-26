@@ -1,0 +1,796 @@
+{
+ "summary": {
+  "frames": 46,
+  "registered": 43,
+  "all_frames": {
+   "frames": 43,
+   "cross_track_mm": {
+    "median": 4.01,
+    "p95": 31.82,
+    "max": 33.13
+   },
+   "height_above_top_mm": {
+    "min": 58.0,
+    "median": 63.7,
+    "max": 105.9
+   },
+   "arc_covered_mm": [
+    19.1,
+    149.9
+   ]
+  },
+  "registered_from_3_holes": 0,
+  "at_hover": {
+   "frames": 33,
+   "cross_track_mm": {
+    "median": 4.05,
+    "p95": 32.47,
+    "max": 33.13
+   },
+   "height_above_top_mm": {
+    "min": 58.0,
+    "median": 61.3,
+    "max": 73.4
+   },
+   "arc_covered_mm": [
+    19.1,
+    149.9
+   ],
+   "hover_level_mm": 63.7
+  }
+ },
+ "rows": [
+  {
+   "frame": "0000",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.1,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 32.28,
+   "arc_mm": 114.1,
+   "height_mm": 63.71,
+   "tip_plate_mm": [
+    68.5,
+    13.27,
+    63.71
+   ]
+  },
+  {
+   "frame": "0001",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.16,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 32.76,
+   "arc_mm": 114.1,
+   "height_mm": 64.66,
+   "tip_plate_mm": [
+    69.94,
+    11.71,
+    64.66
+   ]
+  },
+  {
+   "frame": "0002",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.96,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 33.13,
+   "arc_mm": 108.2,
+   "height_mm": 67.39,
+   "tip_plate_mm": [
+    66.61,
+    13.55,
+    67.39
+   ]
+  },
+  {
+   "frame": "0003",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.02,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 27.73,
+   "arc_mm": 71.7,
+   "height_mm": 73.41,
+   "tip_plate_mm": [
+    58.07,
+    20.29,
+    73.41
+   ]
+  },
+  {
+   "frame": "0004",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.12,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 20.26,
+   "arc_mm": 70.7,
+   "height_mm": 80.16,
+   "tip_plate_mm": [
+    48.98,
+    28.71,
+    80.16
+   ]
+  },
+  {
+   "frame": "0005",
+   "registered": false,
+   "why": "registered with warnings: outline failed (the plate's outline was found, but not its four holes: 1 of 4 holes not found near the outline (strength [68.7, 30.8, 62.7, 77.4] vs texture 21."
+  },
+  {
+   "frame": "0006",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.1,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 6.7,
+   "arc_mm": 40.4,
+   "height_mm": 91.2,
+   "tip_plate_mm": [
+    31.88,
+    40.74,
+    91.2
+   ]
+  },
+  {
+   "frame": "0007",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.06,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 5.22,
+   "arc_mm": 36.0,
+   "height_mm": 100.63,
+   "tip_plate_mm": [
+    23.04,
+    47.84,
+    100.63
+   ]
+  },
+  {
+   "frame": "0008",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.2,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 3.5,
+   "arc_mm": 25.6,
+   "height_mm": 105.89,
+   "tip_plate_mm": [
+    18.15,
+    52.92,
+    105.89
+   ]
+  },
+  {
+   "frame": "0009",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.09,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 1.82,
+   "arc_mm": 22.6,
+   "height_mm": 104.53,
+   "tip_plate_mm": [
+    17.65,
+    55.31,
+    104.53
+   ]
+  },
+  {
+   "frame": "0010",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.21,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 1.03,
+   "arc_mm": 22.6,
+   "height_mm": 104.24,
+   "tip_plate_mm": [
+    17.33,
+    56.13,
+    104.24
+   ]
+  },
+  {
+   "frame": "0011",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.09,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 0.27,
+   "arc_mm": 21.6,
+   "height_mm": 96.99,
+   "tip_plate_mm": [
+    16.93,
+    57.68,
+    96.99
+   ]
+  },
+  {
+   "frame": "0012",
+   "registered": false,
+   "why": "outline: the plate's outline was found, but not its four holes: 1 of 4 holes not found near the outline (strength [55.6, 30.9, 67.2, 81.0] vs texture 21.6); fid"
+  },
+  {
+   "frame": "0013",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.05,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 2.22,
+   "arc_mm": 21.1,
+   "height_mm": 73.09,
+   "tip_plate_mm": [
+    16.55,
+    59.9,
+    73.09
+   ]
+  },
+  {
+   "frame": "0014",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.25,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 3.93,
+   "arc_mm": 19.1,
+   "height_mm": 71.35,
+   "tip_plate_mm": [
+    16.45,
+    61.94,
+    71.35
+   ]
+  },
+  {
+   "frame": "0015",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.12,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 3.79,
+   "arc_mm": 19.1,
+   "height_mm": 71.27,
+   "tip_plate_mm": [
+    16.54,
+    61.73,
+    71.27
+   ]
+  },
+  {
+   "frame": "0016",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.0,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 3.73,
+   "arc_mm": 19.1,
+   "height_mm": 71.22,
+   "tip_plate_mm": [
+    16.43,
+    61.72,
+    71.22
+   ]
+  },
+  {
+   "frame": "0017",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.15,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 4.57,
+   "arc_mm": 23.6,
+   "height_mm": 71.16,
+   "tip_plate_mm": [
+    18.83,
+    61.66,
+    71.16
+   ]
+  },
+  {
+   "frame": "0018",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.17,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 6.53,
+   "arc_mm": 24.1,
+   "height_mm": 71.19,
+   "tip_plate_mm": [
+    22.71,
+    62.22,
+    71.19
+   ]
+  },
+  {
+   "frame": "0019",
+   "registered": false,
+   "why": "outline: the plate's outline was found, but not its four holes: 1 of 4 holes not found near the outline (strength [67.9, 30.5, 65.5, 80.7] vs texture 21.8); fid"
+  },
+  {
+   "frame": "0020",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.05,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 7.78,
+   "arc_mm": 34.5,
+   "height_mm": 65.2,
+   "tip_plate_mm": [
+    31.78,
+    58.12,
+    65.2
+   ]
+  },
+  {
+   "frame": "0021",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.22,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 2.7,
+   "arc_mm": 47.2,
+   "height_mm": 60.11,
+   "tip_plate_mm": [
+    36.16,
+    52.53,
+    60.11
+   ]
+  },
+  {
+   "frame": "0022",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.11,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 1.94,
+   "arc_mm": 54.8,
+   "height_mm": 60.17,
+   "tip_plate_mm": [
+    40.94,
+    52.86,
+    60.17
+   ]
+  },
+  {
+   "frame": "0023",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.13,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 1.63,
+   "arc_mm": 59.3,
+   "height_mm": 60.21,
+   "tip_plate_mm": [
+    45.22,
+    53.12,
+    60.21
+   ]
+  },
+  {
+   "frame": "0024",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.13,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 1.78,
+   "arc_mm": 63.2,
+   "height_mm": 60.22,
+   "tip_plate_mm": [
+    49.86,
+    53.29,
+    60.22
+   ]
+  },
+  {
+   "frame": "0025",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.17,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 4.58,
+   "arc_mm": 67.2,
+   "height_mm": 60.66,
+   "tip_plate_mm": [
+    55.21,
+    53.56,
+    60.66
+   ]
+  },
+  {
+   "frame": "0026",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.13,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 4.48,
+   "arc_mm": 77.1,
+   "height_mm": 61.14,
+   "tip_plate_mm": [
+    60.22,
+    53.9,
+    61.14
+   ]
+  },
+  {
+   "frame": "0027",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.15,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 4.59,
+   "arc_mm": 78.6,
+   "height_mm": 61.21,
+   "tip_plate_mm": [
+    63.84,
+    53.71,
+    61.21
+   ]
+  },
+  {
+   "frame": "0028",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.92,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 4.08,
+   "arc_mm": 89.0,
+   "height_mm": 61.13,
+   "tip_plate_mm": [
+    69.83,
+    53.64,
+    61.13
+   ]
+  },
+  {
+   "frame": "0029",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.92,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 3.96,
+   "arc_mm": 89.9,
+   "height_mm": 61.13,
+   "tip_plate_mm": [
+    74.25,
+    53.2,
+    61.13
+   ]
+  },
+  {
+   "frame": "0030",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.99,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 1.99,
+   "arc_mm": 97.4,
+   "height_mm": 60.53,
+   "tip_plate_mm": [
+    78.83,
+    51.53,
+    60.53
+   ]
+  },
+  {
+   "frame": "0031",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.02,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 1.64,
+   "arc_mm": 104.3,
+   "height_mm": 57.95,
+   "tip_plate_mm": [
+    82.91,
+    46.91,
+    57.95
+   ]
+  },
+  {
+   "frame": "0032",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.85,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 4.38,
+   "arc_mm": 110.1,
+   "height_mm": 60.59,
+   "tip_plate_mm": [
+    86.95,
+    46.05,
+    60.59
+   ]
+  },
+  {
+   "frame": "0033",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.8,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 4.27,
+   "arc_mm": 116.6,
+   "height_mm": 62.24,
+   "tip_plate_mm": [
+    90.28,
+    43.82,
+    62.24
+   ]
+  },
+  {
+   "frame": "0034",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.76,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 4.45,
+   "arc_mm": 122.0,
+   "height_mm": 61.13,
+   "tip_plate_mm": [
+    94.59,
+    42.05,
+    61.13
+   ]
+  },
+  {
+   "frame": "0035",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.03,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 2.47,
+   "arc_mm": 124.0,
+   "height_mm": 61.24,
+   "tip_plate_mm": [
+    98.12,
+    37.01,
+    61.24
+   ]
+  },
+  {
+   "frame": "0036",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.99,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 4.27,
+   "arc_mm": 132.4,
+   "height_mm": 61.31,
+   "tip_plate_mm": [
+    102.84,
+    36.54,
+    61.31
+   ]
+  },
+  {
+   "frame": "0037",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.86,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 4.05,
+   "arc_mm": 141.1,
+   "height_mm": 61.31,
+   "tip_plate_mm": [
+    107.84,
+    35.5,
+    61.31
+   ]
+  },
+  {
+   "frame": "0038",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.8,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 4.64,
+   "arc_mm": 149.9,
+   "height_mm": 61.38,
+   "tip_plate_mm": [
+    111.88,
+    34.87,
+    61.38
+   ]
+  },
+  {
+   "frame": "0039",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.91,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 4.02,
+   "arc_mm": 149.9,
+   "height_mm": 61.32,
+   "tip_plate_mm": [
+    112.47,
+    34.44,
+    61.32
+   ]
+  },
+  {
+   "frame": "0040",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.94,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 4.01,
+   "arc_mm": 149.9,
+   "height_mm": 61.32,
+   "tip_plate_mm": [
+    112.58,
+    34.47,
+    61.32
+   ]
+  },
+  {
+   "frame": "0041",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.96,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 1.35,
+   "arc_mm": 147.5,
+   "height_mm": 61.58,
+   "tip_plate_mm": [
+    111.71,
+    30.53,
+    61.58
+   ]
+  },
+  {
+   "frame": "0042",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.82,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 1.68,
+   "arc_mm": 149.5,
+   "height_mm": 73.08,
+   "tip_plate_mm": [
+    112.09,
+    31.54,
+    73.08
+   ]
+  },
+  {
+   "frame": "0043",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.73,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 1.91,
+   "arc_mm": 149.5,
+   "height_mm": 84.69,
+   "tip_plate_mm": [
+    112.42,
+    32.11,
+    84.69
+   ]
+  },
+  {
+   "frame": "0044",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.66,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 1.38,
+   "arc_mm": 149.0,
+   "height_mm": 93.42,
+   "tip_plate_mm": [
+    111.98,
+    30.84,
+    93.42
+   ]
+  },
+  {
+   "frame": "0045",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.72,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 0.76,
+   "arc_mm": 147.5,
+   "height_mm": 95.15,
+   "tip_plate_mm": [
+    111.85,
+    29.96,
+    95.15
+   ]
+  }
+ ],
+ "tip_in_camera_m": [
+  0.0082,
+  0.0358,
+  0.1382
+ ],
+ "tip_source": "end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m"
+}

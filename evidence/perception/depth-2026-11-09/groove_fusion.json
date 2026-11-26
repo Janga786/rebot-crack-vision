@@ -1,0 +1,473 @@
+{
+ "schema": "crackvision.groove_fusion_study/1",
+ "synthetic": [
+  {
+   "burst": "burst_d15_t00",
+   "frames": 5,
+   "components": [
+    {
+     "component": 1,
+     "on": "crack",
+     "distance_m": 0.15,
+     "length_mm": 162.5,
+     "one_frame": {
+      "verdict": "verified",
+      "median_mm": 2.51,
+      "p90_mm": 7.96,
+      "valid_fraction": 0.665,
+      "threshold_mm": 1.0
+     },
+     "fused": {
+      "verdict": "verified",
+      "median_mm": 2.23,
+      "p90_mm": 7.65,
+      "valid_fraction": 0.666,
+      "threshold_mm": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "burst": "burst_d20_t15",
+   "frames": 5,
+   "components": [
+    {
+     "component": 1,
+     "on": "table",
+     "distance_m": 0.2535,
+     "length_mm": 0.6,
+     "one_frame": {
+      "verdict": "unverified_no_depth",
+      "median_mm": null,
+      "p90_mm": null,
+      "valid_fraction": 1.0,
+      "threshold_mm": 1.05
+     },
+     "fused": {
+      "verdict": "unverified_no_depth",
+      "median_mm": null,
+      "p90_mm": null,
+      "valid_fraction": 1.0,
+      "threshold_mm": 1.0
+     }
+    },
+    {
+     "component": 2,
+     "on": "crack",
+     "distance_m": 0.1994,
+     "length_mm": 152.8,
+     "one_frame": {
+      "verdict": "verified",
+      "median_mm": 0.51,
+      "p90_mm": 4.83,
+      "valid_fraction": 0.798,
+      "threshold_mm": 1.0
+     },
+     "fused": {
+      "verdict": "verified",
+      "median_mm": 0.47,
+      "p90_mm": 4.88,
+      "valid_fraction": 0.836,
+      "threshold_mm": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "burst": "burst_d30_t00",
+   "frames": 5,
+   "components": [
+    {
+     "component": 1,
+     "on": "crack",
+     "distance_m": 0.3002,
+     "length_mm": 146.1,
+     "one_frame": {
+      "verdict": "unverified_narrow",
+      "median_mm": 0.07,
+      "p90_mm": 4.02,
+      "valid_fraction": 0.889,
+      "threshold_mm": 1.48
+     },
+     "fused": {
+      "verdict": "verified",
+      "median_mm": 0.44,
+      "p90_mm": 4.57,
+      "valid_fraction": 0.911,
+      "threshold_mm": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "burst": "burstneg_d20_t15",
+   "frames": 5,
+   "components": [
+    {
+     "component": 1,
+     "on": "table",
+     "distance_m": 0.2335,
+     "length_mm": 43.6,
+     "one_frame": {
+      "verdict": "unverified_narrow",
+      "median_mm": 0.12,
+      "p90_mm": 0.62,
+      "valid_fraction": 0.998,
+      "threshold_mm": 1.0
+     },
+     "fused": {
+      "verdict": "unverified_narrow",
+      "median_mm": 0.11,
+      "p90_mm": 0.27,
+      "valid_fraction": 1.0,
+      "threshold_mm": 1.0
+     }
+    },
+    {
+     "component": 2,
+     "on": "crack",
+     "distance_m": 0.1994,
+     "length_mm": 149.6,
+     "one_frame": {
+      "verdict": "verified",
+      "median_mm": 0.33,
+      "p90_mm": 4.36,
+      "valid_fraction": 0.845,
+      "threshold_mm": 1.0
+     },
+     "fused": {
+      "verdict": "verified",
+      "median_mm": 0.36,
+      "p90_mm": 4.71,
+      "valid_fraction": 0.866,
+      "threshold_mm": 1.0
+     }
+    }
+   ]
+  }
+ ],
+ "real": [
+  {
+   "recording": "cam01_20261022T174624Z",
+   "frames": 30,
+   "components": [
+    {
+     "component": 1,
+     "on": "flat paper scene",
+     "distance_m": 1.8828,
+     "length_mm": 148.8,
+     "one_frame": {
+      "verdict": "unverified_narrow",
+      "median_mm": -1.46,
+      "p90_mm": 10.28,
+      "valid_fraction": 0.718,
+      "threshold_mm": 58.07
+     },
+     "fused": {
+      "verdict": "unverified_narrow",
+      "median_mm": -3.59,
+      "p90_mm": 5.7,
+      "valid_fraction": 0.718,
+      "threshold_mm": 28.32
+     }
+    }
+   ]
+  },
+  {
+   "recording": "cam01_20261029T012940Z",
+   "frames": 30,
+   "components": [
+    {
+     "component": 1,
+     "on": "flat paper scene",
+     "distance_m": 0.8911,
+     "length_mm": 86.8,
+     "one_frame": {
+      "verdict": "verified",
+      "median_mm": 11.43,
+      "p90_mm": 36.32,
+      "valid_fraction": 0.861,
+      "threshold_mm": 13.01
+     },
+     "fused": {
+      "verdict": "raised",
+      "median_mm": -16.82,
+      "p90_mm": -3.23,
+      "valid_fraction": 0.892,
+      "threshold_mm": 7.07
+     }
+    },
+    {
+     "component": 2,
+     "on": "flat paper scene",
+     "distance_m": 0.3598,
+     "length_mm": 171.4,
+     "one_frame": {
+      "verdict": "unverified_narrow",
+      "median_mm": 0.14,
+      "p90_mm": 1.22,
+      "valid_fraction": 0.993,
+      "threshold_mm": 2.12
+     },
+     "fused": {
+      "verdict": "unverified_narrow",
+      "median_mm": 0.29,
+      "p90_mm": 0.89,
+      "valid_fraction": 0.993,
+      "threshold_mm": 1.05
+     }
+    },
+    {
+     "component": 3,
+     "on": "flat paper scene",
+     "distance_m": 0.3412,
+     "length_mm": 136.1,
+     "one_frame": {
+      "verdict": "raised",
+      "median_mm": -2.3,
+      "p90_mm": 0.55,
+      "valid_fraction": 1.0,
+      "threshold_mm": 1.91
+     },
+     "fused": {
+      "verdict": "raised",
+      "median_mm": -1.01,
+      "p90_mm": -0.21,
+      "valid_fraction": 1.0,
+      "threshold_mm": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "recording": "preflight_20261029T012703Z",
+   "frames": 30,
+   "components": [
+    {
+     "component": 1,
+     "on": "flat paper scene",
+     "distance_m": 0.8975,
+     "length_mm": 82.8,
+     "one_frame": {
+      "verdict": "unverified_narrow",
+      "median_mm": -12.6,
+      "p90_mm": -3.06,
+      "valid_fraction": 0.831,
+      "threshold_mm": 13.19
+     },
+     "fused": {
+      "verdict": "raised",
+      "median_mm": -11.25,
+      "p90_mm": -3.47,
+      "valid_fraction": 0.882,
+      "threshold_mm": 7.22
+     }
+    },
+    {
+     "component": 2,
+     "on": "flat paper scene",
+     "distance_m": 0.3598,
+     "length_mm": 168.6,
+     "one_frame": {
+      "verdict": "unverified_narrow",
+      "median_mm": 0.15,
+      "p90_mm": 1.11,
+      "valid_fraction": 0.997,
+      "threshold_mm": 2.12
+     },
+     "fused": {
+      "verdict": "unverified_narrow",
+      "median_mm": 0.29,
+      "p90_mm": 0.9,
+      "valid_fraction": 0.997,
+      "threshold_mm": 1.05
+     }
+    },
+    {
+     "component": 3,
+     "on": "flat paper scene",
+     "distance_m": 0.3389,
+     "length_mm": 137.5,
+     "one_frame": {
+      "verdict": "raised",
+      "median_mm": -1.04,
+      "p90_mm": 1.8,
+      "valid_fraction": 1.0,
+      "threshold_mm": 1.88
+     },
+     "fused": {
+      "verdict": "raised",
+      "median_mm": -1.19,
+      "p90_mm": -0.12,
+      "valid_fraction": 1.0,
+      "threshold_mm": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "recording": "preflight_20261029T013546Z",
+   "frames": 30,
+   "components": [
+    {
+     "component": 1,
+     "on": "flat paper scene",
+     "distance_m": 1.0057,
+     "length_mm": 91.8,
+     "one_frame": {
+      "verdict": "unverified_narrow",
+      "median_mm": -3.6,
+      "p90_mm": 12.44,
+      "valid_fraction": 0.882,
+      "threshold_mm": 16.57
+     },
+     "fused": {
+      "verdict": "raised",
+      "median_mm": -16.35,
+      "p90_mm": -9.71,
+      "valid_fraction": 0.87,
+      "threshold_mm": 6.85
+     }
+    },
+    {
+     "component": 2,
+     "on": "flat paper scene",
+     "distance_m": 0.3624,
+     "length_mm": 143.9,
+     "one_frame": {
+      "verdict": "unverified_narrow",
+      "median_mm": 0.5,
+      "p90_mm": 1.04,
+      "valid_fraction": 1.0,
+      "threshold_mm": 2.15
+     },
+     "fused": {
+      "verdict": "unverified_narrow",
+      "median_mm": 0.41,
+      "p90_mm": 0.85,
+      "valid_fraction": 1.0,
+      "threshold_mm": 1.06
+     }
+    },
+    {
+     "component": 3,
+     "on": "flat paper scene",
+     "distance_m": 0.3412,
+     "length_mm": 138.9,
+     "one_frame": {
+      "verdict": "unverified_narrow",
+      "median_mm": -0.38,
+      "p90_mm": 1.83,
+      "valid_fraction": 0.999,
+      "threshold_mm": 1.91
+     },
+     "fused": {
+      "verdict": "raised",
+      "median_mm": -1.07,
+      "p90_mm": 0.08,
+      "valid_fraction": 1.0,
+      "threshold_mm": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "recording": "preflight_20261029T042442Z",
+   "frames": 30,
+   "components": []
+  },
+  {
+   "recording": "preflight_20261029T043443Z",
+   "frames": 30,
+   "components": []
+  },
+  {
+   "recording": "preflight_20261029T205938Z",
+   "frames": 30,
+   "components": []
+  },
+  {
+   "recording": "preflight_20261029T210200Z",
+   "frames": 30,
+   "components": []
+  },
+  {
+   "recording": "preflight_20261030T184653Z",
+   "frames": 30,
+   "components": [
+    {
+     "component": 1,
+     "on": "flat paper scene",
+     "distance_m": 0.4273,
+     "length_mm": 132.7,
+     "one_frame": {
+      "verdict": "raised",
+      "median_mm": -3.44,
+      "p90_mm": -1.96,
+      "valid_fraction": 1.0,
+      "threshold_mm": 2.99
+     },
+     "fused": {
+      "verdict": "raised",
+      "median_mm": -3.86,
+      "p90_mm": -2.71,
+      "valid_fraction": 1.0,
+      "threshold_mm": 1.47
+     }
+    }
+   ]
+  }
+ ],
+ "synthetic_tally": [
+  {
+   "crack": false,
+   "one_frame": "unverified_narrow",
+   "fused": "unverified_narrow",
+   "components": 1
+  },
+  {
+   "crack": false,
+   "one_frame": "unverified_no_depth",
+   "fused": "unverified_no_depth",
+   "components": 1
+  },
+  {
+   "crack": true,
+   "one_frame": "unverified_narrow",
+   "fused": "verified",
+   "components": 1
+  },
+  {
+   "crack": true,
+   "one_frame": "verified",
+   "fused": "verified",
+   "components": 3
+  }
+ ],
+ "real_tally": [
+  {
+   "crack": false,
+   "one_frame": "raised",
+   "fused": "raised",
+   "components": 3
+  },
+  {
+   "crack": false,
+   "one_frame": "unverified_narrow",
+   "fused": "raised",
+   "components": 3
+  },
+  {
+   "crack": false,
+   "one_frame": "unverified_narrow",
+   "fused": "unverified_narrow",
+   "components": 4
+  },
+  {
+   "crack": false,
+   "one_frame": "verified",
+   "fused": "raised",
+   "components": 1
+  }
+ ]
+}

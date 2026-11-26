@@ -1,0 +1,248 @@
+/home/boosterk1/miniconda3/envs/crackvision/lib/python3.11/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+tr18_ff0b:
+Trainer 'nnUNetTrainerSaveEvery10' not found in nnunetv2.training.nnUNetTrainer.
+Searching in external trainer paths from environment variable 'nnUNet_extTrainer'...
+Searching in: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+Searching for class nnUNetTrainerSaveEvery10 in folder /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer with current module None
+  Inspecting module: nnUNetTrainerSaveEvery10
+Found class nnUNetTrainerSaveEvery10 in nnUNetTrainerSaveEvery10
+Using trainer 'nnUNetTrainerSaveEvery10' from: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+  tr18_ff0b 0000: on_trace=False reg=True full_frame c_true=-30.034 c_meas=None h_true=67.172 h_meas=None cj=2.256 hj=3.866 nearest visible crack 31.5 mm sideways from the foot point (> 15.0)
+  tr18_ff0b 0001: on_trace=False reg=True full_frame c_true=-32.263 c_meas=None h_true=63.188 h_meas=None cj=-0.877 hj=-0.675 nearest visible crack 32.9 mm sideways from the foot point (> 15.0)
+  tr18_ff0b 0002: on_trace=False reg=True full_frame c_true=-30.469 c_meas=None h_true=64.231 h_meas=None cj=-3.004 hj=-0.744 nearest visible crack 29.2 mm sideways from the foot point (> 15.0)
+  tr18_ff0b 0003: on_trace=False reg=True full_frame c_true=-20.733 c_meas=None h_true=69.24 h_meas=None cj=-0.818 hj=1.702 nearest visible crack 22.9 mm sideways from the foot point (> 15.0)
+  tr18_ff0b 0004: on_trace=False reg=True full_frame c_true=-14.152 c_meas=None h_true=72.026 h_meas=None cj=-1.924 hj=1.635 nearest visible crack 15.3 mm sideways from the foot point (> 15.0)
+  tr18_ff0b 0005: on_trace=False reg=True full_frame c_true=-6.607 c_meas=-4.994 h_true=73.241 h_meas=73.587 cj=-3.207 hj=0.218 
+  tr18_ff0b 0006: on_trace=False reg=True full_frame c_true=-3.333 c_meas=-2.04 h_true=76.42 h_meas=76.666 cj=-3.886 hj=1.312 
+  tr18_ff0b 0007: on_trace=False reg=True full_frame c_true=-1.522 c_meas=-0.107 h_true=80.533 h_meas=80.343 cj=-3.455 hj=3.633 
+  tr18_ff0b 0008: on_trace=False reg=True full_frame c_true=-0.617 c_meas=1.603 h_true=80.481 h_meas=80.339 cj=-3.61 hj=2.891 
+  tr18_ff0b 0009: on_trace=False reg=True full_frame c_true=0.206 c_meas=1.189 h_true=80.431 h_meas=80.48 cj=-2.653 hj=3.308 
+  tr18_ff0b 0010: on_trace=False reg=True full_frame c_true=3.684 c_meas=4.104 h_true=74.696 h_meas=74.582 cj=1.253 hj=2.826 
+  tr18_ff0b 0011: on_trace=False reg=True full_frame c_true=4.322 c_meas=5.227 h_true=64.961 h_meas=64.927 cj=2.13 hj=3.989 
+  tr18_ff0b 0012: on_trace=False reg=True full_frame c_true=4.347 c_meas=4.76 h_true=51.43 h_meas=51.554 cj=2.655 hj=3.305 
+  tr18_ff0b 0013: on_trace=False reg=True full_frame c_true=5.487 c_meas=5.368 h_true=46.417 h_meas=46.553 cj=4.111 hj=6.319 
+  tr18_ff0b 0014: on_trace=False reg=True full_frame c_true=5.361 c_meas=5.373 h_true=46.359 h_meas=46.649 cj=4.11 hj=8.109 
+  tr18_ff0b 0015: on_trace=True  reg=True full_frame c_true=5.506 c_meas=5.19 h_true=46.37 h_meas=46.564 cj=4.115 hj=8.173 
+  tr18_ff0b 0016: on_trace=True  reg=True full_frame c_true=5.725 c_meas=6.099 h_true=46.238 h_meas=46.4 cj=4.371 hj=8.119 
+  tr18_ff0b 0017: on_trace=True  reg=True full_frame c_true=7.243 c_meas=7.503 h_true=46.274 h_meas=46.495 cj=4.177 hj=7.923 
+  tr18_ff0b 0018: on_trace=True  reg=True full_frame c_true=9.814 c_meas=9.701 h_true=46.521 h_meas=46.535 cj=4.418 hj=7.729 
+  tr18_ff0b 0019: on_trace=True  reg=False full_frame c_true=None c_meas=8.84 h_true=None h_meas=43.686 cj=2.215 hj=4.62 
+  tr18_ff0b 0020: on_trace=True  reg=True full_frame c_true=8.876 c_meas=9.085 h_true=40.511 h_meas=40.488 cj=0.947 hj=1.603 
+  tr18_ff0b 0021: on_trace=True  reg=True full_frame c_true=2.212 c_meas=1.98 h_true=35.576 h_meas=35.644 cj=-1.587 hj=-3.549 
+  tr18_ff0b 0022: on_trace=True  reg=True full_frame c_true=1.289 c_meas=0.952 h_true=35.588 h_meas=35.662 cj=-0.386 hj=-3.731 
+  tr18_ff0b 0023: on_trace=True  reg=True full_frame c_true=1.109 c_meas=0.493 h_true=35.638 h_meas=35.745 cj=-1.552 hj=-3.903 
+  tr18_ff0b 0024: on_trace=True  reg=True full_frame c_true=1.799 c_meas=1.01 h_true=35.639 h_meas=35.636 cj=-2.608 hj=-4.114 
+  tr18_ff0b 0025: on_trace=True  reg=True full_frame c_true=3.954 c_meas=3.942 h_true=35.612 h_meas=35.681 cj=-1.522 hj=-4.289 
+  tr18_ff0b 0026: on_trace=True  reg=True full_frame c_true=3.634 c_meas=2.489 h_true=35.619 h_meas=35.551 cj=-0.103 hj=-4.463 
+  tr18_ff0b 0027: on_trace=True  reg=True full_frame c_true=4.349 c_meas=3.482 h_true=35.622 h_meas=35.686 cj=-0.008 hj=-4.55 
+  tr18_ff0b 0028: on_trace=True  reg=True full_frame c_true=3.389 c_meas=2.894 h_true=36.123 h_meas=36.229 cj=0.126 hj=-4.312 
+  tr18_ff0b 0029: on_trace=True  reg=False full_frame c_true=None c_meas=3.105 h_true=None h_meas=36.185 cj=-0.179 hj=-4.504 
+  tr18_ff0b 0030: on_trace=True  reg=False full_frame c_true=None c_meas=3.08 h_true=None h_meas=36.13 cj=-0.38 hj=-4.603 
+  tr18_ff0b 0031: on_trace=True  reg=True full_frame c_true=2.235 c_meas=2.133 h_true=35.065 h_meas=35.163 cj=-2.214 hj=-6.047 
+  tr18_ff0b 0032: on_trace=True  reg=True full_frame c_true=3.568 c_meas=2.623 h_true=35.948 h_meas=35.963 cj=-0.926 hj=-5.129 
+  tr18_ff0b 0033: on_trace=True  reg=True roi_fallback c_true=5.815 c_meas=5.555 h_true=38.626 h_meas=38.765 cj=1.128 hj=-2.52 
+  tr18_ff0b 0034: on_trace=True  reg=True roi_fallback c_true=3.91 c_meas=3.153 h_true=36.572 h_meas=36.619 cj=-0.298 hj=-4.9 
+  tr18_ff0b 0035: on_trace=True  reg=True roi_fallback c_true=4.23 c_meas=4.38 h_true=39.335 h_meas=39.343 cj=1.628 hj=-2.307 
+  tr18_ff0b 0036: on_trace=True  reg=True roi_fallback c_true=7.014 c_meas=6.117 h_true=39.329 h_meas=39.278 cj=2.669 hj=-2.449 
+  tr18_ff0b 0037: on_trace=True  reg=True roi_fallback c_true=6.938 c_meas=6.323 h_true=39.322 h_meas=39.126 cj=1.98 hj=-2.629 
+  tr18_ff0b 0038: on_trace=True  reg=True roi_fallback c_true=7.514 c_meas=6.692 h_true=39.342 h_meas=39.234 cj=1.51 hj=-2.763 
+  tr18_ff0b 0039: on_trace=True  reg=True roi_fallback c_true=7.487 c_meas=6.307 h_true=39.344 h_meas=39.289 cj=1.643 hj=-2.771 
+  tr18_ff0b 0040: on_trace=True  reg=True roi_fallback c_true=7.375 c_meas=6.472 h_true=39.392 h_meas=39.464 cj=1.643 hj=-2.803 
+  tr18_ff0b 0041: on_trace=False reg=True roi_fallback c_true=3.658 c_meas=3.152 h_true=39.574 h_meas=39.536 cj=-2.473 hj=-5.092 
+  tr18_ff0b 0042: on_trace=False reg=True roi_fallback c_true=3.561 c_meas=3.805 h_true=50.001 h_meas=49.847 cj=-2.067 hj=-3.098 
+  tr18_ff0b 0043: on_trace=False reg=True full_frame c_true=3.86 c_meas=3.168 h_true=63.725 h_meas=63.682 cj=-2.27 hj=-2.401 
+  tr18_ff0b 0044: on_trace=False reg=True full_frame c_true=3.047 c_meas=2.993 h_true=73.46 h_meas=73.404 cj=-3.341 hj=-3.426 
+  tr18_ff0b 0045: on_trace=False reg=True roi_fallback c_true=1.796 c_meas=1.342 h_true=75.158 h_meas=74.954 cj=-5.117 hj=-5.67 
+tr18_fric:
+Trainer 'nnUNetTrainerSaveEvery10' not found in nnunetv2.training.nnUNetTrainer.
+Searching in external trainer paths from environment variable 'nnUNet_extTrainer'...
+Searching in: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+Searching for class nnUNetTrainerSaveEvery10 in folder /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer with current module None
+  Inspecting module: nnUNetTrainerSaveEvery10
+Found class nnUNetTrainerSaveEvery10 in nnUNetTrainerSaveEvery10
+Using trainer 'nnUNetTrainerSaveEvery10' from: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+  tr18_fric 0000: on_trace=False reg=True full_frame c_true=-31.806 c_meas=None h_true=64.567 h_meas=None cj=0.946 hj=1.213 nearest visible crack 32.9 mm sideways from the foot point (> 15.0)
+  tr18_fric 0001: on_trace=False reg=True full_frame c_true=-32.133 c_meas=None h_true=63.161 h_meas=None cj=0.349 hj=-0.452 nearest visible crack 33.0 mm sideways from the foot point (> 15.0)
+  tr18_fric 0002: on_trace=False reg=True full_frame c_true=-30.451 c_meas=None h_true=64.361 h_meas=None cj=-1.263 hj=-1.014 nearest visible crack 29.2 mm sideways from the foot point (> 15.0)
+  tr18_fric 0003: on_trace=False reg=True full_frame c_true=-21.642 c_meas=None h_true=67.178 h_meas=None cj=-1.217 hj=-1.303 nearest visible crack 21.0 mm sideways from the foot point (> 15.0)
+  tr18_fric 0004: on_trace=False reg=True full_frame c_true=-13.192 c_meas=None h_true=70.031 h_meas=None cj=-0.992 hj=-0.954 nearest visible crack 15.8 mm sideways from the foot point (> 15.0)
+  tr18_fric 0005: on_trace=False reg=True full_frame c_true=-4.94 c_meas=-3.362 h_true=71.92 h_meas=72.213 cj=-0.902 hj=-1.386 
+  tr18_fric 0006: on_trace=False reg=True full_frame c_true=-6.618 c_meas=-5.356 h_true=72.333 h_meas=72.359 cj=-3.206 hj=-3.148 
+  tr18_fric 0007: on_trace=False reg=True full_frame c_true=-4.931 c_meas=-4.473 h_true=75.675 h_meas=75.577 cj=-2.336 hj=-0.774 
+  tr18_fric 0008: on_trace=False reg=True full_frame c_true=-4.679 c_meas=-3.244 h_true=76.78 h_meas=76.552 cj=-2.309 hj=0.095 
+  tr18_fric 0009: on_trace=False reg=True full_frame c_true=-3.343 c_meas=-1.084 h_true=74.864 h_meas=74.772 cj=-1.119 hj=2.261 
+  tr18_fric 0010: on_trace=False reg=True full_frame c_true=-2.343 c_meas=-1.436 h_true=62.014 h_meas=62.036 cj=-0.705 hj=1.122 
+  tr18_fric 0011: on_trace=False reg=True full_frame c_true=-0.615 c_meas=-0.548 h_true=49.442 h_meas=49.607 cj=1.757 hj=2.561 
+  tr18_fric 0012: on_trace=False reg=True full_frame c_true=-0.41 c_meas=-0.388 h_true=39.518 h_meas=39.675 cj=1.164 hj=0.851 
+  tr18_fric 0013: on_trace=False reg=True full_frame c_true=-0.769 c_meas=-0.989 h_true=37.613 h_meas=37.954 cj=0.699 hj=0.162 
+  tr18_fric 0014: on_trace=True  reg=True full_frame c_true=-0.872 c_meas=-0.718 h_true=37.697 h_meas=37.93 cj=0.732 hj=0.226 
+  tr18_fric 0015: on_trace=True  reg=True full_frame c_true=0.387 c_meas=-0.445 h_true=37.489 h_meas=37.721 cj=0.826 hj=-0.083 
+  tr18_fric 0016: on_trace=True  reg=True full_frame c_true=1.494 c_meas=1.223 h_true=36.752 h_meas=36.835 cj=-0.91 hj=-1.363 
+  tr18_fric 0017: on_trace=True  reg=True full_frame c_true=4.513 c_meas=4.201 h_true=39.088 h_meas=39.119 cj=0.367 hj=0.469 
+  tr18_fric 0018: on_trace=True  reg=True full_frame c_true=4.132 c_meas=4.623 h_true=35.406 h_meas=35.405 cj=-1.922 hj=-3.19 
+  tr18_fric 0019: on_trace=True  reg=True full_frame c_true=2.002 c_meas=2.248 h_true=36.65 h_meas=36.629 cj=-0.238 hj=-2.131 
+  tr18_fric 0020: on_trace=True  reg=True full_frame c_true=0.505 c_meas=-0.033 h_true=39.086 h_meas=39.111 cj=1.912 hj=0.007 
+  tr18_fric 0021: on_trace=True  reg=True full_frame c_true=0.662 c_meas=-0.436 h_true=39.173 h_meas=39.165 cj=0.731 hj=-0.347 
+  tr18_fric 0022: on_trace=True  reg=True full_frame c_true=1.395 c_meas=1.284 h_true=39.496 h_meas=39.466 cj=0.26 hj=-0.261 
+  tr18_fric 0023: on_trace=True  reg=True full_frame c_true=3.424 c_meas=3.028 h_true=39.083 h_meas=39.161 cj=0.823 hj=-0.886 
+  tr18_fric 0024: on_trace=True  reg=True full_frame c_true=-0.541 c_meas=-0.962 h_true=36.948 h_meas=36.982 cj=-1.281 hj=-3.165 
+  tr18_fric 0025: on_trace=True  reg=True full_frame c_true=1.887 c_meas=1.233 h_true=40.02 h_meas=40.083 cj=-0.318 hj=-0.658 
+  tr18_fric 0026: on_trace=True  reg=True full_frame c_true=-0.203 c_meas=-0.533 h_true=40.0 h_meas=40.005 cj=-0.512 hj=-1.053 
+  tr18_fric 0027: on_trace=True  reg=True full_frame c_true=0.397 c_meas=-0.68 h_true=40.049 h_meas=40.026 cj=-1.587 hj=-1.249 
+  tr18_fric 0028: on_trace=True  reg=True full_frame c_true=1.244 c_meas=0.925 h_true=39.76 h_meas=39.769 cj=-0.46 hj=-1.745 
+  tr18_fric 0029: on_trace=True  reg=True full_frame c_true=2.101 c_meas=1.535 h_true=42.541 h_meas=42.502 cj=-0.128 hj=0.705 
+  tr18_fric 0030: on_trace=True  reg=True full_frame c_true=1.37 c_meas=0.782 h_true=41.106 h_meas=41.209 cj=-1.13 hj=-0.661 
+  tr18_fric 0031: on_trace=True  reg=False full_frame c_true=None c_meas=-0.743 h_true=None h_meas=42.8 cj=-0.274 hj=1.056 
+  tr18_fric 0032: on_trace=True  reg=True roi_fallback c_true=1.535 c_meas=0.7 h_true=42.402 h_meas=42.351 cj=-0.514 hj=0.241 
+  tr18_fric 0033: on_trace=True  reg=True full_frame c_true=2.642 c_meas=3.234 h_true=43.972 h_meas=43.883 cj=1.414 hj=1.609 
+  tr18_fric 0034: on_trace=True  reg=True roi_fallback c_true=2.65 c_meas=2.405 h_true=44.011 h_meas=43.932 cj=0.226 hj=1.255 
+  tr18_fric 0035: on_trace=True  reg=True roi_fallback c_true=3.066 c_meas=3.073 h_true=44.002 h_meas=43.881 cj=0.067 hj=1.066 
+  tr18_fric 0036: on_trace=True  reg=True roi_fallback c_true=2.316 c_meas=1.896 h_true=43.995 h_meas=43.968 cj=0.505 hj=1.125 
+  tr18_fric 0037: on_trace=False reg=True roi_fallback c_true=1.977 c_meas=2.001 h_true=44.045 h_meas=43.946 cj=0.318 hj=0.676 
+  tr18_fric 0038: on_trace=False reg=True roi_fallback c_true=2.256 c_meas=1.987 h_true=49.678 h_meas=49.63 cj=1.036 hj=0.566 
+  tr18_fric 0039: on_trace=False reg=True full_frame c_true=0.841 c_meas=1.744 h_true=60.739 h_meas=60.659 cj=-1.264 hj=-1.026 
+  tr18_fric 0040: on_trace=False reg=True full_frame c_true=-1.069 c_meas=-1.485 h_true=74.464 h_meas=74.31 cj=-2.428 hj=-0.823 
+  tr18_fric 0041: on_trace=False reg=True full_frame c_true=-2.163 c_meas=-1.63 h_true=80.715 h_meas=80.536 cj=-3.231 hj=-0.972 
+tr18_obs:
+Trainer 'nnUNetTrainerSaveEvery10' not found in nnunetv2.training.nnUNetTrainer.
+Searching in external trainer paths from environment variable 'nnUNet_extTrainer'...
+Searching in: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+Searching for class nnUNetTrainerSaveEvery10 in folder /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer with current module None
+  Inspecting module: nnUNetTrainerSaveEvery10
+Found class nnUNetTrainerSaveEvery10 in nnUNetTrainerSaveEvery10
+Using trainer 'nnUNetTrainerSaveEvery10' from: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+  tr18_obs 0000: on_trace=False reg=True full_frame c_true=-33.255 c_meas=None h_true=61.798 h_meas=None cj=-0.522 hj=-0.911 nearest visible crack 31.0 mm sideways from the foot point (> 15.0)
+  tr18_obs 0001: on_trace=False reg=True full_frame c_true=-31.873 c_meas=None h_true=61.974 h_meas=None cj=0.014 hj=-0.758 nearest visible crack 29.6 mm sideways from the foot point (> 15.0)
+  tr18_obs 0002: on_trace=False reg=True full_frame c_true=-28.064 c_meas=None h_true=64.771 h_meas=None cj=0.015 hj=0.326 nearest visible crack 29.3 mm sideways from the foot point (> 15.0)
+  tr18_obs 0003: on_trace=False reg=True full_frame c_true=-18.116 c_meas=-14.479 h_true=68.952 h_meas=70.276 cj=1.848 hj=2.221 
+  tr18_obs 0004: on_trace=False reg=True roi_fallback c_true=-16.041 c_meas=None h_true=66.925 h_meas=None cj=-1.237 hj=-1.516 nearest visible crack 15.6 mm sideways from the foot point (> 15.0)
+  tr18_obs 0005: on_trace=False reg=True full_frame c_true=-4.856 c_meas=-5.67 h_true=70.355 h_meas=70.492 cj=-0.361 hj=-0.332 
+  tr18_obs 0006: on_trace=False reg=True full_frame c_true=3.439 c_meas=3.281 h_true=74.408 h_meas=74.513 cj=0.8 hj=1.667 
+  tr18_obs 0007: on_trace=False reg=True full_frame c_true=4.237 c_meas=4.728 h_true=74.55 h_meas=74.596 cj=0.202 hj=-0.375 
+  tr18_obs 0008: on_trace=False reg=True full_frame c_true=5.57 c_meas=5.689 h_true=75.274 h_meas=75.055 cj=-1.185 hj=-0.52 
+  tr18_obs 0009: on_trace=False reg=True full_frame c_true=8.728 c_meas=10.913 h_true=75.175 h_meas=74.898 cj=0.153 hj=-1.018 
+  tr18_obs 0010: on_trace=False reg=True full_frame c_true=9.151 c_meas=10.793 h_true=75.846 h_meas=75.601 cj=0.748 hj=-0.342 
+  tr18_obs 0011: on_trace=False reg=True full_frame c_true=5.494 c_meas=7.704 h_true=71.612 h_meas=71.178 cj=-2.744 hj=-2.158 
+  tr18_obs 0012: on_trace=False reg=True full_frame c_true=7.867 c_meas=7.53 h_true=65.977 h_meas=65.968 cj=0.752 hj=0.331 
+  tr18_obs 0013: on_trace=False reg=True full_frame c_true=5.834 c_meas=5.579 h_true=55.928 h_meas=55.932 cj=-0.295 hj=1.585 
+  tr18_obs 0014: on_trace=False reg=True roi_fallback c_true=4.132 c_meas=None h_true=42.227 h_meas=None cj=-0.756 hj=-1.205 no lifted crack in the frame
+  tr18_obs 0015: on_trace=False reg=True full_frame c_true=3.977 c_meas=4.607 h_true=37.608 h_meas=37.927 cj=-0.457 hj=-0.406 
+  tr18_obs 0016: on_trace=False reg=True full_frame c_true=5.006 c_meas=5.389 h_true=37.603 h_meas=37.929 cj=0.538 hj=0.666 
+  tr18_obs 0017: on_trace=True  reg=True full_frame c_true=4.825 c_meas=5.217 h_true=37.247 h_meas=37.522 cj=0.384 hj=0.414 
+  tr18_obs 0018: on_trace=True  reg=False full_frame c_true=None c_meas=5.247 h_true=None h_meas=37.594 cj=0.764 hj=0.398 
+  tr18_obs 0019: on_trace=True  reg=True full_frame c_true=5.028 c_meas=4.445 h_true=35.968 h_meas=36.217 cj=-1.54 hj=-1.307 
+  tr18_obs 0020: on_trace=True  reg=True full_frame c_true=7.654 c_meas=7.264 h_true=36.355 h_meas=36.68 cj=-1.115 hj=-0.855 
+  tr18_obs 0021: on_trace=True  reg=True full_frame c_true=9.354 c_meas=8.818 h_true=36.575 h_meas=36.501 cj=-0.057 hj=-0.931 
+  tr18_obs 0022: on_trace=True  reg=True full_frame c_true=9.985 c_meas=9.768 h_true=34.556 h_meas=34.532 cj=-0.759 hj=-3.25 
+  tr18_obs 0023: on_trace=True  reg=True roi_fallback c_true=8.55 c_meas=8.748 h_true=35.254 h_meas=35.264 cj=-0.687 hj=-2.81 
+  tr18_obs 0024: on_trace=True  reg=True roi_fallback c_true=6.814 c_meas=6.434 h_true=37.13 h_meas=36.987 cj=0.58 hj=-1.243 
+  tr18_obs 0025: on_trace=True  reg=True full_frame c_true=3.255 c_meas=2.86 h_true=35.382 h_meas=35.347 cj=-1.499 hj=-3.317 
+  tr18_obs 0026: on_trace=True  reg=True full_frame c_true=7.281 c_meas=7.129 h_true=38.211 h_meas=38.203 cj=1.387 hj=-0.262 
+  tr18_obs 0027: on_trace=True  reg=True full_frame c_true=7.776 c_meas=7.593 h_true=38.166 h_meas=38.26 cj=0.539 hj=-0.383 
+  tr18_obs 0028: on_trace=True  reg=True full_frame c_true=9.425 c_meas=8.54 h_true=37.168 h_meas=37.212 cj=0.517 hj=-1.29 
+  tr18_obs 0029: on_trace=True  reg=True full_frame c_true=6.714 c_meas=5.98 h_true=38.897 h_meas=38.913 cj=-0.786 hj=-0.218 
+  tr18_obs 0030: on_trace=True  reg=True full_frame c_true=7.104 c_meas=5.956 h_true=38.894 h_meas=39.091 cj=-0.578 hj=-0.327 
+  tr18_obs 0031: on_trace=True  reg=True roi_fallback c_true=7.442 c_meas=6.687 h_true=38.908 h_meas=38.942 cj=-0.597 hj=-0.443 
+  tr18_obs 0032: on_trace=True  reg=True full_frame c_true=6.524 c_meas=5.987 h_true=38.912 h_meas=38.975 cj=-0.743 hj=-0.574 
+  tr18_obs 0033: on_trace=True  reg=False full_frame c_true=None c_meas=7.855 h_true=None h_meas=41.742 cj=2.748 hj=2.37 
+  tr18_obs 0034: on_trace=True  reg=False full_frame c_true=None c_meas=4.181 h_true=None h_meas=41.279 cj=2.26 hj=1.63 
+  tr18_obs 0035: on_trace=True  reg=False full_frame c_true=None c_meas=1.391 h_true=None h_meas=40.24 cj=-0.685 hj=0.146 
+  tr18_obs 0036: on_trace=True  reg=True full_frame c_true=6.057 c_meas=5.593 h_true=37.616 h_meas=37.829 cj=-0.925 hj=-2.761 
+  tr18_obs 0037: on_trace=True  reg=True roi_fallback c_true=8.979 c_meas=8.094 h_true=40.56 h_meas=40.697 cj=0.188 hj=0.001 
+  tr18_obs 0038: on_trace=True  reg=True roi_fallback c_true=6.54 c_meas=5.462 h_true=38.508 h_meas=38.766 cj=-1.356 hj=-2.359 
+  tr18_obs 0039: on_trace=True  reg=True roi_fallback c_true=7.047 c_meas=6.364 h_true=41.592 h_meas=41.764 cj=0.726 hj=0.46 
+  tr18_obs 0040: on_trace=True  reg=True roi_fallback c_true=7.862 c_meas=7.796 h_true=40.505 h_meas=40.616 cj=0.327 hj=-0.901 
+  tr18_obs 0041: on_trace=True  reg=False roi_fallback c_true=None c_meas=8.585 h_true=None h_meas=40.643 cj=0.23 hj=-1.15 
+  tr18_obs 0042: on_trace=True  reg=True roi_fallback c_true=9.252 c_meas=8.345 h_true=40.61 h_meas=40.635 cj=-0.482 hj=-1.231 
+  tr18_obs 0043: on_trace=True  reg=True full_frame c_true=8.981 c_meas=8.938 h_true=40.66 h_meas=40.66 cj=-0.491 hj=-1.244 
+  tr18_obs 0044: on_trace=True  reg=False full_frame c_true=None c_meas=8.762 h_true=None h_meas=40.569 cj=0.006 hj=-1.38 
+  tr18_obs 0045: on_trace=False reg=True full_frame c_true=8.58 c_meas=9.297 h_true=40.62 h_meas=40.568 cj=0.035 hj=-1.472 
+  tr18_obs 0046: on_trace=False reg=True full_frame c_true=7.078 c_meas=6.762 h_true=41.18 h_meas=41.189 cj=-1.904 hj=-3.678 
+  tr18_obs 0047: on_trace=False reg=True roi_fallback c_true=8.996 c_meas=8.13 h_true=50.292 h_meas=50.278 cj=-0.99 hj=-2.698 
+  tr18_obs 0048: on_trace=False reg=True roi_fallback c_true=10.416 c_meas=10.464 h_true=62.469 h_meas=62.32 cj=-0.331 hj=-1.683 
+  tr18_obs 0049: on_trace=False reg=False roi_fallback c_true=None c_meas=11.468 h_true=None h_meas=72.239 cj=-0.368 hj=-1.864 
+  tr18_obs 0050: on_trace=False reg=True roi_fallback c_true=12.229 c_meas=12.182 h_true=80.888 h_meas=80.706 cj=-0.362 hj=0.59 
+  tr18_obs 0051: on_trace=False reg=True roi_fallback c_true=12.403 c_meas=13.934 h_true=81.294 h_meas=80.656 cj=-0.029 hj=0.207 
+tr18_tilt30:
+Trainer 'nnUNetTrainerSaveEvery10' not found in nnunetv2.training.nnUNetTrainer.
+Searching in external trainer paths from environment variable 'nnUNet_extTrainer'...
+Searching in: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+Searching for class nnUNetTrainerSaveEvery10 in folder /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer with current module None
+  Inspecting module: nnUNetTrainerSaveEvery10
+Found class nnUNetTrainerSaveEvery10 in nnUNetTrainerSaveEvery10
+Using trainer 'nnUNetTrainerSaveEvery10' from: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+  tr18_tilt30 0000: on_trace=False reg=True full_frame c_true=-29.665 c_meas=None h_true=67.01 h_meas=None cj=2.514 hj=4.015 nearest visible crack 31.3 mm sideways from the foot point (> 15.0)
+  tr18_tilt30 0001: on_trace=False reg=True full_frame c_true=-30.206 c_meas=None h_true=64.861 h_meas=None cj=0.504 hj=0.622 nearest visible crack 30.9 mm sideways from the foot point (> 15.0)
+  tr18_tilt30 0002: on_trace=False reg=True full_frame c_true=-20.498 c_meas=None h_true=70.181 h_meas=None cj=1.306 hj=2.022 nearest visible crack 21.2 mm sideways from the foot point (> 15.0)
+  tr18_tilt30 0003: on_trace=False reg=True full_frame c_true=-8.54 c_meas=-8.365 h_true=77.408 h_meas=77.944 cj=2.129 hj=4.289 
+  tr18_tilt30 0004: on_trace=False reg=True full_frame c_true=0.501 c_meas=4.555 h_true=83.266 h_meas=83.128 cj=1.471 hj=5.782 
+  tr18_tilt30 0005: on_trace=False reg=False full_frame c_true=None c_meas=5.634 h_true=None h_meas=81.858 cj=0.145 hj=1.26 
+  tr18_tilt30 0006: on_trace=False reg=False full_frame c_true=None c_meas=-0.712 h_true=None h_meas=84.607 cj=0.798 hj=2.661 
+  tr18_tilt30 0007: on_trace=False reg=False full_frame c_true=None c_meas=5.891 h_true=None h_meas=83.307 cj=3.545 hj=5.38 
+  tr18_tilt30 0008: on_trace=False reg=False full_frame c_true=None c_meas=3.481 h_true=None h_meas=67.089 cj=3.543 hj=4.898 
+  tr18_tilt30 0009: on_trace=False reg=False full_frame c_true=None c_meas=1.151 h_true=None h_meas=46.802 cj=1.154 hj=0.546 
+  tr18_tilt30 0010: on_trace=True  reg=False roi_fallback c_true=None c_meas=None h_true=None h_meas=None cj=2.863 hj=3.869 no lifted crack in the frame
+  tr18_tilt30 0011: on_trace=True  reg=False full_frame c_true=None c_meas=3.994 h_true=None h_meas=46.112 cj=2.911 hj=3.934 
+  tr18_tilt30 0012: on_trace=True  reg=False roi_fallback c_true=None c_meas=None h_true=None h_meas=None cj=2.977 hj=3.664 no lifted crack in the frame
+  tr18_tilt30 0013: on_trace=True  reg=False roi_fallback c_true=None c_meas=None h_true=None h_meas=None cj=2.459 hj=2.869 no lifted crack in the frame
+  tr18_tilt30 0014: on_trace=True  reg=False full_frame c_true=None c_meas=5.671 h_true=None h_meas=44.117 cj=1.494 hj=1.278 
+  tr18_tilt30 0015: on_trace=True  reg=True full_frame c_true=2.377 c_meas=1.234 h_true=43.771 h_meas=43.934 cj=2.056 hj=0.523 
+  tr18_tilt30 0016: on_trace=True  reg=True full_frame c_true=1.823 c_meas=3.352 h_true=45.648 h_meas=45.548 cj=2.875 hj=2.115 
+  tr18_tilt30 0017: on_trace=True  reg=True full_frame c_true=2.746 c_meas=4.808 h_true=45.604 h_meas=45.553 cj=1.646 hj=1.935 
+  tr18_tilt30 0018: on_trace=True  reg=True full_frame c_true=4.972 c_meas=5.279 h_true=46.468 h_meas=46.698 cj=3.086 hj=2.569 
+  tr18_tilt30 0019: on_trace=True  reg=True full_frame c_true=5.075 c_meas=4.628 h_true=46.306 h_meas=46.951 cj=3.681 hj=2.324 
+  tr18_tilt30 0020: on_trace=True  reg=True full_frame c_true=4.526 c_meas=4.657 h_true=46.364 h_meas=46.7 cj=3.783 hj=2.087 
+  tr18_tilt30 0021: on_trace=True  reg=True roi_fallback c_true=4.369 c_meas=None h_true=46.367 h_meas=None cj=3.23 hj=1.876 no lifted crack in the frame
+  tr18_tilt30 0022: on_trace=True  reg=True full_frame c_true=1.616 c_meas=1.357 h_true=44.722 h_meas=44.624 cj=0.618 hj=-0.419 
+  tr18_tilt30 0023: on_trace=True  reg=True full_frame c_true=5.193 c_meas=4.828 h_true=48.389 h_meas=48.462 cj=4.213 hj=3.065 
+  tr18_tilt30 0024: on_trace=True  reg=True full_frame c_true=3.45 c_meas=3.047 h_true=46.535 h_meas=46.809 cj=1.45 hj=0.355 
+  tr18_tilt30 0025: on_trace=True  reg=True full_frame c_true=3.474 c_meas=2.951 h_true=47.581 h_meas=47.834 cj=2.23 hj=1.371 
+  tr18_tilt30 0026: on_trace=True  reg=True roi_fallback c_true=5.233 c_meas=4.633 h_true=47.687 h_meas=47.85 cj=2.114 hj=1.268 
+  tr18_tilt30 0027: on_trace=True  reg=True roi_fallback c_true=5.476 c_meas=4.402 h_true=47.59 h_meas=47.759 cj=1.809 hj=0.997 
+  tr18_tilt30 0028: on_trace=True  reg=True roi_fallback c_true=5.439 c_meas=4.713 h_true=47.633 h_meas=47.827 cj=1.838 hj=0.949 
+  tr18_tilt30 0029: on_trace=False reg=True roi_fallback c_true=3.317 c_meas=2.373 h_true=52.446 h_meas=52.501 cj=-0.7 hj=-0.327 
+  tr18_tilt30 0030: on_trace=False reg=True roi_fallback c_true=2.135 c_meas=0.636 h_true=68.278 h_meas=68.299 cj=-1.23 hj=-1.028 
+  tr18_tilt30 0031: on_trace=False reg=True roi_fallback c_true=5.94 c_meas=8.022 h_true=83.261 h_meas=83.24 cj=0.105 hj=-0.676 
+  tr18_tilt30 0032: on_trace=False reg=True roi_fallback c_true=5.811 c_meas=5.098 h_true=83.276 h_meas=83.399 cj=0.043 hj=-2.648 
+tr18_tilt30_laws:
+Trainer 'nnUNetTrainerSaveEvery10' not found in nnunetv2.training.nnUNetTrainer.
+Searching in external trainer paths from environment variable 'nnUNet_extTrainer'...
+Searching in: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+Searching for class nnUNetTrainerSaveEvery10 in folder /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer with current module None
+  Inspecting module: nnUNetTrainerSaveEvery10
+Found class nnUNetTrainerSaveEvery10 in nnUNetTrainerSaveEvery10
+Using trainer 'nnUNetTrainerSaveEvery10' from: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+  tr18_tilt30_laws 0000: on_trace=False reg=True full_frame c_true=-33.242 c_meas=None h_true=62.656 h_meas=None cj=-0.158 hj=-0.182 nearest visible crack 34.4 mm sideways from the foot point (> 15.0)
+  tr18_tilt30_laws 0001: on_trace=False reg=True full_frame c_true=-31.01 c_meas=None h_true=63.941 h_meas=None cj=0.187 hj=-0.057 nearest visible crack 32.3 mm sideways from the foot point (> 15.0)
+  tr18_tilt30_laws 0002: on_trace=False reg=True full_frame c_true=-23.197 c_meas=None h_true=67.576 h_meas=None cj=-0.458 hj=-0.817 nearest visible crack 24.6 mm sideways from the foot point (> 15.0)
+  tr18_tilt30_laws 0003: on_trace=False reg=True full_frame c_true=-13.045 c_meas=-14.343 h_true=73.415 h_meas=73.376 cj=0.064 hj=0.139 
+  tr18_tilt30_laws 0004: on_trace=False reg=True full_frame c_true=-3.46 c_meas=-5.338 h_true=79.467 h_meas=78.738 cj=0.274 hj=0.123 
+  tr18_tilt30_laws 0005: on_trace=False reg=False full_frame c_true=None c_meas=-4.483 h_true=None h_meas=80.181 cj=-0.376 hj=-1.3 
+  tr18_tilt30_laws 0006: on_trace=False reg=False full_frame c_true=None c_meas=-3.224 h_true=None h_meas=84.307 cj=1.343 hj=1.881 
+  tr18_tilt30_laws 0007: on_trace=False reg=False full_frame c_true=None c_meas=2.081 h_true=None h_meas=77.046 cj=-0.386 hj=-0.656 
+  tr18_tilt30_laws 0008: on_trace=False reg=False full_frame c_true=None c_meas=-5.011 h_true=None h_meas=59.215 cj=-1.533 hj=-1.981 
+  tr18_tilt30_laws 0009: on_trace=False reg=False full_frame c_true=None c_meas=-3.965 h_true=None h_meas=47.072 cj=0.57 hj=0.757 
+  tr18_tilt30_laws 0010: on_trace=False reg=False full_frame c_true=None c_meas=-6.595 h_true=None h_meas=40.602 cj=-1.547 hj=-1.968 
+  tr18_tilt30_laws 0011: on_trace=True  reg=False full_frame c_true=None c_meas=-5.902 h_true=None h_meas=40.556 cj=-1.367 hj=-1.949 
+  tr18_tilt30_laws 0012: on_trace=True  reg=False full_frame c_true=None c_meas=-2.944 h_true=None h_meas=42.917 cj=-0.93 hj=-0.417 
+  tr18_tilt30_laws 0013: on_trace=True  reg=False full_frame c_true=None c_meas=1.101 h_true=None h_meas=43.208 cj=-0.066 hj=-0.294 
+  tr18_tilt30_laws 0014: on_trace=True  reg=False full_frame c_true=None c_meas=6.455 h_true=None h_meas=47.097 cj=2.31 hj=3.4 
+  tr18_tilt30_laws 0015: on_trace=True  reg=True full_frame c_true=-0.03 c_meas=-0.055 h_true=44.94 h_meas=44.876 cj=2.109 hj=1.532 
+  tr18_tilt30_laws 0016: on_trace=True  reg=True full_frame c_true=-4.425 c_meas=-4.383 h_true=43.924 h_meas=43.89 cj=-1.135 hj=-0.253 
+  tr18_tilt30_laws 0017: on_trace=True  reg=True full_frame c_true=0.732 c_meas=1.87 h_true=45.875 h_meas=45.743 cj=2.034 hj=1.779 
+  tr18_tilt30_laws 0018: on_trace=True  reg=True full_frame c_true=-0.587 c_meas=-1.855 h_true=43.368 h_meas=43.418 cj=-1.482 hj=-1.387 
+  tr18_tilt30_laws 0019: on_trace=True  reg=True full_frame c_true=-1.468 c_meas=-2.208 h_true=43.397 h_meas=43.449 cj=-0.776 hj=-1.446 
+  tr18_tilt30_laws 0020: on_trace=True  reg=True full_frame c_true=-1.031 c_meas=-0.999 h_true=46.614 h_meas=46.939 cj=-0.107 hj=1.457 
+  tr18_tilt30_laws 0021: on_trace=True  reg=True full_frame c_true=-0.932 c_meas=0.471 h_true=45.643 h_meas=45.439 cj=-0.03 hj=0.365 
+  tr18_tilt30_laws 0022: on_trace=True  reg=True full_frame c_true=1.204 c_meas=1.42 h_true=45.464 h_meas=45.309 cj=0.967 hj=0.036 
+  tr18_tilt30_laws 0023: on_trace=True  reg=True full_frame c_true=0.559 c_meas=2.423 h_true=46.18 h_meas=46.47 cj=0.087 hj=0.463 
+  tr18_tilt30_laws 0024: on_trace=True  reg=True full_frame c_true=-2.032 c_meas=-2.694 h_true=44.388 h_meas=44.321 cj=-1.446 hj=-1.508 
+  tr18_tilt30_laws 0025: on_trace=True  reg=True roi_fallback c_true=0.039 c_meas=0.347 h_true=47.892 h_meas=47.922 cj=0.268 hj=1.186 
+  tr18_tilt30_laws 0026: on_trace=True  reg=True roi_fallback c_true=0.35 c_meas=-0.612 h_true=44.361 h_meas=44.32 cj=-1.209 hj=-1.709 
+  tr18_tilt30_laws 0027: on_trace=True  reg=True roi_fallback c_true=1.76 c_meas=1.296 h_true=45.593 h_meas=45.266 cj=-0.53 hj=-1.127 
+  tr18_tilt30_laws 0028: on_trace=True  reg=True roi_fallback c_true=0.965 c_meas=-0.181 h_true=46.486 h_meas=46.6 cj=-0.363 hj=-0.295 
+  tr18_tilt30_laws 0029: on_trace=False reg=True full_frame c_true=1.646 c_meas=3.438 h_true=52.281 h_meas=175.714 cj=0.632 hj=-0.452 
+  tr18_tilt30_laws 0030: on_trace=False reg=True roi_fallback c_true=0.991 c_meas=None h_true=70.047 h_meas=None cj=-0.525 hj=-0.151 no lifted crack in the frame
+  tr18_tilt30_laws 0031: on_trace=False reg=True roi_fallback c_true=0.669 c_meas=None h_true=84.001 h_meas=None cj=-0.697 hj=-0.385 no lifted crack in the frame
+-> /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/eval_all

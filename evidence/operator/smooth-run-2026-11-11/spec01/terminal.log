@@ -1,0 +1,31 @@
+smooth spec01: camera + crack model starting (log /home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/spec01_smooth.log)
+[  11.0 s] ready: camera + crack model up; waiting for the go at the fold
+run-trajectory: spec01_first.json at 1/2 speed. Base clamped? Area clear? Hand near the 24 V switch.
+gains override for this run: j2 kp 100 kd 4, j3 kp 80 kd 4
+pre-checks OK; path OK: trajectory spec01_first.json (2 points, purpose 'test', x2 slower): approach 8.9 s, trajectory 1.0 s; gripper stays >= 0.04 m above the base plane
+arm_guard pre-flight OK: 2984 command cycles x 7 motors accepted; keep-out margin >= 41 mm
+speed x1: planned peaks j1 0.11, j2 0.27, j3 0.24, j4 0.24, j5 0.01, j6 0.03, j7 0.00 rad/s; velocity aborts 1.00 (J1-J3) / 1.60 (J4-J7) rad/s; tracking abort 0.1 rad
+start: j1 +0.026, j2 +0.000, j3 +0.000, j4 +0.000, j5 +0.000, j6 +0.000, j7 +0.000
+ABORT -> controlled PARK back to this start pose, then all motors off. 24 V switch = e-stop: cutting it while raised DROPS the arm.
+confirmation: the operator's go, given in chat: 'operator ran run-trajectory.sh'
+mode: enable, move to zero over 3.0 s, HOLD; the demo starts when /home/boosterk1/rebot_setup/runs/DEMO_GO appears (the operator's second go), or everything is disabled after 300 s
+chain: after the first segment the arm HOLDS and plays /home/boosterk1/rebot_setup/runs/chain_spec01_20261111T210505Z/seg_NNN.json as they appear (each checked first); /home/boosterk1/rebot_setup/runs/chain_spec01_20261111T210505Z/finish or 120 s without one -> back to the fold
+all 7 motors ENABLED, holding the start pose; settling 1.0 s
+at zero, HOLDING; waiting for the operator's go
+
+>>> Holding at zero. Press Enter to run the trajectory, or type stop + Enter to switch off.
+second go received: ''; starting the demo
+>>> stop + Enter = park to the fold and switch off.  off + Enter = switch off NOW (support the arm: it drops).
+chain: segment 0 done; HOLDING, waiting for seg_001.json or finish
+[  30.8 s] search stop 1/6: looking  camera_m=[0.26, -0.15, 0.25]
+[  31.9 s] CRACK FOUND at stop 1: search stops here  length_mm=130, p=0.92, centre_m=[0.3187, -0.06, -0.0189], edge=False
+[  32.3 s] home: the arm returns to the fold and switches off  why=scan pose: gripper_link would go to z 0.039 m on the way to the scan pose (floor 0.04 m): raise --scan-view-m
+chain: finish: returning to the fold
+all motors DISABLED (confirmed): j1, j2, j3, j4, j5, j6, j7
+outcome: completed
+max |ref-pos| per joint: j1 0.009, j2 0.048, j3 0.021, j4 0.020, j5 0.005, j6 0.005, j7 0.001; max gap 12.7 ms; csv /home/boosterk1/rebot_setup/runs/traj_spec01_first_20261111T210517Z.csv
+summary: /home/boosterk1/rebot_setup/runs/traj_spec01_first_20261111T210517Z.json
+
+all motors DISABLED (confirmed): j1, j2, j3, j4, j5, j6, j7
+outcome: completed
+smooth spec01: arm run exit 0, smooth_run exit 3; record /home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/spec01_smooth/smooth_run.json

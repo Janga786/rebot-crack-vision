@@ -1,0 +1,137 @@
+{
+ "outcome": "completed",
+ "slow": 2.0,
+ "gravity_model": true,
+ "gains_override": {
+  "j2": [
+   100.0,
+   4.0
+  ],
+  "j3": [
+   80.0,
+   4.0
+  ]
+ },
+ "duration_s": 112.2,
+ "loop": {
+  "median_ms": 5.0,
+  "p99_ms": 17.9,
+  "max_ms": 28.5,
+  "gaps_over_25ms": 7,
+  "max_at": {
+   "t_s": 75.82,
+   "mode": "chain_hold",
+   "seg": -5
+  }
+ },
+ "j2_worst_mrad": 16.4,
+ "segments": [
+  {
+   "seg": -5,
+   "modes": [
+    "chain_hold"
+   ],
+   "seconds": 88.2,
+   "max_abs_err_mrad": {
+    "j1": 7.6,
+    "j2": 12.5,
+    "j3": 18.9,
+    "j4": 2.8
+   },
+   "holding_err_mrad": {
+    "j1": -4.2,
+    "j2": 5.5,
+    "j3": 13.6,
+    "j4": 0.5
+   }
+  },
+  {
+   "seg": -4,
+   "modes": [
+    "wait_go"
+   ],
+   "seconds": 1.8,
+   "max_abs_err_mrad": {
+    "j1": 0.0,
+    "j2": 2.9,
+    "j3": 21.6,
+    "j4": 7.8
+   },
+   "holding_err_mrad": {
+    "j1": 0.0,
+    "j2": 2.9,
+    "j3": 21.6,
+    "j4": 7.8
+   }
+  },
+  {
+   "seg": -3,
+   "modes": [
+    "to_zero"
+   ],
+   "seconds": 3.0,
+   "max_abs_err_mrad": {
+    "j1": 0.0,
+    "j2": 2.9,
+    "j3": 21.6,
+    "j4": 16.7
+   }
+  },
+  {
+   "seg": -1,
+   "modes": [
+    "settle"
+   ],
+   "seconds": 1.0,
+   "max_abs_err_mrad": {
+    "j1": 0.0,
+    "j2": 2.7,
+    "j3": 6.5,
+    "j4": 14.5
+   }
+  },
+  {
+   "seg": 0,
+   "modes": [
+    "path"
+   ],
+   "seconds": 105.4,
+   "max_abs_err_mrad": {
+    "j1": 10.7,
+    "j2": 16.4,
+    "j3": 23.8,
+    "j4": 16.1
+   }
+  },
+  {
+   "seg": 1,
+   "modes": [
+    "final_hold",
+    "path"
+   ],
+   "seconds": 98.1,
+   "max_abs_err_mrad": {
+    "j1": 10.7,
+    "j2": 8.4,
+    "j3": 23.8,
+    "j4": 7.4
+   },
+   "holding_err_mrad": {
+    "j1": 10.7,
+    "j2": 2.9,
+    "j3": 23.8,
+    "j4": 7.1
+   }
+  }
+ ],
+ "torque_peaks_nm": {
+  "j1": 1.47,
+  "j2": 6.52,
+  "j3": 10.3,
+  "j4": 2.55,
+  "j5": 0.25,
+  "j6": 0.2
+ },
+ "flags": [],
+ "csv": "/home/boosterk1/rebot_setup/runs/traj_tr18_tilt30_first_20261118T215732Z.csv"
+}

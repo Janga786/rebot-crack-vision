@@ -1,0 +1,21 @@
+{
+ "file": "/home/boosterk1/rebot_setup/runs/chain_tr18_tilt30_laws_20261118T215955Z/seg_004.json",
+ "problems": [],
+ "sha256": "dad7086dcbcd4c04da0224eb69ce3c670830e95e4356175291ab6cf9a9a15b14",
+ "n_points": 254,
+ "purpose": "crack_task",
+ "join_rad": 0.0,
+ "guard": {
+  "n_ticks": 5254,
+  "min_keepout_m": 0.024538905881459808,
+  "warnings": [],
+  "return_min_keepout_m": 0.04074105378771008
+ },
+ "duration_s": 25.266,
+ "kinds": [
+  [
+   "trajectory",
+   25.266
+  ]
+ ]
+}

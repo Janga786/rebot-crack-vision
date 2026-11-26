@@ -1,0 +1,441 @@
+{
+  "script": "demo_move.py",
+  "version": "2026-11-18.3",
+  "choreo": "trajectory",
+  "slow": 2.0,
+  "speed": 1.0,
+  "trajectory": {
+    "schema": "crackvision.joint_trajectory/1",
+    "created_utc": "2026-10-22T22:51:40Z",
+    "producer": "tools/make_box_trajectory.py:box",
+    "purpose": "test",
+    "planning_frame": "base_link",
+    "joint_names": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6"
+    ],
+    "notes": "gripper tip draws a box (side 0.15 m) in the plane x=0.3 m, centred y=0.0 z=0.5 m; DLS IK on the repo URDF, J5/J6 = 0; 3.0 s per edge, min-jerk",
+    "limits_file": {
+      "path": "config/robot/b601_dm_limits.yaml",
+      "sha256": null
+    },
+    "end_effector_config_sha256": null,
+    "scene_config_sha256": null,
+    "source": {
+      "paths3d": null
+    },
+    "path": "/home/boosterk1/rebot_setup/trajectories/box.json",
+    "sha256": "db395be3e69d17320bdfdbbe404ed05c12d990ffdf1e55c60ae06238fcb9fd2c",
+    "n_points": 121
+  },
+  "plan_cap": {
+    "4340P": 0.6,
+    "4310": 1.2
+  },
+  "vel_abort": {
+    "4340P": 1.0,
+    "4310": 1.6
+  },
+  "operator_go": "operator ran run-trajectory.sh",
+  "gains": {
+    "j1": [
+      100.0,
+      4.0
+    ],
+    "j2": [
+      100.0,
+      4.0
+    ],
+    "j3": [
+      80.0,
+      4.0
+    ],
+    "j4": [
+      40.0,
+      1.0
+    ],
+    "j5": [
+      40.0,
+      1.0
+    ],
+    "j6": [
+      40.0,
+      1.0
+    ],
+    "j7": [
+      40.0,
+      0.5
+    ]
+  },
+  "gains_override": {
+    "j2": [
+      100.0,
+      4.0
+    ],
+    "j3": [
+      80.0,
+      4.0
+    ]
+  },
+  "ff_bias": {},
+  "gravity_scale": {
+    "j1": 1.0,
+    "j2": 1.0,
+    "j3": 1.0,
+    "j4": 1.0,
+    "j5": 1.0,
+    "j6": 1.0,
+    "j7": 0.0
+  },
+  "gravity_model": {
+    "file": "/home/boosterk1/Projects/rebot_crack_vision/config/robot/gravity_model.yaml",
+    "sha256": "d75f6c9e5f963cfb39b59dff20e872fe0897563e1e3697ad3e945e7eb49bddf1",
+    "urdf_sha256": "f808f6f0d33274b226c7e59db6d27d1498feb7e0955a94fe30f3f215a7425fa6",
+    "scale": {
+      "j2": 1.0,
+      "j3": 1.0,
+      "j4": 1.0,
+      "j5": 1.0,
+      "j6": 1.0
+    },
+    "created_utc": "2026-11-11T21:35:46Z",
+    "extrapolated": true,
+    "bodies": [
+      [
+        "link3",
+        [
+          -0.00903,
+          -0.09539,
+          0.0
+        ],
+        0.3158
+      ],
+      [
+        "link4",
+        [
+          0.01522,
+          0.002,
+          0.0
+        ],
+        0.4093
+      ],
+      [
+        "link5",
+        [
+          -0.02522,
+          -0.01348,
+          0.0018
+        ],
+        0.455
+      ],
+      [
+        "link6",
+        [
+          -0.00314,
+          0.0015,
+          -0.02662
+        ],
+        0.4311
+      ],
+      [
+        "gripper_link",
+        [
+          -0.04631,
+          0.00261,
+          0.00546
+        ],
+        0.2478
+      ],
+      [
+        "gripper_link",
+        [
+          -0.0887,
+          0.0,
+          -0.0627
+        ],
+        0.1
+      ]
+    ],
+    "ff_limit_margin_nm": 0.05
+  },
+  "friction": {
+    "j1": 1.0,
+    "j2": 1.0,
+    "j3": 2.0,
+    "j4": 0.5,
+    "j5": 0.3,
+    "j6": 0.1,
+    "j7": 0.0
+  },
+  "friction_override": {},
+  "friction_model": {
+    "file": "/home/boosterk1/Projects/rebot_crack_vision/config/robot/friction_model.yaml",
+    "sha256": "7ac47a76ce5e05f5c9961adde4f58e7721b7b9a644fe4d016dcdf752e66314b6",
+    "joints": {
+      "j1": {
+        "f0_nm": 0.941,
+        "mu": 0.0,
+        "eta": 0.9,
+        "z0_rad": 0.0015
+      },
+      "j2": {
+        "f0_nm": 0.424,
+        "mu": 0.274,
+        "eta": 0.9,
+        "z0_rad": 0.0015
+      },
+      "j3": {
+        "f0_nm": 1.771,
+        "mu": 0.0,
+        "eta": 0.9,
+        "z0_rad": 0.0015
+      },
+      "j4": {
+        "f0_nm": 0.056,
+        "mu": 0.0,
+        "eta": 0.9,
+        "z0_rad": 0.0015
+      },
+      "j5": {
+        "f0_nm": 0.089,
+        "mu": 0.0,
+        "eta": 0.9,
+        "z0_rad": 0.0015
+      },
+      "j6": {
+        "f0_nm": 0.093,
+        "mu": 0.0,
+        "eta": 0.9,
+        "z0_rad": 0.0015
+      }
+    },
+    "max_abs_nm": {
+      "j2": 0.7121593476306999,
+      "j3": 1.5938999999999999,
+      "j4": 0.05039999999999999,
+      "j5": 0.08009999999622788,
+      "j6": 0.009994132918028633,
+      "j1": 0.8469
+    },
+    "u_at_end": {
+      "j1": 0.9999999999999998,
+      "j2": 1.0,
+      "j3": 1.0,
+      "j4": -0.9999999999999991,
+      "j5": -0.9999999999529073,
+      "j6": -0.11940421646390242
+    },
+    "reanchors": 5,
+    "hold_fade_s": 1.0
+  },
+  "observer": null,
+  "simulated": false,
+  "start": {
+    "j1": -0.050545692443847656,
+    "j2": -0.00209808349609375,
+    "j3": -0.01468658447265625,
+    "j4": 0.02269744873046875,
+    "j5": 0.035668373107910156,
+    "j6": 0.00019073486328125,
+    "j7": -0.00095367431640625
+  },
+  "j1_offset": 0.00591278076171875,
+  "path_kinds": [
+    [
+      "approach",
+      6.044
+    ],
+    [
+      "trajectory",
+      24.0
+    ],
+    [
+      "return",
+      5.9928
+    ]
+  ],
+  "guard_preflight": {
+    "problems": [],
+    "warnings": [],
+    "offsets": {
+      "j1": 0.0,
+      "j2": 0.0,
+      "j3": 0.0,
+      "j4": 0.0,
+      "j5": 0.0,
+      "j6": 0.0,
+      "j7": 0.0
+    },
+    "n_ticks": 8209,
+    "min_keepout_m": 0.04074105378771006,
+    "gravity_margin_nm": {
+      "j1": 10.0,
+      "j2": 8.718,
+      "j3": 2.018,
+      "j4": 0.517,
+      "j5": 2.48,
+      "j6": 2.487,
+      "j7": 2.5
+    },
+    "worst_case_total_margin_nm": {
+      "j1": 9.153,
+      "j2": 8.021,
+      "j3": 0.424,
+      "j4": 0.467,
+      "j5": 2.4,
+      "j6": 2.403,
+      "j7": 2.5
+    }
+  },
+  "planned_peak_rad_s": {
+    "j1": 0.15620830589969423,
+    "j2": 0.2186965564286726,
+    "j3": 0.26999998990332336,
+    "j4": 0.06188564433341115,
+    "j5": 0.0,
+    "j6": 0.0,
+    "j7": 0.0
+  },
+  "chain": [],
+  "second_go": "Enter (run-trajectory.sh)",
+  "outcome": "completed",
+  "trigger": null,
+  "stats": {
+    "n_cmd": 8520,
+    "max_err": {
+      "j1": 0.004505734490917596,
+      "j2": 0.007605635514554843,
+      "j3": 0.022583868613858304,
+      "j4": 0.016593783833707243,
+      "j5": 0.004756838157817599,
+      "j6": 0.00057220458984375,
+      "j7": 0.00095367431640625
+    },
+    "max_gap_s": 0.014992039185017347,
+    "parked": false,
+    "wait_logged": true
+  },
+  "csv": "/home/boosterk1/rebot_setup/runs/traj_box_20261118T213405Z.csv",
+  "all_disabled_confirmed": true,
+  "aux_csv": "/home/boosterk1/rebot_setup/runs/traj_box_20261118T213405Z.aux.csv",
+  "temperatures_c": {
+    "j1": {
+      "t_mos": {
+        "start": 26.0,
+        "max": 26.0,
+        "end": 26.0
+      },
+      "t_rotor": {
+        "start": 24.0,
+        "max": 24.0,
+        "end": 24.0
+      }
+    },
+    "j2": {
+      "t_mos": {
+        "start": 26.0,
+        "max": 26.0,
+        "end": 26.0
+      },
+      "t_rotor": {
+        "start": 23.0,
+        "max": 24.0,
+        "end": 24.0
+      }
+    },
+    "j3": {
+      "t_mos": {
+        "start": 26.0,
+        "max": 26.0,
+        "end": 26.0
+      },
+      "t_rotor": {
+        "start": 24.0,
+        "max": 30.0,
+        "end": 29.0
+      }
+    },
+    "j4": {
+      "t_mos": {
+        "start": 28.0,
+        "max": 28.0,
+        "end": 28.0
+      },
+      "t_rotor": {
+        "start": 25.0,
+        "max": 30.0,
+        "end": 30.0
+      }
+    },
+    "j5": {
+      "t_mos": {
+        "start": 27.0,
+        "max": 27.0,
+        "end": 27.0
+      },
+      "t_rotor": {
+        "start": 24.0,
+        "max": 24.0,
+        "end": 24.0
+      }
+    },
+    "j6": {
+      "t_mos": {
+        "start": 26.0,
+        "max": 26.0,
+        "end": 26.0
+      },
+      "t_rotor": {
+        "start": 24.0,
+        "max": 24.0,
+        "end": 24.0
+      }
+    },
+    "j7": {
+      "t_mos": {
+        "start": 27.0,
+        "max": 27.0,
+        "end": 27.0
+      },
+      "t_rotor": {
+        "start": 24.0,
+        "max": 24.0,
+        "end": 24.0
+      }
+    }
+  },
+  "law_updates": 8520,
+  "law_failure": null,
+  "guard": {
+    "simulated": false,
+    "config_sha256": "38b8c501c779d345b8683227d5f3e4399500b16adbbe8372178ee58abf4436ae",
+    "latched_at_end": "",
+    "events": [
+      {
+        "t_wall": 1795037645.7546015,
+        "kind": "bus",
+        "msg": "opened /dev/ttyACM0",
+        "pid": 1033203
+      },
+      {
+        "t_wall": 1795037654.9922657,
+        "kind": "startup",
+        "msg": "startup check passed",
+        "pid": 1033203,
+        "readings": {
+          "j1": -0.050545692443847656,
+          "j2": -0.00209808349609375,
+          "j3": -0.01468658447265625,
+          "j4": 0.02269744873046875,
+          "j5": 0.035668373107910156,
+          "j6": 0.00019073486328125,
+          "j7": -0.00095367431640625
+        }
+      }
+    ]
+  }
+}

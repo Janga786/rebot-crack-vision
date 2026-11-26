@@ -1,0 +1,931 @@
+{
+ "schema": "crackvision.depth_benchmark/1",
+ "label": "saved real frames",
+ "cell_mm": 0.25,
+ "real": [
+  {
+   "run": "scan_print02/run_001",
+   "frames": 1,
+   "resolution": "848x480",
+   "cell_mm": 1.15,
+   "plane_snap": {
+    "tilt_deg": 0.119,
+    "offset_mm": -0.0907,
+    "rms_mm": 0.5368,
+    "points": 43732
+   },
+   "off_surface_points_dropped": 216546,
+   "camera_height_m": 0.2426,
+   "reproj_px_rms": 0.881,
+   "cells_with_data_fraction": 0.8836,
+   "surface_rmse_mm": 0.6229,
+   "surface_bias_mm": -0.0005,
+   "depth_noise_mm": 0.2811,
+   "groove_threshold_mm": 1.476,
+   "main": {
+    "length_mm": 158.5,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.064,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.2013,
+    "detected_length_fraction": 0.0,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.204,
+      "depth_ratio_median": 0.029,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.255,
+      "depth_ratio_median": 0.068,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "3-99 mm": {
+      "share_of_length": 0.541,
+      "depth_ratio_median": 0.068,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     }
+    }
+   },
+   "branch_1": {
+    "length_mm": 30.0,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.074,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.0,
+    "detected_length_fraction": 0.0,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.705,
+      "depth_ratio_median": 0.071,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.295,
+      "depth_ratio_median": 0.077,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     }
+    }
+   },
+   "false_groove_area_mm2": 68.77,
+   "detected_components": 5
+  },
+  {
+   "run": "scan_spec02/run_001",
+   "frames": 1,
+   "resolution": "848x480",
+   "cell_mm": 0.65,
+   "plane_snap": {
+    "tilt_deg": 0.0698,
+    "offset_mm": 0.0244,
+    "rms_mm": 0.1859,
+    "points": 56372
+   },
+   "off_surface_points_dropped": 176398,
+   "camera_height_m": 0.1352,
+   "reproj_px_rms": 1.029,
+   "cells_with_data_fraction": 0.7662,
+   "surface_rmse_mm": 0.2192,
+   "surface_bias_mm": 0.0005,
+   "depth_noise_mm": 0.1673,
+   "groove_threshold_mm": 1.0,
+   "main": {
+    "length_mm": 158.5,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.106,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.3522,
+    "detected_length_fraction": 0.2484,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.204,
+      "depth_ratio_median": 0.109,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.255,
+      "depth_ratio_median": 0.125,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.1605
+     },
+     "3-99 mm": {
+      "share_of_length": 0.541,
+      "depth_ratio_median": 0.088,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.3837
+     }
+    }
+   },
+   "branch_1": {
+    "length_mm": 30.0,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.066,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.1803,
+    "detected_length_fraction": 0.1803,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.705,
+      "depth_ratio_median": 0.055,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.295,
+      "depth_ratio_median": 0.138,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.6111
+     }
+    }
+   },
+   "false_groove_area_mm2": 4.23,
+   "detected_components": 4
+  },
+  {
+   "run": "scan_spec03/run_001",
+   "frames": 1,
+   "resolution": "848x480",
+   "cell_mm": 0.9,
+   "plane_snap": {
+    "tilt_deg": 0.0929,
+    "offset_mm": -0.0299,
+    "rms_mm": 0.2798,
+    "points": 55229
+   },
+   "off_surface_points_dropped": 206175,
+   "camera_height_m": 0.1864,
+   "reproj_px_rms": 0.913,
+   "cells_with_data_fraction": 0.8514,
+   "surface_rmse_mm": 0.2906,
+   "surface_bias_mm": 0.0136,
+   "depth_noise_mm": 0.2118,
+   "groove_threshold_mm": 1.113,
+   "main": {
+    "length_mm": 158.5,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.104,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.4245,
+    "detected_length_fraction": 0.2264,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.204,
+      "depth_ratio_median": 0.051,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.255,
+      "depth_ratio_median": 0.105,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "3-99 mm": {
+      "share_of_length": 0.541,
+      "depth_ratio_median": 0.122,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.4186
+     }
+    }
+   },
+   "branch_1": {
+    "length_mm": 30.0,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.108,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.2295,
+    "detected_length_fraction": 0.0,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.705,
+      "depth_ratio_median": 0.067,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.295,
+      "depth_ratio_median": 0.147,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     }
+    }
+   },
+   "false_groove_area_mm2": 26.73,
+   "detected_components": 10
+  },
+  {
+   "run": "scan_spec04/run_001",
+   "frames": 1,
+   "resolution": "848x480",
+   "cell_mm": 0.9,
+   "plane_snap": {
+    "tilt_deg": 0.1494,
+    "offset_mm": -0.001,
+    "rms_mm": 0.2897,
+    "points": 54977
+   },
+   "off_surface_points_dropped": 205148,
+   "camera_height_m": 0.186,
+   "reproj_px_rms": 1.011,
+   "cells_with_data_fraction": 0.8577,
+   "surface_rmse_mm": 0.3165,
+   "surface_bias_mm": 0.0132,
+   "depth_noise_mm": 0.2163,
+   "groove_threshold_mm": 1.131,
+   "main": {
+    "length_mm": 158.5,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.102,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.4245,
+    "detected_length_fraction": 0.1667,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.204,
+      "depth_ratio_median": 0.061,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.255,
+      "depth_ratio_median": 0.118,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "3-99 mm": {
+      "share_of_length": 0.541,
+      "depth_ratio_median": 0.113,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.3081
+     }
+    }
+   },
+   "branch_1": {
+    "length_mm": 30.0,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.044,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.0492,
+    "detected_length_fraction": 0.0,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.705,
+      "depth_ratio_median": 0.012,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.295,
+      "depth_ratio_median": 0.093,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     }
+    }
+   },
+   "false_groove_area_mm2": 79.38,
+   "detected_components": 5
+  },
+  {
+   "run": "stop_spec01_0/run_001",
+   "frames": 1,
+   "resolution": "848x480",
+   "cell_mm": 1.1,
+   "plane_snap": {
+    "tilt_deg": 0.0353,
+    "offset_mm": -0.0273,
+    "rms_mm": 0.5633,
+    "points": 44548
+   },
+   "off_surface_points_dropped": 137698,
+   "camera_height_m": 0.2355,
+   "reproj_px_rms": 0.801,
+   "cells_with_data_fraction": 0.845,
+   "surface_rmse_mm": 0.8055,
+   "surface_bias_mm": -0.0281,
+   "depth_noise_mm": 0.3308,
+   "groove_threshold_mm": 1.721,
+   "main": {
+    "length_mm": 158.5,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.064,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.1604,
+    "detected_length_fraction": 0.0,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.204,
+      "depth_ratio_median": 0.049,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.255,
+      "depth_ratio_median": 0.038,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "3-99 mm": {
+      "share_of_length": 0.541,
+      "depth_ratio_median": 0.068,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     }
+    }
+   },
+   "branch_1": {
+    "length_mm": 30.0,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.068,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.0,
+    "detected_length_fraction": 0.0,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.705,
+      "depth_ratio_median": 0.07,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.295,
+      "depth_ratio_median": 0.02,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     }
+    }
+   },
+   "false_groove_area_mm2": 179.08,
+   "detected_components": 2
+  },
+  {
+   "run": "stop_spec02_0/run_001",
+   "frames": 1,
+   "resolution": "848x480",
+   "cell_mm": 1.1,
+   "plane_snap": {
+    "tilt_deg": 0.0572,
+    "offset_mm": -0.0424,
+    "rms_mm": 0.5468,
+    "points": 44852
+   },
+   "off_surface_points_dropped": 148286,
+   "camera_height_m": 0.2348,
+   "reproj_px_rms": 0.95,
+   "cells_with_data_fraction": 0.8431,
+   "surface_rmse_mm": 0.8625,
+   "surface_bias_mm": -0.0376,
+   "depth_noise_mm": 0.3159,
+   "groove_threshold_mm": 1.648,
+   "main": {
+    "length_mm": 158.5,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.049,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.1855,
+    "detected_length_fraction": 0.0,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.204,
+      "depth_ratio_median": 0.049,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.255,
+      "depth_ratio_median": 0.048,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "3-99 mm": {
+      "share_of_length": 0.541,
+      "depth_ratio_median": 0.049,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     }
+    }
+   },
+   "branch_1": {
+    "length_mm": 30.0,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.103,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.0,
+    "detected_length_fraction": 0.0,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.705,
+      "depth_ratio_median": 0.12,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.295,
+      "depth_ratio_median": 0.005,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     }
+    }
+   },
+   "false_groove_area_mm2": 199.65,
+   "detected_components": 1
+  },
+  {
+   "run": "stop_spec03_0/run_001",
+   "frames": 1,
+   "resolution": "848x480",
+   "cell_mm": 1.1,
+   "plane_snap": {
+    "tilt_deg": 0.0879,
+    "offset_mm": -0.0127,
+    "rms_mm": 0.5892,
+    "points": 41471
+   },
+   "off_surface_points_dropped": 180333,
+   "camera_height_m": 0.2357,
+   "reproj_px_rms": 0.78,
+   "cells_with_data_fraction": 0.8363,
+   "surface_rmse_mm": 0.6871,
+   "surface_bias_mm": -0.03,
+   "depth_noise_mm": 0.3462,
+   "groove_threshold_mm": 1.815,
+   "main": {
+    "length_mm": 158.5,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.047,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.1164,
+    "detected_length_fraction": 0.0,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.204,
+      "depth_ratio_median": 0.096,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.255,
+      "depth_ratio_median": 0.052,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "3-99 mm": {
+      "share_of_length": 0.541,
+      "depth_ratio_median": 0.04,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     }
+    }
+   },
+   "branch_1": {
+    "length_mm": 30.0,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.073,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.0,
+    "detected_length_fraction": 0.0,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.705,
+      "depth_ratio_median": 0.077,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.295,
+      "depth_ratio_median": 0.047,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     }
+    }
+   },
+   "false_groove_area_mm2": 30.25,
+   "detected_components": 6
+  },
+  {
+   "run": "stop_spec03_1/run_001",
+   "frames": 1,
+   "resolution": "848x480",
+   "cell_mm": 1.1,
+   "plane_snap": {
+    "tilt_deg": 0.0595,
+    "offset_mm": -0.0523,
+    "rms_mm": 0.458,
+    "points": 49892
+   },
+   "off_surface_points_dropped": 214038,
+   "camera_height_m": 0.2348,
+   "reproj_px_rms": 1.083,
+   "cells_with_data_fraction": 0.9042,
+   "surface_rmse_mm": 0.5105,
+   "surface_bias_mm": -0.005,
+   "depth_noise_mm": 0.2534,
+   "groove_threshold_mm": 1.329,
+   "main": {
+    "length_mm": 158.5,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.063,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.2516,
+    "detected_length_fraction": 0.1384,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.204,
+      "depth_ratio_median": 0.113,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.255,
+      "depth_ratio_median": 0.049,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "3-99 mm": {
+      "share_of_length": 0.541,
+      "depth_ratio_median": 0.062,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.2558
+     }
+    }
+   },
+   "branch_1": {
+    "length_mm": 30.0,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.067,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.0,
+    "detected_length_fraction": 0.0,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.705,
+      "depth_ratio_median": 0.07,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.295,
+      "depth_ratio_median": 0.039,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     }
+    }
+   },
+   "false_groove_area_mm2": 26.62,
+   "detected_components": 3
+  },
+  {
+   "run": "stop_spec03_2/run_001",
+   "frames": 1,
+   "resolution": "848x480",
+   "cell_mm": 1.1,
+   "plane_snap": {
+    "tilt_deg": 0.1003,
+    "offset_mm": -0.0218,
+    "rms_mm": 0.4421,
+    "points": 42105
+   },
+   "off_surface_points_dropped": 247692,
+   "camera_height_m": 0.2373,
+   "reproj_px_rms": 1.226,
+   "cells_with_data_fraction": 0.9047,
+   "surface_rmse_mm": 0.7795,
+   "surface_bias_mm": -0.0519,
+   "depth_noise_mm": 0.2434,
+   "groove_threshold_mm": 1.279,
+   "main": {
+    "length_mm": 158.5,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.068,
+    "depth_recovered_70pct": 0.0126,
+    "groove_confirmed_1mm": 0.3176,
+    "detected_length_fraction": 0.2044,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.204,
+      "depth_ratio_median": 0.06,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.255,
+      "depth_ratio_median": 0.063,
+      "depth_recovered_70pct": 0.0494,
+      "detected_length_fraction": 0.0741
+     },
+     "3-99 mm": {
+      "share_of_length": 0.541,
+      "depth_ratio_median": 0.11,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.343
+     }
+    }
+   },
+   "branch_1": {
+    "length_mm": 30.0,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.022,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.0,
+    "detected_length_fraction": 0.0,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.705,
+      "depth_ratio_median": 0.039,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.295,
+      "depth_ratio_median": 0.014,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     }
+    }
+   },
+   "false_groove_area_mm2": 134.31,
+   "detected_components": 6
+  },
+  {
+   "run": "stop_spec04_0/run_001",
+   "frames": 1,
+   "resolution": "848x480",
+   "cell_mm": 1.1,
+   "plane_snap": {
+    "tilt_deg": 0.0807,
+    "offset_mm": -0.0043,
+    "rms_mm": 0.596,
+    "points": 41531
+   },
+   "off_surface_points_dropped": 177866,
+   "camera_height_m": 0.2354,
+   "reproj_px_rms": 0.788,
+   "cells_with_data_fraction": 0.839,
+   "surface_rmse_mm": 0.6573,
+   "surface_bias_mm": -0.0165,
+   "depth_noise_mm": 0.3385,
+   "groove_threshold_mm": 1.767,
+   "main": {
+    "length_mm": 158.5,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.054,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.1226,
+    "detected_length_fraction": 0.0849,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.204,
+      "depth_ratio_median": 0.07,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.255,
+      "depth_ratio_median": 0.071,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "3-99 mm": {
+      "share_of_length": 0.541,
+      "depth_ratio_median": 0.045,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.157
+     }
+    }
+   },
+   "branch_1": {
+    "length_mm": 30.0,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.069,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.0,
+    "detected_length_fraction": 0.0,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.705,
+      "depth_ratio_median": 0.068,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.295,
+      "depth_ratio_median": 0.086,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     }
+    }
+   },
+   "false_groove_area_mm2": 42.35,
+   "detected_components": 5
+  },
+  {
+   "run": "stop_spec04_1/run_001",
+   "frames": 1,
+   "resolution": "848x480",
+   "cell_mm": 1.1,
+   "plane_snap": {
+    "tilt_deg": 0.0837,
+    "offset_mm": -0.0474,
+    "rms_mm": 0.4529,
+    "points": 50542
+   },
+   "off_surface_points_dropped": 215000,
+   "camera_height_m": 0.2345,
+   "reproj_px_rms": 1.077,
+   "cells_with_data_fraction": 0.9138,
+   "surface_rmse_mm": 0.4936,
+   "surface_bias_mm": 0.0121,
+   "depth_noise_mm": 0.2551,
+   "groove_threshold_mm": 1.336,
+   "main": {
+    "length_mm": 158.5,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.062,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.3113,
+    "detected_length_fraction": 0.1195,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.204,
+      "depth_ratio_median": 0.028,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.255,
+      "depth_ratio_median": 0.043,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "3-99 mm": {
+      "share_of_length": 0.541,
+      "depth_ratio_median": 0.102,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.2209
+     }
+    }
+   },
+   "branch_1": {
+    "length_mm": 30.0,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.041,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.0,
+    "detected_length_fraction": 0.0,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.705,
+      "depth_ratio_median": 0.026,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.295,
+      "depth_ratio_median": 0.059,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     }
+    }
+   },
+   "false_groove_area_mm2": 45.98,
+   "detected_components": 6
+  },
+  {
+   "run": "stop_spec04_2/run_001",
+   "frames": 1,
+   "resolution": "848x480",
+   "cell_mm": 1.1,
+   "plane_snap": {
+    "tilt_deg": 0.2416,
+    "offset_mm": -0.0665,
+    "rms_mm": 0.5307,
+    "points": 43402
+   },
+   "off_surface_points_dropped": 249142,
+   "camera_height_m": 0.2376,
+   "reproj_px_rms": 1.227,
+   "cells_with_data_fraction": 0.9013,
+   "surface_rmse_mm": 0.8713,
+   "surface_bias_mm": -0.053,
+   "depth_noise_mm": 0.2566,
+   "groove_threshold_mm": 1.34,
+   "main": {
+    "length_mm": 158.5,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.076,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.3648,
+    "detected_length_fraction": 0.3019,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.204,
+      "depth_ratio_median": 0.062,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.255,
+      "depth_ratio_median": 0.06,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0741
+     },
+     "3-99 mm": {
+      "share_of_length": 0.541,
+      "depth_ratio_median": 0.128,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.5233
+     }
+    }
+   },
+   "branch_1": {
+    "length_mm": 30.0,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.04,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.0,
+    "detected_length_fraction": 0.0,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.705,
+      "depth_ratio_median": 0.037,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.295,
+      "depth_ratio_median": 0.04,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     }
+    }
+   },
+   "false_groove_area_mm2": 158.51,
+   "detected_components": 8
+  },
+  {
+   "run": "all 12 registered runs fused",
+   "cells_with_data_fraction": 0.9417,
+   "surface_rmse_mm": 0.3653,
+   "surface_bias_mm": -0.0236,
+   "depth_noise_mm": 0.2715,
+   "groove_threshold_mm": 1.701,
+   "main": {
+    "length_mm": 158.5,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.159,
+    "depth_recovered_70pct": 0.0283,
+    "groove_confirmed_1mm": 0.6447,
+    "detected_length_fraction": 0.2013,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.204,
+      "depth_ratio_median": 0.151,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.255,
+      "depth_ratio_median": 0.137,
+      "depth_recovered_70pct": 0.0494,
+      "detected_length_fraction": 0.1235
+     },
+     "3-99 mm": {
+      "share_of_length": 0.541,
+      "depth_ratio_median": 0.176,
+      "depth_recovered_70pct": 0.0291,
+      "detected_length_fraction": 0.314
+     }
+    }
+   },
+   "branch_1": {
+    "length_mm": 30.0,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.132,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.1967,
+    "detected_length_fraction": 0.0,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.705,
+      "depth_ratio_median": 0.116,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.295,
+      "depth_ratio_median": 0.139,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     }
+    }
+   },
+   "false_groove_area_mm2": 438.92,
+   "detected_components": 6
+  }
+ ]
+}

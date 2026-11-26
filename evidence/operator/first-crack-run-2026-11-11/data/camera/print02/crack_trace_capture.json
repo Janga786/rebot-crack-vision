@@ -1,0 +1,50 @@
+{
+  "case_id": "print02",
+  "state": {
+    "schema": "rebot.arm_state/1",
+    "script_version": "2026-10-29.4",
+    "wall_time_ns": 1794427799037653013,
+    "simulated": false,
+    "t_s": 18.2636,
+    "mode": "path",
+    "seg": 1,
+    "segment_kind": "trajectory",
+    "joint_names": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6"
+    ],
+    "positions_rad": [
+      -0.059892,
+      -1.427672,
+      -1.229687,
+      1.153391,
+      0.006676,
+      0.026512
+    ],
+    "ref_rad": [
+      -0.067601,
+      -1.395924,
+      -1.240685,
+      1.153738,
+      0.007374,
+      0.027557
+    ],
+    "velocity_rad_s": [
+      -0.00244,
+      -0.00244,
+      -0.00244,
+      -0.00733,
+      -0.00733,
+      -0.00733
+    ],
+    "gripper_rad": -0.00134
+  },
+  "capture_stamp_ns": 1794427799037869437,
+  "source_kind": "d405_live",
+  "source_ref": "<D405-serial-redacted>",
+  "image": "data/camera/print02/input/print02.png"
+}

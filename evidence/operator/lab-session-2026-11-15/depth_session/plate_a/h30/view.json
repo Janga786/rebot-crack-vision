@@ -1,0 +1,201 @@
+{
+ "name": "h30",
+ "height_m": 0.3,
+ "planned_camera_m": [
+  0.25,
+  0.0,
+  0.315
+ ],
+ "burst": {
+  "frames": 30,
+  "dir": "burst",
+  "usb": "3.2",
+  "exposure_us_median": 31979.0,
+  "median_grey": 42.0,
+  "sensor_options": {
+   "enable_auto_exposure": 1.0,
+   "exposure": 33000.0,
+   "gain": 16.0,
+   "visual_preset": 0.0,
+   "depth_units": 9.999999747378752e-05,
+   "hdr_enabled": 0.0,
+   "auto_exposure_limit": 165000.0,
+   "auto_gain_limit": 248.0,
+   "ae_roi": [
+    106,
+    60,
+    742,
+    420
+   ]
+  },
+  "ae_roi": null
+ },
+ "stereo": {
+  "dir": "stereo",
+  "sets": [
+   {
+    "name": "auto",
+    "exposure_us": 31979.0,
+    "left_median_grey": 24.0,
+    "left_saturated_fraction": 0.0
+   },
+   {
+    "name": "exp_x4",
+    "exposure_us": 127916.0,
+    "left_median_grey": 36.0,
+    "left_saturated_fraction": 0.0
+   },
+   {
+    "name": "exp_x8",
+    "exposure_us": 165000.0,
+    "left_median_grey": 41.0,
+    "left_saturated_fraction": 0.0
+   }
+  ],
+  "options_restored": {
+   "exposure": 33000.0,
+   "enable_auto_exposure": 1.0
+  },
+  "options_after": {
+   "enable_auto_exposure": 1.0,
+   "exposure": 33000.0,
+   "gain": 16.0,
+   "depth_units": 9.999999747378752e-05,
+   "visual_preset": 0.0,
+   "hdr_enabled": 0.0
+  },
+  "restore_errors": {}
+ },
+ "q_measured_rad": [
+  -0.03052,
+  -0.86271,
+  -0.90467,
+  1.08129,
+  0.01087,
+  -0.00668
+ ],
+ "q_spread_mrad": 0.0,
+ "q_minus_planned_mrad": [
+  7.0,
+  0.7,
+  13.7,
+  2.5,
+  -0.4,
+  -3.3
+ ],
+ "camera_measured_m": [
+  0.2492,
+  0.0021,
+  0.3092
+ ],
+ "plate": {
+  "registered": true,
+  "registration": {
+   "method": "outline+fiducials",
+   "reproj_px_rms": 0.845,
+   "reproj_px_max": 1.02,
+   "pnp_reproj_px_rms": 0.538,
+   "plane_rms_mm": 0.459,
+   "plane_inliers": 19620,
+   "pnp_vs_plane_normal_deg": 1.34,
+   "candidates": 4,
+   "parallax_shift_mm": 0.196,
+   "hidden_fiducials": [],
+   "fiducials_rc": [
+    [
+     229.51,
+     361.51
+    ],
+    [
+     236.41,
+     562.94
+    ],
+    [
+     108.5,
+     554.55
+    ],
+    [
+     105.0,
+     365.1
+    ]
+   ],
+   "R": [
+    [
+     0.99882,
+     0.029578,
+     -0.038523
+    ],
+    [
+     0.030984,
+     -0.998856,
+     0.03642
+    ],
+    [
+     -0.037401,
+     -0.037571,
+     -0.998594
+    ]
+   ],
+   "t_m": [
+    -0.04683,
+    -0.004436,
+    0.291622
+   ],
+   "warnings": []
+  },
+  "centre_m": [
+   0.29692,
+   -0.02749,
+   0.02153
+  ],
+  "top_z_m": 0.02153,
+  "tilt_deg": 2.549,
+  "yaw_long_side_deg": -91.51,
+  "crack_dir_xy": [
+   -0.2273,
+   -0.9738
+  ],
+  "T_base_plate": [
+   [
+    -0.026335,
+    0.999433,
+    -0.020968,
+    0.248919
+   ],
+   [
+    -0.998905,
+    -0.025498,
+    0.039224,
+    0.048701
+   ],
+   [
+    0.038667,
+    0.021978,
+    0.99901,
+    0.017528
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "surface": {
+   "plain_pixels": 20019,
+   "one_frame": {
+    "valid_fraction": 1.0,
+    "rms_mm": 0.7131,
+    "p95_abs_mm": 1.4492,
+    "bias_mm": -0.1069
+   },
+   "fused": {
+    "valid_fraction": 1.0,
+    "rms_mm": 0.4891,
+    "p95_abs_mm": 1.0036,
+    "bias_mm": -0.1592
+   },
+   "frames": 30
+  }
+ }
+}

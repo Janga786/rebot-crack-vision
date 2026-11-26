@@ -1,0 +1,79 @@
+{
+ "schema": "crackvision.depth_benchmark/1",
+ "label": "saved real frames",
+ "cell_mm": 0.25,
+ "real": [
+  {
+   "run": "/home/boosterk1/Projects/rebot_crack_vision/data/depth_session/plate_a/h25/hd",
+   "frames": 15,
+   "resolution": "1280x720",
+   "cell_mm": 0.8,
+   "plane_snap": {
+    "tilt_deg": 0.2019,
+    "offset_mm": -0.0296,
+    "rms_mm": 0.3824,
+    "points": 55918
+   },
+   "off_surface_points_dropped": 428451,
+   "camera_height_m": 0.2478,
+   "reproj_px_rms": 1.143,
+   "cells_with_data_fraction": 0.9885,
+   "surface_rmse_mm": 0.4113,
+   "surface_bias_mm": 0.0045,
+   "depth_noise_mm": 0.1779,
+   "groove_threshold_mm": 1.0,
+   "main": {
+    "length_mm": 158.5,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.125,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.5566,
+    "detected_length_fraction": 0.4748,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.204,
+      "depth_ratio_median": 0.051,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.255,
+      "depth_ratio_median": 0.102,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.1111
+     },
+     "3-99 mm": {
+      "share_of_length": 0.541,
+      "depth_ratio_median": 0.239,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.8256
+     }
+    }
+   },
+   "branch_1": {
+    "length_mm": 30.0,
+    "with_data": 1.0,
+    "depth_ratio_median": 0.016,
+    "depth_recovered_70pct": 0.0,
+    "groove_confirmed_1mm": 0.0656,
+    "detected_length_fraction": 0.082,
+    "by_width": {
+     "0-1.5 mm": {
+      "share_of_length": 0.705,
+      "depth_ratio_median": 0.013,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.0
+     },
+     "1.5-3 mm": {
+      "share_of_length": 0.295,
+      "depth_ratio_median": 0.116,
+      "depth_recovered_70pct": 0.0,
+      "detected_length_fraction": 0.2778
+     }
+    }
+   },
+   "false_groove_area_mm2": 43.52,
+   "detected_components": 6
+  }
+ ]
+}

@@ -1,0 +1,300 @@
+{
+  "script": "demo_move.py",
+  "version": "2026-10-29.4",
+  "choreo": "trajectory",
+  "slow": 2.0,
+  "speed": 1.0,
+  "trajectory": {
+    "schema": "crackvision.joint_trajectory/1",
+    "created_utc": "2026-11-11T20:10:51Z",
+    "producer": "crackvision.crack_trace:plan",
+    "purpose": "crack_task",
+    "planning_frame": "base_link",
+    "joint_names": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6"
+    ],
+    "notes": "case print02: the tool tip traces 1 crack segment(s) at 16.2 cm above the surface, 20 mm/s; camera mount and tool are nominal/nominal; paths3d not execution-eligible: wrist_camera_nominal, tool_nominal, optical_frames_nominal, uncertainty_exceeds_clearance",
+    "limits_file": {
+      "path": "config/robot/b601_dm_limits.yaml",
+      "sha256": null
+    },
+    "end_effector_config_sha256": null,
+    "scene_config_sha256": null,
+    "source": {
+      "paths3d": "data/paths3d/print02_paths3d.json",
+      "paths3d_sha256": "941760f98defebcfcde11c18869fbfc8fa89bbc6d0d032829c791fac71705e9c",
+      "execution_eligible": false,
+      "ineligible_reasons": [
+        "wrist_camera_nominal",
+        "tool_nominal",
+        "optical_frames_nominal",
+        "uncertainty_exceeds_clearance"
+      ]
+    },
+    "crack_trace": {
+      "schema": "crackvision.crack_trace_plan/1",
+      "report": {
+        "n_points": 206,
+        "duration_s": 10.204,
+        "peak_speed_rad_s": [
+          0.101,
+          0.052,
+          0.126,
+          0.171,
+          0.036,
+          0.0
+        ],
+        "peak_speed_fraction_of_cap": [
+          0.169,
+          0.086,
+          0.211,
+          0.142,
+          0.03,
+          0.0
+        ],
+        "slowed_by": 1.0,
+        "min_gripper_z_m": 0.1366,
+        "max_tip_error_mm": 0.098,
+        "joint_ranges": [
+          [
+            -0.203,
+            0.34
+          ],
+          [
+            -1.354,
+            -1.141
+          ],
+          [
+            -1.195,
+            -0.956
+          ],
+          [
+            0.974,
+            1.15
+          ],
+          [
+            0.028,
+            0.21
+          ],
+          [
+            -0.0,
+            0.0
+          ]
+        ],
+        "notes": []
+      },
+      "clearance": {
+        "min_body_z_m": 0.2033,
+        "lowest_box": "camera_mount_link",
+        "min_gripper_z_m": 0.1366
+      },
+      "hover_floor_3sigma_m": 0.0766,
+      "selection": {
+        "mode": "best_crack",
+        "max_segments": 1,
+        "paths_component": 0,
+        "filter_component": 1,
+        "score": 131.76,
+        "score_units": "mean_p*mm",
+        "length_mm": 142.6,
+        "width_mm": 7.27,
+        "mean_p": 0.924
+      },
+      "segments": [
+        {
+          "component": 0,
+          "kind": "main",
+          "length_m": 0.1175,
+          "hover_m": 0.1616,
+          "tilt_deg": 0.0,
+          "n_points": 60,
+          "sigma_along_normal_m": 0.0255
+        }
+      ]
+    },
+    "path": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_trace.json",
+    "sha256": "4eec6b2c2e69cb8bf2e611c9adc4d4257d7669f3b38a1d0bd8d63e93f475c65d",
+    "n_points": 206
+  },
+  "plan_cap": {
+    "4340P": 0.6,
+    "4310": 1.2
+  },
+  "vel_abort": {
+    "4340P": 1.0,
+    "4310": 1.6
+  },
+  "operator_go": "operator ran run-trajectory.sh",
+  "gains": {
+    "j1": [
+      100.0,
+      4.0
+    ],
+    "j2": [
+      100.0,
+      4.0
+    ],
+    "j3": [
+      80.0,
+      4.0
+    ],
+    "j4": [
+      40.0,
+      1.0
+    ],
+    "j5": [
+      40.0,
+      1.0
+    ],
+    "j6": [
+      40.0,
+      1.0
+    ],
+    "j7": [
+      40.0,
+      0.5
+    ]
+  },
+  "gains_override": {
+    "j2": [
+      100.0,
+      4.0
+    ],
+    "j3": [
+      80.0,
+      4.0
+    ]
+  },
+  "ff_bias": {},
+  "gravity_scale": {
+    "j1": 1.0,
+    "j2": 0.6,
+    "j3": 2.5,
+    "j4": 2.5,
+    "j5": 1.0,
+    "j6": 1.0,
+    "j7": 0.0
+  },
+  "gravity_model": null,
+  "friction": {
+    "j1": 1.0,
+    "j2": 1.0,
+    "j3": 2.0,
+    "j4": 0.5,
+    "j5": 0.3,
+    "j6": 0.1,
+    "j7": 0.0
+  },
+  "friction_override": {},
+  "simulated": false,
+  "start": {
+    "j1": 0.034142494201660156,
+    "j2": 0.00095367431640625,
+    "j3": -0.01354217529296875,
+    "j4": 0.02002716064453125,
+    "j5": 0.034905433654785156,
+    "j6": 0.00057220458984375,
+    "j7": -0.00133514404296875
+  },
+  "j1_offset": 0.00591278076171875,
+  "path_kinds": [
+    [
+      "approach",
+      9.1205
+    ],
+    [
+      "trajectory",
+      20.4075
+    ],
+    [
+      "return",
+      7.9237
+    ]
+  ],
+  "guard_preflight": {
+    "problems": [],
+    "warnings": [],
+    "offsets": {
+      "j1": 0.0,
+      "j2": 0.0,
+      "j3": 0.0,
+      "j4": 0.0,
+      "j5": 0.0,
+      "j6": 0.0,
+      "j7": 0.0
+    },
+    "n_ticks": 8492,
+    "min_keepout_m": 0.01660851818014661,
+    "gravity_margin_nm": {
+      "j1": 10.0,
+      "j2": 8.997,
+      "j3": 2.99,
+      "j4": 0.804,
+      "j5": 2.455,
+      "j6": 2.5,
+      "j7": 2.5
+    }
+  },
+  "planned_peak_rad_s": {
+    "j1": 0.06410915941941207,
+    "j2": 0.2699999995248026,
+    "j3": 0.2556204318128511,
+    "j4": 0.27078466656227024,
+    "j5": 0.043218608895914765,
+    "j6": 1.510503910441366e-05,
+    "j7": 0.0
+  },
+  "second_go": "",
+  "outcome": "completed",
+  "trigger": null,
+  "stats": {
+    "n_cmd": 9550,
+    "max_err": {
+      "j1": 0.009716448425292956,
+      "j2": 0.06047591810755093,
+      "j3": 0.02117156982421875,
+      "j4": 0.01860236535502105,
+      "j5": 0.005775878431342349,
+      "j6": 0.0005728658612200892,
+      "j7": 0.00133514404296875
+    },
+    "max_gap_s": 0.013293350115418434,
+    "parked": false,
+    "wait_logged": true
+  },
+  "csv": "/home/boosterk1/rebot_setup/runs/traj_print02_trace_20261111T201121Z.csv",
+  "all_disabled_confirmed": true,
+  "guard": {
+    "simulated": false,
+    "config_sha256": "fbf08261c8df7e7e2e681fcad4cb2c4e95f5e4ae205fc76ee514ef8c94f5288b",
+    "latched_at_end": "",
+    "events": [
+      {
+        "t_wall": 1794427881.9430692,
+        "kind": "bus",
+        "msg": "opened /dev/ttyACM0",
+        "pid": 503600
+      },
+      {
+        "t_wall": 1794427886.9516022,
+        "kind": "startup",
+        "msg": "startup check passed",
+        "pid": 503600,
+        "readings": {
+          "j1": 0.034142494201660156,
+          "j2": 0.00095367431640625,
+          "j3": -0.01354217529296875,
+          "j4": 0.02002716064453125,
+          "j5": 0.034905433654785156,
+          "j6": 0.00057220458984375,
+          "j7": -0.00133514404296875
+        }
+      }
+    ]
+  }
+}

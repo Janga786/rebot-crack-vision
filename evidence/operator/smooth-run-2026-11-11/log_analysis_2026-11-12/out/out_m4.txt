@@ -1,0 +1,128 @@
+
+crack_trace/spec01_smooth/stop_00_depth.png: valid 0.860 gray 95 sat 0.136 table tilt 21.2 deg dist 0.249 m
+  plate area 46017 px border False bbox (97, 66, 302, 278) dist 0.2465 m (0.57 mm/px) h 14.7 mm tilt 21.0
+  valid: region 0.9907 inner 1.0000 top-nondark 1.0000; dark 925 px valid 1.0
+  plate top RMS 0.523 mm (all 0.540, p95 1.045, highpass 0.081) model 5.46z^2=0.332 theory 0.619
+  groove below top mm: all {'median': 0.35705582610599285, 'p75': 0.6678267499116688, 'p90': 1.0208442927769341, 'max': 2.3907179206283784}  skel {'n': 138, 'median': 0.2554478401095432, 'p90': 0.7572299394764578}  wide(>=3px in) {'n': 38, 'median': 1.006703291066815, 'p90': 1.5134498589957606, 'max': 1.944336237809146} width_p90 5.477200031280518
+  plate gray 193 p5/p95 [166.0, 218.0] sat 0.0015
+  near blobs: [{'area': 5109, 'bbox': [390, 397, 111, 83], 'centroid': [444.0794676061852, 438.8117048346056], 'z_min_m': 0.0908, 'z_med_m': 0.1053}]
+
+crack_trace/spec02_smooth/stop_00_depth.png: valid 0.868 gray 96 sat 0.153 table tilt 21.3 deg dist 0.249 m
+  plate area 46567 px border False bbox (94, 68, 305, 277) dist 0.2462 m (0.56 mm/px) h 15.1 mm tilt 21.1
+  valid: region 0.9879 inner 1.0000 top-nondark 1.0000; dark 948 px valid 1.0
+  plate top RMS 0.500 mm (all 0.511, p95 1.001, highpass 0.080) model 5.46z^2=0.331 theory 0.618
+  groove below top mm: all {'median': 0.35606704093300207, 'p75': 0.6865638129212757, 'p90': 1.2328532080966894, 'max': 2.128701130704685}  skel {'n': 122, 'median': 0.21593420939849234, 'p90': 1.1620590087862686}  wide(>=3px in) {'n': 32, 'median': 1.0000882219903733, 'p90': 1.44944481595241, 'max': 1.4972716904196501} width_p90 5.477200031280518
+  plate gray 187 p5/p95 [161.0, 212.0] sat 0.0007
+  near blobs: [{'area': 4767, 'bbox': [392, 395, 110, 85], 'centroid': [449.4136773652192, 438.2662051604783], 'z_min_m': 0.0911, 'z_med_m': 0.10650000000000001}]
+
+crack_trace/spec03_smooth/stop_00_depth.png: valid 0.868 gray 94 sat 0.143 table tilt 20.6 deg dist 0.250 m
+  plate area 45259 px border False bbox (151, 109, 307, 239) dist 0.2499 m (0.57 mm/px) h 14.7 mm tilt 20.4
+  valid: region 0.9856 inner 1.0000 top-nondark 1.0000; dark 923 px valid 1.0
+  plate top RMS 0.576 mm (all 0.579, p95 1.107, highpass 0.085) model 5.46z^2=0.341 theory 0.636
+  groove below top mm: all {'median': 0.1796991300357581, 'p75': 0.4242418221187805, 'p90': 0.9307905188107324, 'max': 4.072518373648126}  skel {'n': 127, 'median': 0.13910147373137716, 'p90': 0.7000163642140027}  wide(>=3px in) {'n': 35, 'median': 1.7210854551375523, 'p90': 3.043492485906936, 'max': 3.372858422635409} width_p90 5.477200031280518
+  plate gray 195 p5/p95 [162.0, 222.0] sat 0.0014
+  near blobs: [{'area': 4797, 'bbox': [405, 397, 88, 83], 'centroid': [441.174900979779, 444.01521784448613], 'z_min_m': 0.0907, 'z_med_m': 0.1013}]
+
+crack_trace/spec03_smooth/stop_01_depth.png: valid 0.858 gray 101 sat 0.223 table tilt 20.8 deg dist 0.249 m
+  plate area 55797 px border False bbox (319, 83, 309, 193) dist 0.2332 m (0.53 mm/px) h 14.5 mm tilt 20.6
+  valid: region 0.9885 inner 1.0000 top-nondark 1.0000; dark 1190 px valid 1.0
+  plate top RMS 0.440 mm (all 0.449, p95 0.877, highpass 0.071) model 5.46z^2=0.297 theory 0.554
+  groove below top mm: all {'median': 0.3264238957472017, 'p75': 0.7114520475056585, 'p90': 1.663382915847036, 'max': 3.034808557133726}  skel {'n': 156, 'median': 0.23828669612489053, 'p90': 0.936464454731223}  wide(>=3px in) {'n': 98, 'median': 0.4948570280206403, 'p90': 2.3792718824302375, 'max': 3.034808557133726} width_p90 5.730000019073486
+  plate gray 122 p5/p95 [97.0, 145.0] sat 0.0000
+  near blobs: [{'area': 5126, 'bbox': [389, 396, 119, 84], 'centroid': [443.2062036675771, 440.7863831447522], 'z_min_m': 0.0911, 'z_med_m': 0.1038}, {'area': 422, 'bbox': [480, 446, 33, 33], 'centroid': [497.33175355450237, 462.1232227488152], 'z_min_m': 0.0985, 'z_med_m': 0.0993}]
+
+crack_trace/spec03_smooth/stop_02_depth.png: valid 0.869 gray 115 sat 0.206 table tilt 19.3 deg dist 0.250 m
+  plate area 48741 px border False bbox (470, 126, 324, 252) dist 0.2462 m (0.56 mm/px) h 13.7 mm tilt 19.7
+  valid: region 0.9955 inner 1.0000 top-nondark 1.0000; dark 1197 px valid 1.0
+  plate top RMS 0.434 mm (all 0.470, p95 0.932, highpass 0.077) model 5.46z^2=0.331 theory 0.618
+  groove below top mm: all {'median': 0.7499544137134648, 'p75': 1.480886039447873, 'p90': 2.0265553837031933, 'max': 3.17583355794304}  skel {'n': 168, 'median': 0.2503144557511888, 'p90': 1.7742308820639432}  wide(>=3px in) {'n': 92, 'median': 1.5830934006327204, 'p90': 2.3623452269345897, 'max': 2.87276362895767} width_p90 5.730000019073486
+  plate gray 98 p5/p95 [80.0, 116.0] sat 0.0000
+  near blobs: [{'area': 4930, 'bbox': [391, 394, 85, 86], 'centroid': [438.6578093306288, 441.07586206896553], 'z_min_m': 0.091, 'z_med_m': 0.1028}]
+
+crack_trace/spec04_smooth/stop_00_depth.png: valid 0.872 gray 92 sat 0.161 table tilt 20.8 deg dist 0.249 m
+  plate area 44680 px border False bbox (156, 109, 303, 239) dist 0.2497 m (0.57 mm/px) h 14.6 mm tilt 20.4
+  valid: region 0.9936 inner 1.0000 top-nondark 1.0000; dark 902 px valid 1.0
+  plate top RMS 0.579 mm (all 0.587, p95 1.132, highpass 0.083) model 5.46z^2=0.340 theory 0.635
+  groove below top mm: all {'median': 0.19552935161920984, 'p75': 0.5778218748284305, 'p90': 1.0273545059591342, 'max': 3.902146954956645}  skel {'n': 119, 'median': 0.176178702620083, 'p90': 0.8343188456295235}  wide(>=3px in) {'n': 30, 'median': 1.5874405943230658, 'p90': 2.8307143011922893, 'max': 3.0512279355883143} width_p90 5.477200031280518
+  plate gray 179 p5/p95 [151.0, 200.0] sat 0.0003
+  near blobs: [{'area': 4653, 'bbox': [400, 397, 83, 83], 'centroid': [438.9518590156888, 440.4401461422738], 'z_min_m': 0.09040000000000001, 'z_med_m': 0.1028}]
+
+crack_trace/spec04_smooth/stop_01_depth.png: valid 0.869 gray 108 sat 0.186 table tilt 21.1 deg dist 0.248 m
+  plate area 56323 px border False bbox (319, 73, 301, 202) dist 0.2327 m (0.53 mm/px) h 14.5 mm tilt 20.6
+  valid: region 0.9855 inner 1.0000 top-nondark 1.0000; dark 1247 px valid 1.0
+  plate top RMS 0.426 mm (all 0.430, p95 0.824, highpass 0.071) model 5.46z^2=0.296 theory 0.552
+  groove below top mm: all {'median': 0.672421214811283, 'p75': 1.0662985209551525, 'p90': 1.8187053174338812, 'max': 3.5114080514969275}  skel {'n': 148, 'median': 0.36568820922006423, 'p90': 1.5654006753811422}  wide(>=3px in) {'n': 93, 'median': 1.2792482265524874, 'p90': 2.779054345362565, 'max': 3.2909695329754878} width_p90 5.730000019073486
+  plate gray 115 p5/p95 [91.0, 138.0] sat 0.0000
+  near blobs: [{'area': 6031, 'bbox': [391, 395, 124, 85], 'centroid': [448.31454153540045, 442.92687779804345], 'z_min_m': 0.0912, 'z_med_m': 0.1023}]
+
+crack_trace/spec04_smooth/stop_02_depth.png: valid 0.877 gray 119 sat 0.171 table tilt 19.4 deg dist 0.251 m
+  plate area 51854 px border False bbox (470, 127, 322, 259) dist 0.2462 m (0.56 mm/px) h 14.1 mm tilt 19.7
+  valid: region 0.9890 inner 1.0000 top-nondark 1.0000; dark 1696 px valid 1.0
+  plate top RMS 0.488 mm (all 0.488, p95 0.949, highpass 0.076) model 5.46z^2=0.331 theory 0.618
+  groove below top mm: all {'median': 0.877172084399217, 'p75': 1.6858766790096888, 'p90': 2.6096129112305473, 'max': 4.018938090956758}  skel {'n': 173, 'median': 0.57384100561207, 'p90': 2.5525882731037814}  wide(>=3px in) {'n': 189, 'median': 1.3008805323750487, 'p90': 3.4782823467193342, 'max': 4.018938090956758} width_p90 6.558599948883057
+  plate gray 96 p5/p95 [74.0, 113.0] sat 0.0000
+  near blobs: [{'area': 6424, 'bbox': [391, 397, 118, 83], 'centroid': [448.92076587795765, 439.22758405977584], 'z_min_m': 0.0907, 'z_med_m': 0.1041}]
+
+crack_trace/print02_search/stop_00_depth.png: valid 0.863 gray 101 sat 0.160 table tilt 23.0 deg dist 0.241 m
+  plate area 50928 px border False bbox (81, 46, 322, 289) dist 0.2369 m (0.54 mm/px) h 14.8 mm tilt 22.8
+  valid: region 0.9905 inner 1.0000 top-nondark 1.0000; dark 1085 px valid 1.0
+  plate top RMS 0.468 mm (all 0.479, p95 0.952, highpass 0.077) model 5.46z^2=0.306 theory 0.572
+  groove below top mm: all {'median': 0.013870540591321204, 'p75': 0.27924593810910636, 'p90': 0.6808192987949324, 'max': 2.02903480582883}  skel {'n': 157, 'median': 0.08838446715527017, 'p90': 0.7310678526197836}  wide(>=3px in) {'n': 55, 'median': 0.19213081623896805, 'p90': 0.8412389999805235, 'max': 1.4213627756126481} width_p90 5.730000019073486
+  plate gray 193 p5/p95 [165.0, 220.0] sat 0.0020
+  near blobs: [{'area': 4448, 'bbox': [403, 397, 78, 83], 'centroid': [439.14073741007195, 440.0281025179856], 'z_min_m': 0.0896, 'z_med_m': 0.10310000000000001}]
+
+crack_trace/print02_search/stop_01_depth.png: valid 0.869 gray 105 sat 0.218 table tilt 20.1 deg dist 0.259 m
+  plate area 58711 px border False bbox (318, 6, 308, 199) dist 0.2302 m (0.53 mm/px) h 14.1 mm tilt 19.6
+  valid: region 0.9805 inner 1.0000 top-nondark 1.0000; dark 1286 px valid 1.0
+  plate top RMS 0.467 mm (all 0.474, p95 0.902, highpass 0.077) model 5.46z^2=0.289 theory 0.540
+  groove below top mm: all {'median': 1.7010438249152435, 'p75': 2.799236953848465, 'p90': 3.9623046713084324, 'max': 6.584165982926686}  skel {'n': 132, 'median': 1.1872802429673066, 'p90': 3.2936625690112633}  wide(>=3px in) {'n': 131, 'median': 3.3949279775128884, 'p90': 5.446617777292203, 'max': 6.433021720820829} width_p90 6.558599948883057
+  plate gray 144 p5/p95 [121.0, 168.0] sat 0.0000
+  near blobs: [{'area': 5587, 'bbox': [392, 398, 117, 82], 'centroid': [446.4594594594595, 443.9060318596743], 'z_min_m': 0.0911, 'z_med_m': 0.1015}]
+
+crack_trace/print02_search/stop_04_depth.png: valid 0.867 gray 94 sat 0.069 table tilt 22.5 deg dist 0.236 m
+  plate area 46828 px border False bbox (334, 193, 294, 174) dist 0.2419 m (0.55 mm/px) h 14.2 mm tilt 22.3
+  valid: region 0.9740 inner 1.0000 top-nondark 1.0000; dark 1027 px valid 1.0
+  plate top RMS 0.448 mm (all 0.452, p95 0.882, highpass 0.070) model 5.46z^2=0.319 theory 0.596
+  groove below top mm: all {'median': 0.7497851119580743, 'p75': 1.1935249016457872, 'p90': 2.0358172740033296, 'max': 3.50654278305935}  skel {'n': 133, 'median': 0.724915357150765, 'p90': 2.0159965430578777}  wide(>=3px in) {'n': 42, 'median': 1.766835463055753, 'p90': 3.0787884225188975, 'max': 3.319302598733131} width_p90 5.477200031280518
+  plate gray 128 p5/p95 [107.0, 151.0] sat 0.0000
+  near blobs: [{'area': 5374, 'bbox': [390, 397, 97, 83], 'centroid': [440.07815407517677, 442.74209155191664], 'z_min_m': 0.0907, 'z_med_m': 0.10200000000000001}]
+
+crack_trace/print02_search/stop_05_depth.png: valid 0.879 gray 96 sat 0.171 table tilt 21.5 deg dist 0.243 m
+  plate area 35444 px border False bbox (175, 227, 283, 207) dist 0.2675 m (0.61 mm/px) h 14.6 mm tilt 21.4
+  valid: region 0.9566 inner 1.0000 top-nondark 1.0000; dark 684 px valid 1.0
+  plate top RMS 0.627 mm (all 0.632, p95 1.257, highpass 0.091) model 5.46z^2=0.391 theory 0.729
+  groove below top mm: all {'median': 0.09718418540313603, 'p75': 0.45341417332569445, 'p90': 0.8097447767526935, 'max': 1.3074384354761692}  skel {'n': 121, 'median': -0.06167079406818964, 'p90': 0.7852949325320067}  wide(>=3px in) {'n': 8, 'median': 0.36076565416924117, 'p90': 0.5102400465221216, 'max': 0.5265519021951114} width_p90 4.648600101470947
+  plate gray 233 p5/p95 [198.0, 253.0] sat 0.4040
+  near blobs: [{'area': 4203, 'bbox': [404, 397, 74, 83], 'centroid': [437.9117297168689, 440.3100166547704], 'z_min_m': 0.0916, 'z_med_m': 0.10310000000000001}, {'area': 589, 'bbox': [475, 412, 33, 33], 'centroid': [493.1290322580645, 428.96943972835317], 'z_min_m': 0.1126, 'z_med_m': 0.11380000000000001}]
+
+camera/spec02/spec02_depth.png: valid 0.859 gray 103 sat 0.146 table tilt 19.5 deg dist 0.150 m
+  plate area 124718 px border False bbox (80, 76, 499, 354) dist 0.1449 m (0.33 mm/px) h 14.7 mm tilt 19.4
+  valid: region 0.9758 inner 1.0000 top-nondark 1.0000; dark 2724 px valid 1.0
+  plate top RMS 0.187 mm (all 0.190, p95 0.379, highpass 0.037) model 5.46z^2=0.115 theory 0.214
+  groove below top mm: all {'median': 0.5686353015905148, 'p75': 0.9437358449428019, 'p90': 1.5021009050783003, 'max': 4.459448352139246}  skel {'n': 223, 'median': 0.4674047431265067, 'p90': 1.2638564872805416}  wide(>=3px in) {'n': 655, 'median': 0.7510177038076329, 'p90': 2.533208069334314, 'max': 4.459448352139246} width_p90 7.639999866485596
+  plate gray 158 p5/p95 [101.0, 221.0] sat 0.0072
+  near blobs: [{'area': 3071, 'bbox': [408, 397, 71, 83], 'centroid': [443.95376098990556, 434.1618365353305], 'z_min_m': 0.0917, 'z_med_m': 0.1075}, {'area': 344, 'bbox': [393, 460, 46, 20], 'centroid': [411.9186046511628, 472.0087209302326], 'z_min_m': 0.0908, 'z_med_m': 0.09230000000000001}]
+
+camera/spec03/spec03_depth.png: valid 0.867 gray 92 sat 0.188 table tilt 19.4 deg dist 0.201 m
+  plate area 73385 px border False bbox (250, 126, 365, 233) dist 0.1952 m (0.45 mm/px) h 14.6 mm tilt 19.2
+  valid: region 0.9834 inner 1.0000 top-nondark 1.0000; dark 1684 px valid 1.0
+  plate top RMS 0.269 mm (all 0.275, p95 0.538, highpass 0.053) model 5.46z^2=0.208 theory 0.388
+  groove below top mm: all {'median': 0.8610392843984267, 'p75': 1.4003496736644572, 'p90': 2.182999783100113, 'max': 4.4745988188283565}  skel {'n': 200, 'median': 0.5078327657500252, 'p90': 1.6364317681808596}  wide(>=3px in) {'n': 228, 'median': 1.7366336392006256, 'p90': 3.2880147978667815, 'max': 4.297103470600379} width_p90 6.558599948883057
+  plate gray 126 p5/p95 [90.0, 156.0] sat 0.0000
+  near blobs: [{'area': 5067, 'bbox': [391, 398, 123, 82], 'centroid': [448.0629563844484, 445.77659364515495], 'z_min_m': 0.091, 'z_med_m': 0.1003}]
+
+camera/spec04/spec04_depth.png: valid 0.865 gray 97 sat 0.115 table tilt 19.5 deg dist 0.200 m
+  plate area 73671 px border False bbox (247, 129, 369, 231) dist 0.1950 m (0.45 mm/px) h 14.6 mm tilt 19.1
+  valid: region 0.9737 inner 1.0000 top-nondark 1.0000; dark 1636 px valid 1.0
+  plate top RMS 0.286 mm (all 0.294, p95 0.586, highpass 0.053) model 5.46z^2=0.208 theory 0.387
+  groove below top mm: all {'median': 0.9415390034762203, 'p75': 1.4076080409679916, 'p90': 2.3042309026429706, 'max': 4.681562922082248}  skel {'n': 189, 'median': 0.6076314121864272, 'p90': 1.8685807239741667}  wide(>=3px in) {'n': 230, 'median': 1.6188802619376477, 'p90': 3.764625844321404, 'max': 4.638435861928469} width_p90 6.558599948883057
+  plate gray 115 p5/p95 [82.0, 142.0] sat 0.0000
+  near blobs: [{'area': 5556, 'bbox': [392, 396, 115, 84], 'centroid': [446.34971202303814, 440.9056875449964], 'z_min_m': 0.09140000000000001, 'z_med_m': 0.10360000000000001}]
+
+camera/print02/print02_depth.png: valid 0.864 gray 100 sat 0.133 table tilt 20.0 deg dist 0.256 m
+  plate area 47909 px border False bbox (315, 121, 283, 186) dist 0.2484 m (0.57 mm/px) h 14.3 mm tilt 19.6
+  valid: region 0.9856 inner 1.0000 top-nondark 1.0000; dark 1013 px valid 1.0
+  plate top RMS 0.499 mm (all 0.503, p95 0.967, highpass 0.083) model 5.46z^2=0.337 theory 0.629
+  groove below top mm: all {'median': 0.6024587924907938, 'p75': 0.9474786165294833, 'p90': 1.3169535379439827, 'max': 1.9643561342147635}  skel {'n': 135, 'median': 0.42888612261285, 'p90': 1.3050413151110272}  wide(>=3px in) {'n': 49, 'median': 0.8031267945995816, 'p90': 1.3580949356677323, 'max': 1.4465254859365855} width_p90 5.730000019073486
+  plate gray 134 p5/p95 [108.0, 158.0] sat 0.0000
+  near blobs: [{'area': 5364, 'bbox': [394, 396, 102, 84], 'centroid': [444.2498135719612, 441.45749440715883], 'z_min_m': 0.091, 'z_med_m': 0.10300000000000001}, {'area': 386, 'bbox': [497, 434, 22, 42], 'centroid': [507.2253886010363, 455.7901554404145], 'z_min_m': 0.0971, 'z_med_m': 0.10250000000000001}]

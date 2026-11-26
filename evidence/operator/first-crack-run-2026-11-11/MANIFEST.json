@@ -1,0 +1,417 @@
+{
+ "schema": "crackvision.first_run_archive/1",
+ "case": "print02",
+ "created_utc": "2026-11-11T20:12:21Z",
+ "root": "/home/boosterk1/Projects/rebot_crack_vision",
+ "runner_sha256": {
+  "run-trajectory.sh": "699a2d69f7985f5a5e81aa3115e335231c5797c865b2f50245dd1f1198039d9a",
+  "demo_move.py": "5352950a792d4681845beba5b61bf823cda1bfd74609511c207bb8894b7195f0",
+  "first_move_j1.py": "5f66524a832e1c751ec57d58a9095c9cea8fbe81e7a5921b358295f377d48498",
+  "gravity.py": "8400f5b45283738e82b105b5fcf6491fe03a32a12d3bec4ed94910049ec6801f",
+  "fakebus.py": "43e54371e0c3e719edb091c072655ce9fc84226fd0541e27bc5db0ddd6773e42"
+ },
+ "files": [
+  {
+   "path": "data/camera/print02/crack_trace_capture.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/camera/print02/crack_trace_capture.json",
+   "sha256": "0ca6620d9a245914f7346585152590f8a5d123f0a435dd0f9b8c5a9fc1457eaf",
+   "bytes": 955
+  },
+  {
+   "path": "data/camera/print02/input/print02.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/camera/print02/input/print02.png",
+   "sha256": "4bd9cf9568779bc156d93ac8dfe8fbbf3f5c049a947d97186b48bc7517834ffa",
+   "bytes": 569472
+  },
+  {
+   "path": "data/camera/print02/print02_argmax.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/camera/print02/print02_argmax.png",
+   "sha256": "b161d4e8d424686111b4b7ea2fa7f54ad6229f596799e97186e494711f3a9b51",
+   "bytes": 1401
+  },
+  {
+   "path": "data/camera/print02/print02_components.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/camera/print02/print02_components.json",
+   "sha256": "7c5e8daf7ce396609bdb92b346be213deeae08ea1c8f9e89f1ddfee3d743ac12",
+   "bytes": 4588
+  },
+  {
+   "path": "data/camera/print02/print02_components.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/camera/print02/print02_components.png",
+   "sha256": "782fe0b007cf0c95cf4d2e3c5e9f3be25cf92ce34dabed78d2873cc4f90068bf",
+   "bytes": 1739
+  },
+  {
+   "path": "data/camera/print02/print02_crack_prob.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/camera/print02/print02_crack_prob.png",
+   "sha256": "f8d911f1a15db13a9163332f0621d22f34f026c800ba2dea218e9e7a1a30e22d",
+   "bytes": 279981
+  },
+  {
+   "path": "data/camera/print02/print02_depth.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/camera/print02/print02_depth.png",
+   "sha256": "a9e734b8ac4a8908705f457a1b6627ff6d7754298d3b92c51b8f75e96fec246c",
+   "bytes": 182620
+  },
+  {
+   "path": "data/captures/print02_capture.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/captures/print02_capture.json",
+   "sha256": "f029b886836ce50dc0476fafe1ca33297d2016ca977979562c8e24520cfc89e5",
+   "bytes": 1902
+  },
+  {
+   "path": "data/comparisons/print02_comparison.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/comparisons/print02_comparison.png",
+   "sha256": "6675a9a9d64f96d19e917c9296714302e5746e2798b867da2ee0177dbaf4d439",
+   "bytes": 612519
+  },
+  {
+   "path": "data/crack_trace/print02_search/search_result.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/search_result.json",
+   "sha256": "7003fa0bc339a5ec5615cb6311c5afbcabe5e7823a6cf5392ef36b3946f5dae1",
+   "bytes": 6136
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_00_color.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_00_color.png",
+   "sha256": "551eb84736e7a09b6179e0f523a3d2484d47ac944356211ae8948158fe07e147",
+   "bytes": 505006
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_00_components.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_00_components.json",
+   "sha256": "fd7357aa9f581d139cbd4de2abb4143de4e991a65576f232055e5f0a8fb5fa3e",
+   "bytes": 3227
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_00_depth.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_00_depth.png",
+   "sha256": "d2b6d3823f29be42abe03da9c352a25b500cef19e8cfb527069706a594cd83ea",
+   "bytes": 170662
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_00_overlay.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_00_overlay.png",
+   "sha256": "158bd263445c83e0ff68ca2bce623d3d112f132862e9ab088546e3d242dc80a1",
+   "bytes": 503847
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_01_color.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_01_color.png",
+   "sha256": "fb170128ae3bcfc6cb42ec815cb038f8b3b97abf44cf87a94a21a404441becd5",
+   "bytes": 555806
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_01_components.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_01_components.json",
+   "sha256": "b37b7062ae3b9b28f6d0d3bfceffaba866b5ab4e251c00793a481154ff890981",
+   "bytes": 4421
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_01_depth.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_01_depth.png",
+   "sha256": "d32fa163d1088e80e001f8a1a654cc57d6ec2ebfd6508028a2667e12765ab6b6",
+   "bytes": 192003
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_01_overlay.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_01_overlay.png",
+   "sha256": "5581b541620cb676915ecdc85e7ec19d4e9a8e8b2f9d5f02281204847ac68378",
+   "bytes": 554550
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_02_color.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_02_color.png",
+   "sha256": "98d23897697f74d3b2180b8b701dbb7579b1cffc49d0c352414818042990d947",
+   "bytes": 593081
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_02_components.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_02_components.json",
+   "sha256": "c82f22fe87ff87b0ff52116d4cee96f25df0abdde34bdbd903cba3e485f66438",
+   "bytes": 3224
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_02_depth.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_02_depth.png",
+   "sha256": "1fcfce93a729ad8446af916c7ae72c2b994804209fbc21722033a2c0ede2d375",
+   "bytes": 210797
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_02_overlay.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_02_overlay.png",
+   "sha256": "e22866d81730ff8708013db12a8f77568fc0ee9f2481b4208096bfa5e204d109",
+   "bytes": 593399
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_03_color.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_03_color.png",
+   "sha256": "10c4fa3631ef18a7f72ac06980bfda5c33ed9deec7b7a603f3228450d2a2f1ec",
+   "bytes": 584501
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_03_components.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_03_components.json",
+   "sha256": "8a2c9c96a402d0f891556338b6ed0ab157b40b6b254344d734ff9f7bc1c96f79",
+   "bytes": 4365
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_03_depth.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_03_depth.png",
+   "sha256": "8738191e27390f06917465efb61db385f5768363d86a3502b74aa0b400de409b",
+   "bytes": 203485
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_03_overlay.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_03_overlay.png",
+   "sha256": "0686498b9437fbfa44b4d938aee5815cf97194e49e2d5116952f92971d5f7c8c",
+   "bytes": 584605
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_04_color.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_04_color.png",
+   "sha256": "9354ceb7c5dc5d92def75c1ce0619d88ca489c374794722c123bae7792c11289",
+   "bytes": 586032
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_04_components.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_04_components.json",
+   "sha256": "3160e1386d8e120691fe1b85bdc0ee6395283d2f6042c4911696676c8f2a5fab",
+   "bytes": 5575
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_04_depth.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_04_depth.png",
+   "sha256": "6ee78acc305350acc184a895b369ae48f958f79fdc85dac636695d21a295c8f6",
+   "bytes": 185156
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_04_overlay.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_04_overlay.png",
+   "sha256": "c4ae9ef149c68505151f0303e1f2c70b70a7f6a477564cf3eb727043f12920b8",
+   "bytes": 584668
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_05_color.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_05_color.png",
+   "sha256": "020ef8b4440a16bfec193cf46259ffd7d17757b3e76bf31bbb5c88d3afaec67a",
+   "bytes": 493080
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_05_components.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_05_components.json",
+   "sha256": "ef4e4dc62cb2c7c637edf5f30ec6e682856fde42f3a5d639f4d58cb2c173546b",
+   "bytes": 3225
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_05_depth.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_05_depth.png",
+   "sha256": "2ae7f30f42f974e949d4e4eab301b321eebde38ffc8aeec1f51ba0a23cfe4932",
+   "bytes": 174181
+  },
+  {
+   "path": "data/crack_trace/print02_search/stop_05_overlay.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search/stop_05_overlay.png",
+   "sha256": "e5e9c7ed12d73631284ae2285610fc40784f0799200db5bf96ba4e498c4a9c58",
+   "bytes": 491854
+  },
+  {
+   "path": "data/crack_trace/print02_search.log",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_search.log",
+   "sha256": "c2210c84e0b3a5a710da712736a2e79755fe4a215fd621677784c4209f4088d2",
+   "bytes": 1639
+  },
+  {
+   "path": "data/crack_trace/print02_capture.log",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_capture.log",
+   "sha256": "d87e7660da526be4b2f4cd5c611847e40c3afcdd4fac6f149d90e16e9949a182",
+   "bytes": 1387
+  },
+  {
+   "path": "data/crack_trace/print02_trace.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_trace.json",
+   "sha256": "4eec6b2c2e69cb8bf2e611c9adc4d4257d7669f3b38a1d0bd8d63e93f475c65d",
+   "bytes": 29745
+  },
+  {
+   "path": "data/crack_trace/print02_trace_plan.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_trace_plan.json",
+   "sha256": "71f9b151c50cb58eb229479ed3bc831e44dfe5628b9f799e10f59815458b403e",
+   "bytes": 7737
+  },
+  {
+   "path": "data/crack_trace/print02_trace_preview.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_trace_preview.png",
+   "sha256": "9759b6937b03ac3b7ce1f1e0734bd9d08c6fc278ab3baef39abf9926eeb0fad1",
+   "bytes": 573362
+  },
+  {
+   "path": "data/crack_trace/print02_session.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/print02_session.json",
+   "sha256": "39d2a639e1117690224870aa5ff43fbd1680897291b75c76432b43c6fef41bdf",
+   "bytes": 2288
+  },
+  {
+   "path": "data/nnunet_input/print02_0000.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/nnunet_input/print02_0000.png",
+   "sha256": "4bd9cf9568779bc156d93ac8dfe8fbbf3f5c049a947d97186b48bc7517834ffa",
+   "bytes": 569472
+  },
+  {
+   "path": "data/operator_runs/print02_run_state.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/operator_runs/print02_run_state.json",
+   "sha256": "8e7667fa80a2cb98140545efab184105811dcf46bbae084300128d847492525d",
+   "bytes": 2485
+  },
+  {
+   "path": "data/overlays/print02_mask.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/overlays/print02_mask.png",
+   "sha256": "f2509e16a5fedb5bb821d4bb4cd74c3ade2b164bf9aa2c201f585f19ba1e7d66",
+   "bytes": 930
+  },
+  {
+   "path": "data/overlays/print02_overlay.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/overlays/print02_overlay.png",
+   "sha256": "6a103e824ddf6d9f1419e2511e111164381038e63baf665636334e6abe3176b5",
+   "bytes": 568708
+  },
+  {
+   "path": "data/paths3d/print02_paths3d.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/paths3d/print02_paths3d.json",
+   "sha256": "941760f98defebcfcde11c18869fbfc8fa89bbc6d0d032829c791fac71705e9c",
+   "bytes": 401325
+  },
+  {
+   "path": "data/paths/print02_paths.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/paths/print02_paths.json",
+   "sha256": "735dcbff01cbe0924ee12c0b0fd28174764d6167608b85d2d101167b435c17ac",
+   "bytes": 27844
+  },
+  {
+   "path": "data/paths/print02_paths_overlay.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/paths/print02_paths_overlay.png",
+   "sha256": "54a59d10a8df959a2bf07fb07b3c6acbbd4dada2eeb7d547505dc2239974f3f2",
+   "bytes": 568540
+  },
+  {
+   "path": "data/predictions/print02.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/predictions/print02.png",
+   "sha256": "9d4c2a75f874e6320ae8bf20b5f3a633a1097b55003449cbc1e79dc4c416b891",
+   "bytes": 921
+  },
+  {
+   "path": "data/skeletons/print02_skeleton.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/skeletons/print02_skeleton.png",
+   "sha256": "9787e5772e1dcd40bf2447131c29c53782dc1453c010e115d57da046191ebbaf",
+   "bytes": 745
+  },
+  {
+   "path": "data/skeletons/print02_skeleton_overlay.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/skeletons/print02_skeleton_overlay.png",
+   "sha256": "806345336e1fe7fc4589e07abc2559b9d4c70d976a38eb68d7cdc3f6abaae998",
+   "bytes": 569458
+  },
+  {
+   "path": "data/skeletons/print02_skeleton_stats.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/skeletons/print02_skeleton_stats.json",
+   "sha256": "972f948a3b84922e54de2dfa5d57b977b3a3798d43833501c7cbb57f95bdac2b",
+   "bytes": 309
+  },
+  {
+   "path": "plans_at_archive_time/search.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/search.json",
+   "sha256": "06382bc253c8dc11005fbf8877cab0ca678ce65787c9be9dd8be68f8c29217a6",
+   "bytes": 94482
+  },
+  {
+   "path": "plans_at_archive_time/scan.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/scan.json",
+   "sha256": "5ad8bee4b5a5dc002a3fd3eb6514d5b6dcf6f31924c5d9eba6f6611df8f29ac6",
+   "bytes": 1542
+  },
+  {
+   "path": "preflight/preflight_20261111T200019Z.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/preflight_20261111T200019Z.json",
+   "sha256": "c276be3a7357dc59b2bd787030c42e44f12b423942bf693cba0f72cd38a37192",
+   "bytes": 6602
+  },
+  {
+   "path": "bench/print02/bench.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/bench/print02/bench.json",
+   "sha256": "418eb5ef42a2d8323180ddb32689d92a0ee18201d0e78f3b4e06c46500b882ef",
+   "bytes": 2450
+  },
+  {
+   "path": "bench/print02/color.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/bench/print02/color.png",
+   "sha256": "137d37bbf97be4f19dfba14a23d5a709201178e84ca1f8a3706a8d60cf698e38",
+   "bytes": 637757
+  },
+  {
+   "path": "bench/print02/components.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/bench/print02/components.json",
+   "sha256": "273afdfe8236200db62afd564c8cfbdb27dd526a735567630a654526c80d0090",
+   "bytes": 3284
+  },
+  {
+   "path": "bench/print02/depth.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/bench/print02/depth.png",
+   "sha256": "37132d9828810e82415708e86337f7d76868976465f263c6dc5a44b88df51d3c",
+   "bytes": 283877
+  },
+  {
+   "path": "bench/print02/overlay.png",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/bench/print02/overlay.png",
+   "sha256": "43b8562697f7d373ee6276453267de012eda4d3a56df14b8c85d9a644a94a410",
+   "bytes": 651173
+  },
+  {
+   "path": "runner_runs/traj_search_20261111T200638Z.json",
+   "source": "/home/boosterk1/rebot_setup/runs/traj_search_20261111T200638Z.json",
+   "sha256": "861261b16d363acdf36c12aeab9902a2081c75b05c50c0d3d2b4d93b0b085cd3",
+   "bytes": 6763
+  },
+  {
+   "path": "runner_runs/traj_search_20261111T200638Z.csv",
+   "source": "/home/boosterk1/rebot_setup/runs/traj_search_20261111T200638Z.csv",
+   "sha256": "f7d05d1f9dd31e7af0f2072bbeaba06868cbd7d05a0a29dad112ac7ff7bb3a5a",
+   "bytes": 5672345
+  },
+  {
+   "path": "runner_runs/traj_scan_20261111T200931Z.json",
+   "source": "/home/boosterk1/rebot_setup/runs/traj_scan_20261111T200931Z.json",
+   "sha256": "2fd1bc7926a75d010e04149d3e1ba0d8151a48080f7a80fa3c3f12f32e8e8f0b",
+   "bytes": 5164
+  },
+  {
+   "path": "runner_runs/traj_scan_20261111T200931Z.csv",
+   "source": "/home/boosterk1/rebot_setup/runs/traj_scan_20261111T200931Z.csv",
+   "sha256": "f4b4dcecf39f2a99edb719a406f5e1023bfa9980d4966c8282bf450dc1c7c688",
+   "bytes": 3344574
+  },
+  {
+   "path": "runner_runs/traj_print02_trace_20261111T201121Z.json",
+   "source": "/home/boosterk1/rebot_setup/runs/traj_print02_trace_20261111T201121Z.json",
+   "sha256": "fa66cb86304b6ae0eb17c8ab1e6607eced2f20d28ace64a9d10cfc7426e3b5a2",
+   "bytes": 6500
+  },
+  {
+   "path": "runner_runs/traj_print02_trace_20261111T201121Z.csv",
+   "source": "/home/boosterk1/rebot_setup/runs/traj_print02_trace_20261111T201121Z.csv",
+   "sha256": "fa792286273ea25f907c612d5b0fed357feed581cdbef71dcbf87214bfcb53b0",
+   "bytes": 2766809
+  },
+  {
+   "path": "guard/events.jsonl",
+   "source": "/home/boosterk1/.local/state/arm_guard/events.jsonl (lines in the session window)",
+   "sha256": "600d3afab09e9904fddd3c5df7c2a0c1070d465b7fb46dbcb92fe47e435b9344",
+   "bytes": 1274
+  },
+  {
+   "path": "guard/arm_guard.approved.json",
+   "source": "/home/boosterk1/Projects/rebot_crack_vision/config/robot/arm_guard.approved.json",
+   "sha256": "2d0f24d67b502f60f62e1da8478c75b4efbbccf4045f729a14d6f114e35ddae3",
+   "bytes": 649
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "schema": "crackvision.smooth_run/1",
+ "case": "spec05",
+ "events": [
+  {
+   "t_s": 9.53,
+   "what": "ready: camera + crack model up; waiting for the go at the fold"
+  },
+  {
+   "t_s": 35.16,
+   "what": "sweep stop 1/3: no crack"
+  },
+  {
+   "t_s": 48.34,
+   "what": "sweep stop 2/3: no crack"
+  },
+  {
+   "t_s": 61.95,
+   "what": "sweep stop 3/3: no crack"
+  },
+  {
+   "t_s": 61.95,
+   "what": "home: the arm returns to the fold and switches off",
+   "why": "no crack at any sweep stop"
+  }
+ ],
+ "config": {
+  "specimen": true,
+  "groove_filter": true,
+  "lift_method": "band_plane"
+ },
+ "search_stops": [
+  [
+   0.31,
+   -0.12,
+   0.25
+  ],
+  [
+   0.31,
+   0.0,
+   0.25
+  ],
+  [
+   0.31,
+   0.12,
+   0.25
+  ]
+ ],
+ "first": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/spec05_first.json",
+ "camera": {
+  "device": {
+   "name": "RealSense D405",
+   "serial": "<D405-serial-redacted>",
+   "firmware": "5.15.1.55",
+   "recommended_firmware": "unknown",
+   "product_line": "D400",
+   "product_id": "0B5B",
+   "usb_type": "3.2"
+  },
+  "sensor_options": {
+   "enable_auto_exposure": 1.0,
+   "exposure": 33000.0,
+   "gain": 16.0,
+   "visual_preset": 0.0,
+   "depth_units": 9.999999747378752e-05,
+   "hdr_enabled": 0.0,
+   "auto_exposure_limit": 165000.0,
+   "auto_gain_limit": 248.0,
+   "ae_roi": [
+    106,
+    60,
+    742,
+    420
+   ]
+  },
+  "ae_roi": null
+ },
+ "bursts": [
+  {
+   "tag": "stop 0",
+   "frames": 6,
+   "exposure_us": [
+    31979,
+    31979,
+    31979,
+    31979,
+    31979,
+    31979
+   ],
+   "gain": [
+    0
+   ],
+   "median_grey": 58.0,
+   "depth_exposure_us": [
+    31979,
+    31979,
+    31979,
+    31979,
+    31979,
+    31979
+   ],
+   "ae_settled": true,
+   "saturated_fraction": 0.2185
+  },
+  {
+   "tag": "stop 1",
+   "frames": 6,
+   "exposure_us": [
+    31979,
+    31979,
+    31979,
+    31979,
+    31979,
+    31979
+   ],
+   "gain": [
+    0
+   ],
+   "median_grey": 55.5,
+   "depth_exposure_us": [
+    31979,
+    31979,
+    31979,
+    31979,
+    31979,
+    31979
+   ],
+   "ae_settled": true,
+   "saturated_fraction": 0.0813
+  },
+  {
+   "tag": "stop 2",
+   "frames": 6,
+   "exposure_us": [
+    31979,
+    31979,
+    31979,
+    31979,
+    31979,
+    31979
+   ],
+   "gain": [
+    0
+   ],
+   "median_grey": 119.0,
+   "depth_exposure_us": [
+    31979,
+    31979,
+    31979,
+    31979,
+    31979,
+    31979
+   ],
+   "ae_settled": true,
+   "saturated_fraction": 0.0062
+  }
+ ],
+ "search": {
+  "views": []
+ },
+ "camera_dropouts": []
+}

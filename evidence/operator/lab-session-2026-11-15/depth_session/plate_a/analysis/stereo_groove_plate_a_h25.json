@@ -1,0 +1,125 @@
+{
+ "tool": "stereo_groove_study",
+ "params": {
+  "window_px": 9,
+  "window_rows": 1,
+  "step_px": 0.25,
+  "max_depth_below_mm": 14.0,
+  "max_height_above_mm": 2.0,
+  "low_level": 6.0,
+  "high_level": 248.0,
+  "min_window_valid": 0.5,
+  "min_texture": 1.5,
+  "min_score": 0.6,
+  "min_margin": 0.05,
+  "lr_tol_px": 0.75,
+  "aggregate_px": 0
+ },
+ "real": {
+  "capture": "/home/boosterk1/Projects/rebot_crack_vision/data/depth_session/plate_a/h25/stereo",
+  "plane_distance_m": 0.2476,
+  "plane": {
+   "mode": "local ring around the crack",
+   "pixels": 17867,
+   "ring_px": [
+    8,
+    40
+   ]
+  },
+  "sets": [
+   {
+    "name": "auto",
+    "exposure_us": 31979.0,
+    "frames": 15,
+    "left_median_grey": 25.1
+   },
+   {
+    "name": "exp_x4",
+    "exposure_us": 127916.0,
+    "frames": 15,
+    "left_median_grey": 35.9
+   },
+   {
+    "name": "exp_x8",
+    "exposure_us": 165000.0,
+    "frames": 15,
+    "left_median_grey": 41.9
+   }
+  ],
+  "masks": [
+   {
+    "mask": "component 1 (accepted)",
+    "pixels": 2850,
+    "chip": {
+     "measured_fraction": 1.0,
+     "below_median_mm": 0.365,
+     "below_p90_mm": 2.445
+    },
+    "auto": {
+     "pixels": 2850,
+     "measured_fraction": 0.7656,
+     "reads_groove_fraction": 0.0986,
+     "verdict": "unknown",
+     "reasons": {
+      "ok": 0.7656,
+      "no_texture": 0.0954,
+      "low_score": 0.0007,
+      "ambiguous": 0.1361,
+      "left_right": 0.0021
+     },
+     "below_median_mm": 0.123,
+     "below_p90_mm": 1.211,
+     "below_max_mm": 12.619
+    },
+    "exp_x4": {
+     "pixels": 2850,
+     "measured_fraction": 0.8084,
+     "reads_groove_fraction": 0.1333,
+     "verdict": "unknown",
+     "reasons": {
+      "ok": 0.8084,
+      "no_texture": 0.0418,
+      "low_score": 0.0018,
+      "ambiguous": 0.146,
+      "left_right": 0.0021
+     },
+     "below_median_mm": 0.181,
+     "below_p90_mm": 1.697,
+     "below_max_mm": 13.176
+    },
+    "exp_x8": {
+     "pixels": 2850,
+     "measured_fraction": 0.8147,
+     "reads_groove_fraction": 0.1579,
+     "verdict": "groove",
+     "reasons": {
+      "ok": 0.8147,
+      "no_texture": 0.0302,
+      "low_score": 0.0018,
+      "ambiguous": 0.1481,
+      "left_right": 0.0053
+     },
+     "below_median_mm": 0.235,
+     "below_p90_mm": 2.053,
+     "below_max_mm": 10.281
+    },
+    "merged": {
+     "pixels": 2850,
+     "measured_fraction": 0.8467,
+     "reads_groove_fraction": 0.1684,
+     "verdict": "groove",
+     "reasons": {
+      "ok": 0.8467,
+      "no_texture": 0.0361,
+      "low_score": 0.0007,
+      "ambiguous": 0.1158,
+      "left_right": 0.0007
+     },
+     "below_median_mm": 0.108,
+     "below_p90_mm": 1.803,
+     "below_max_mm": 13.176
+    }
+   }
+  ]
+ }
+}

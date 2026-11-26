@@ -1,0 +1,193 @@
+{
+ "schema": "crackvision.handeye_view/1",
+ "pose_id": "p10",
+ "role": "solve",
+ "captured_utc": "2026-11-15T00:38:20Z",
+ "frames": [
+  {
+   "color": "color.png",
+   "depth": "depth.png",
+   "burst_index": 1,
+   "sharpness": 737.92,
+   "frame_index": 1894,
+   "host_wall_time_ns": 1794703100492232144,
+   "color_timestamp": 1794703100.4731407,
+   "color_timestamp_domain": "global_time",
+   "depth_timestamp": 1794703100.4728365,
+   "connection": 1
+  },
+  {
+   "color": "color_1.png",
+   "depth": "depth_1.png",
+   "burst_index": 10,
+   "sharpness": 736.81,
+   "frame_index": 1903,
+   "host_wall_time_ns": 1794703100790683393,
+   "color_timestamp": 1794703100.7732136,
+   "color_timestamp_domain": "global_time",
+   "depth_timestamp": 1794703100.7729094,
+   "connection": 1
+  },
+  {
+   "color": "color_2.png",
+   "depth": "depth_2.png",
+   "burst_index": 0,
+   "sharpness": 736.42,
+   "frame_index": 1893,
+   "host_wall_time_ns": 1794703100453701557,
+   "color_timestamp": 1794703100.439799,
+   "color_timestamp_domain": "global_time",
+   "depth_timestamp": 1794703100.439495,
+   "connection": 1
+  }
+ ],
+ "burst": {
+  "n_frames": 12,
+  "kept": 3,
+  "first_frame_wall_time_ns": 1794703100453701557,
+  "last_frame_wall_time_ns": 1794703100824603503,
+  "duration_s": 0.371
+ },
+ "joint_names": [
+  "joint1",
+  "joint2",
+  "joint3",
+  "joint4",
+  "joint5",
+  "joint6"
+ ],
+ "q_measured_rad": [
+  0.292974,
+  -0.665103,
+  -0.81426,
+  0.843251,
+  0.544938,
+  -0.33093
+ ],
+ "q_measured_std_rad": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "q_measured_ptp_rad": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "n_state_samples": 10,
+ "state_wall_time_ns": [
+  1794703100315723688,
+  1794703100790259497
+ ],
+ "state_velocity_max_rad_s": 0.00733,
+ "q_planned_rad": [
+  0.294529,
+  -0.658764,
+  -0.82903,
+  0.835302,
+  0.548515,
+  -0.329904
+ ],
+ "q_reference_rad": [
+  0.294529,
+  -0.658764,
+  -0.82903,
+  0.835302,
+  0.548515,
+  -0.329904
+ ],
+ "measured_minus_planned_rad": [
+  -0.00155,
+  -0.00634,
+  0.01477,
+  0.00795,
+  -0.00358,
+  -0.00103
+ ],
+ "T_base_link_gripper_link": [
+  [
+   0.779001944,
+   0.071805395,
+   -0.622896425,
+   0.241232374
+  ],
+  [
+   -0.306449803,
+   -0.823090152,
+   -0.478132951,
+   -0.02650601
+  ],
+  [
+   -0.547032439,
+   0.563352986,
+   -0.61918408,
+   0.240236141
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "kinematic_model_sha256": "697012de95acb99bda4a257d327c955a174a5b528dbefd2e9a9aafc1851e5c5b",
+ "color_intrinsics": {
+  "fx": 436.2304382324219,
+  "fy": 435.7750244140625,
+  "ppx": 418.736083984375,
+  "ppy": 248.59432983398438,
+  "model": "distortion.inverse_brown_conrady",
+  "coeffs": [
+   -0.05390405282378197,
+   0.05609230697154999,
+   0.0004913255106657743,
+   0.0002767232072073966,
+   -0.017763759940862656
+  ],
+  "width": 848,
+  "height": 480
+ },
+ "depth_scale_m_per_unit": 9.999999747378752e-05,
+ "depth_aligned_to": "color",
+ "device": {
+  "name": "RealSense D405",
+  "serial": "<D405-serial-redacted>",
+  "firmware": "5.15.1.55",
+  "recommended_firmware": "unknown",
+  "product_line": "D400",
+  "product_id": "0B5B",
+  "usb_type": "3.2"
+ },
+ "runner": {
+  "script_version": "2026-11-11.2",
+  "simulated": false,
+  "segment_kind": "trajectory",
+  "t_s": 55.5901
+ },
+ "exposure": {
+  "depth_exposure_us": 31979.0,
+  "depth_gain": 34.0,
+  "median_grey": 60.0,
+  "saturated_fraction": 0.0841
+ },
+ "charuco": {
+  "corners": 25,
+  "of": 25,
+  "markers": 18,
+  "reprojection_rms_px": 0.165,
+  "board_distance_m": 0.3593,
+  "board_sha256": "9ab1252b1a4cba3507d343cbe351a1af29b1062172bb1ff2b709bd61dfb4f986"
+ },
+ "session": "he01",
+ "plan": {
+  "file": "solve_r1_02.json",
+  "batch": 2,
+  "dwell_s": 4.0
+ }
+}

@@ -1,0 +1,94 @@
+/home/boosterk1/miniconda3/envs/crackvision/lib/python3.11/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+runner CSV: /home/boosterk1/rebot_setup/runs/traj_tr18_obs_first_20261118T215421Z.csv
+runner CSV traj_tr18_obs_first_20261118T215421Z.csv: clock offset from 45 states, residual max 2.54 ms
+Trainer 'nnUNetTrainerSaveEvery10' not found in nnunetv2.training.nnUNetTrainer.
+Searching in external trainer paths from environment variable 'nnUNet_extTrainer'...
+Searching in: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+Searching for class nnUNetTrainerSaveEvery10 in folder /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer with current module None
+  Inspecting module: nnUNetTrainerSaveEvery10
+Found class nnUNetTrainerSaveEvery10 in nnUNetTrainerSaveEvery10
+Using trainer 'nnUNetTrainerSaveEvery10' from: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+model warm-up: 11.4 s
+  0000: on_trace=False full_frame   c_meas=None b=None  proc=1375 ms 
+  0001: on_trace=False full_frame   c_meas=None b=None  proc=1235 ms 
+  0002: on_trace=False full_frame   c_meas=None b=None  proc=1279 ms 
+  0003: on_trace=False full_frame   c_meas=-14.47 b=None  proc=1407 ms 
+  0004: on_trace=False full_frame   c_meas=None b=None  proc=1779 ms 
+  0005: on_trace=False roi          c_meas=-5.595 b=None  proc=351 ms 
+  0006: on_trace=False roi          c_meas=3.4571 b=None  proc=407 ms 
+  0007: on_trace=False roi          c_meas=4.5222 b=None  proc=408 ms 
+  0008: on_trace=False roi          c_meas=5.8335 b=None  proc=335 ms 
+  0009: on_trace=False roi          c_meas=10.8941 b=None  proc=424 ms 
+  0010: on_trace=False roi          c_meas=11.2071 b=None  proc=392 ms 
+  0011: on_trace=False roi          c_meas=7.6368 b=None  proc=401 ms 
+  0012: on_trace=False roi          c_meas=7.4673 b=None  proc=387 ms 
+  0013: on_trace=False roi          c_meas=5.9099 b=None  proc=359 ms 
+  0014: on_trace=False full_frame   c_meas=None b=None  proc=177 ms 
+  0015: on_trace=True  roi          c_meas=4.5747 b=[5.09933, -6.85057] ['used', 'used'] proc=329 ms 
+  0016: on_trace=False roi          c_meas=5.3942 b=None  proc=409 ms 
+  0017: on_trace=True  roi          c_meas=5.3543 b=[5.02984, -7.37532] ['used', 'used'] proc=345 ms 
+  0018: on_trace=True  roi          c_meas=5.2684 b=[4.66019, -7.56624] ['used', 'used'] proc=388 ms 
+  0019: on_trace=True  roi          c_meas=4.4398 b=[5.72003, -7.52153] ['used', 'used'] proc=419 ms 
+  0020: on_trace=True  roi          c_meas=7.2504 b=[7.87825, -7.47846] ['used', 'used'] proc=413 ms 
+  0021: on_trace=True  roi          c_meas=8.8257 b=[8.68465, -7.53458] ['used', 'used'] proc=364 ms 
+  0022: on_trace=True  roi          c_meas=9.758 b=[10.17718, -7.43818] ['used', 'used'] proc=361 ms 
+  0023: on_trace=True  roi          c_meas=8.7391 b=[9.46627, -7.20476] ['used', 'used'] proc=416 ms 
+  0024: on_trace=True  roi          c_meas=6.4201 b=[7.04405, -6.47934] ['used', 'used'] proc=461 ms 
+  0025: on_trace=True  roi          c_meas=2.8761 b=[4.82268, -6.4027] ['used', 'used'] proc=361 ms 
+  0026: on_trace=True  roi          c_meas=7.0825 b=[5.607, -6.47494] ['used', 'used'] proc=482 ms 
+  0027: on_trace=True  roi          c_meas=7.5386 b=[6.7722, -6.41909] ['used', 'used'] proc=525 ms 
+  0028: on_trace=True  roi          c_meas=8.4079 b=[8.20322, -5.93226] ['used', 'used'] proc=418 ms 
+  0029: on_trace=True  roi          c_meas=5.9627 b=[6.99188, -5.89629] ['used', 'used'] proc=429 ms 
+  0030: on_trace=True  roi          c_meas=5.8201 b=[6.587, -5.73652] ['used', 'used'] proc=420 ms 
+  0031: on_trace=True  roi          c_meas=6.6302 b=[7.09743, -5.66465] ['used', 'used'] proc=465 ms 
+  0032: on_trace=True  roi          c_meas=6.024 b=[6.8769, -5.54427] ['used', 'used'] proc=399 ms 
+  0033: on_trace=True  roi          c_meas=7.8555 b=[5.76865, -5.60312] ['used', 'used'] proc=481 ms 
+  0034: on_trace=True  roi          c_meas=4.1828 b=[3.32343, -4.93938] ['used', 'used'] proc=470 ms 
+  0035: on_trace=True  roi          c_meas=1.3403 b=[2.64497, -4.91249] ['used', 'used'] proc=414 ms 
+  0036: on_trace=True  roi          c_meas=5.5731 b=[2.7233, -4.60807] ['used', 'used'] proc=401 ms 
+  0037: on_trace=True  roi          c_meas=8.203 b=[2.82444, -4.4349] ['used', 'used'] proc=393 ms 
+  0038: on_trace=True  roi          c_meas=5.478 b=[6.2933, -4.11123] ['used', 'used'] proc=401 ms 
+  0039: on_trace=True  roi          c_meas=6.4695 b=[5.83636, -3.87308] ['used', 'used'] proc=429 ms 
+  0040: on_trace=True  roi          c_meas=7.9721 b=[7.32012, -3.64486] ['used', 'used'] proc=494 ms 
+  0041: on_trace=True  roi          c_meas=8.5931 b=[8.17944, -3.41337] ['used', 'used'] proc=413 ms 
+  0042: on_trace=True  roi          c_meas=8.4474 b=[8.80806, -3.22636] ['used', 'used'] proc=449 ms 
+  0043: on_trace=True  roi          c_meas=8.5307 b=[8.86397, -3.15404] ['used', 'used'] proc=364 ms 
+  0044: on_trace=True  roi          c_meas=7.9072 b=[8.28342, -3.10617] ['used', 'used'] proc=354 ms 
+  0045: on_trace=True  roi          c_meas=8.2501 b=[8.30216, -3.04627] ['used', 'used'] proc=376 ms 
+  0046: on_trace=False roi          c_meas=6.0349 b=None  proc=423 ms 
+  0047: on_trace=False roi          c_meas=8.6984 b=None  proc=348 ms 
+  0048: on_trace=False roi          c_meas=10.48 b=None  proc=423 ms 
+  0049: on_trace=False roi          c_meas=12.0636 b=None  proc=370 ms 
+  0050: on_trace=False roi          c_meas=12.5763 b=None  proc=357 ms 
+  0051: on_trace=False roi          c_meas=14.1453 b=None  proc=343 ms 
+replay vs offline (max |diff|):
+  c_joint          n= 52 max 1.0065 (frame 0034)  median 0.0526
+  h_joint          n= 52 max 0.9716 (frame 0047)  median 0.0156
+  plan_arc_mm      n= 52 max 0.316 (frame 0028)  median 0.059
+  c_meas           n= 47 max 1.0469 (frame 0045)  median 0.0568
+  h_meas           n= 47 max 0.1008 (frame 0051)  median 0.0096
+  var_c            n= 47 max 12.05741 (frame 0037)  median 0.00011
+  var_h            n= 47 max 0.0005 (frame 0045)  median 4e-05
+  b_post[c]        n= 28 max 4.743617 (frame 0025)  median 0.128441
+  b_post[h]        n= 28 max 0.54064 (frame 0028)  median 0.065413
+  total_post[c]    n= 28 max 4.748597 (frame 0025)  median 0.108565
+  total_post[h]    n= 28 max 0.502168 (frame 0017)  median 0.044482
+  P_post[c]        n= 28 max 2.920553 (frame 0025)  median 0.001687
+  mismatches: {"on_trace": ["0015", "0045"], "stage": ["0005: full_frame vs roi", "0006: full_frame vs roi", "0007: full_frame vs roi", "0008: full_frame vs roi", "0009: full_frame vs roi", "0010: full_frame vs roi", "0011: full_frame vs roi", "0012: full_frame vs roi", "0013: full_frame vs roi", "0015: full_frame vs roi", "0016: full_frame vs roi", "0017: full_frame vs roi", "0018: full_frame vs roi", "0019: full_frame vs roi", "0020: full_frame vs roi", "0021: full_frame vs roi", "0022: full_frame vs roi", "0023: roi_fallback vs roi", "0024: roi_fallback vs roi", "0025: full_frame vs roi", "0026: full_frame vs roi", "0027: full_frame vs roi", "0028: full_frame vs roi", "0029: full_frame vs roi", "0030: full_frame vs roi", "0031: roi_fallback vs roi", "0032: full_frame vs roi", "0033: full_frame vs roi", "0034: full_frame vs roi", "0035: full_frame vs roi", "0036: full_frame vs roi", "0037: roi_fallback vs roi", "0038: roi_fallback vs roi", "0039: roi_fallback vs roi", "0040: roi_fallback vs roi", "0041: roi_fallback vs roi", "0042: roi_fallback vs roi", "0043: full_frame vs roi", "0044: full_frame vs roi", "0045: full_frame vs roi", "0046: full_frame vs roi", "0047: roi_fallback vs roi", "0048: roi_fallback vs roi", "0049: roi_fallback vs roi", "0050: roi_fallback vs roi", "0051: roi_fallback vs roi"], "status": ["0024: ['gated', 'used'] vs ['used', 'used']", "0025: ['gated', 'used'] vs ['used', 'used']"]}
+replay vs live log (max |diff|):
+  c_joint          n= 51 max 0.2507 (frame 0003)  median 0.0179
+  h_joint          n= 51 max 0.3308 (frame 0006)  median 0.0099
+  plan_arc_mm      n= 51 max 0.018 (frame 0033)  median 0.005
+  c_meas           n= 46 max 0.1854 (frame 0006)  median 0.0
+  h_meas           n= 46 max 0.0088 (frame 0006)  median 0.0
+  var_c            n= 46 max 7e-05 (frame 0006)  median 0.0
+  var_h            n= 46 max 3e-05 (frame 0006)  median 0.0
+  b_post[c]        n= 28 max 0.11269 (frame 0034)  median 0.015725
+  b_post[h]        n= 28 max 0.48649 (frame 0017)  median 0.007845
+  total_post[c]    n= 28 max 0.1492 (frame 0037)  median 0.0047
+  total_post[h]    n= 28 max 0.4864 (frame 0017)  median 0.0059
+  P_post[c]        n= 28 max 0.16536 (frame 0017)  median 0.00015
+  mismatches: {"on_trace": ["0015", "0045"], "measured_only_in_one": ["0005"]}
+latency: {"processing_ms": {"n": 52, "median": 408.5, "p95": 1321.8, "max": 1779.0}, "inference_ms": {"n": 52, "median": 214.2, "p95": 950.1, "max": 1215.7}, "latency_ms": {"n": 52, "median": 408.5, "p95": 1321.8, "max": 1779.0}}
+-> /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/replay_tr18_obs/tr18_obs_replay.json

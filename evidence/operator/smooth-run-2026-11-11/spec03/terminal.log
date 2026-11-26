@@ -1,0 +1,54 @@
+smooth spec03: camera + crack model starting (log /home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/spec03_smooth.log)
+[   9.4 s] ready: camera + crack model up; waiting for the go at the fold
+run-trajectory: spec03_first.json at 1/2 speed. Base clamped? Area clear? Hand near the 24 V switch.
+gains override for this run: j2 kp 100 kd 4, j3 kp 80 kd 4
+pre-checks OK; path OK: trajectory spec03_first.json (2 points, purpose 'test', x2 slower): approach 9.8 s, trajectory 1.0 s; gripper stays >= 0.04 m above the base plane
+arm_guard pre-flight OK: 3155 command cycles x 7 motors accepted; keep-out margin >= 41 mm
+speed x1: planned peaks j1 0.07, j2 0.27, j3 0.24, j4 0.22, j5 0.00, j6 0.01, j7 0.00 rad/s; velocity aborts 1.00 (J1-J3) / 1.60 (J4-J7) rad/s; tracking abort 0.1 rad
+start: j1 +0.011, j2 +0.000, j3 +0.000, j4 +0.000, j5 +0.000, j6 +0.000, j7 +0.000
+ABORT -> controlled PARK back to this start pose, then all motors off. 24 V switch = e-stop: cutting it while raised DROPS the arm.
+confirmation: the operator's go, given in chat: 'operator ran run-trajectory.sh'
+mode: enable, move to zero over 3.0 s, HOLD; the demo starts when /home/boosterk1/rebot_setup/runs/DEMO_GO appears (the operator's second go), or everything is disabled after 300 s
+chain: after the first segment the arm HOLDS and plays /home/boosterk1/rebot_setup/runs/chain_spec03_20261111T211627Z/seg_NNN.json as they appear (each checked first); /home/boosterk1/rebot_setup/runs/chain_spec03_20261111T211627Z/finish or 120 s without one -> back to the fold
+all 7 motors ENABLED, holding the start pose; settling 1.0 s
+at zero, HOLDING; waiting for the operator's go
+
+>>> Holding at zero. Press Enter to run the trajectory, or type stop + Enter to switch off.
+second go received: ''; starting the demo
+>>> stop + Enter = park to the fold and switch off.  off + Enter = switch off NOW (support the arm: it drops).
+chain: segment 0 done; HOLDING, waiting for seg_001.json or finish
+[  32.4 s] sweep stop 1/3: crack seen  length_mm=144, p=0.92, centre_m=[0.3293, -0.044, -0.0203], edge=False
+chain: seg_001.json found; checking it while holding
+chain: seg_001.json accepted (5.6 s, guard keep-out >= 118 mm); playing
+chain: segment 1 done; HOLDING, waiting for seg_002.json or finish
+[  40.6 s] sweep stop 2/3: crack seen  length_mm=148, p=0.91, centre_m=[0.3362, -0.0125, -0.0067], edge=False
+chain: seg_002.json found; checking it while holding
+chain: seg_002.json accepted (5.6 s, guard keep-out >= 118 mm); playing
+chain: segment 2 done; HOLDING, waiting for seg_003.json or finish
+[  48.7 s] sweep stop 3/3: no crack
+[  48.7 s] whole crack from 2 view(s)  length_mm=148, centre_m=[0.333, -0.029, -0.007]
+[  49.1 s] moving in: camera 20 cm above the crack  seconds=4.0
+chain: seg_003.json found; checking it while holding
+chain: seg_003.json accepted (8.1 s, guard keep-out >= 60 mm); playing
+chain: segment 3 done; HOLDING, waiting for seg_004.json or finish
+    crack filter: 1 of 4 component(s) accepted (5 in the raw mask); depth used
+      #1 L 163 mm W 5.8 mm p 0.93 ridge 1.00 asym 0.05 tort 1.09 wcv 0.30 z 20 cm groove ? (narrow)
+      #4 L 276 mm W 30.2 mm p 0.85 ridge 0.97 asym 0.00 tort 1.08 wcv 0.45 z 138 cm groove ? (narrow) rejected: out_of_working_range,depth_step,too_wide_mm
+      #3 L 83 mm W 5.1 mm p 0.83 ridge 0.98 tort 1.10 wcv 0.37 z 24 cm RAISED rejected: raised
+      #2 L 32 mm W 6.9 mm p 0.83 ridge 0.98 tort 1.07 wcv 0.29 z 23 cm JOINT? groove ? (narrow) rejected: text_like
+[  61.2 s] scan: crack confirmed close up  accepted=1
+[  63.1 s] tracing the crack  length_mm=121, hover_cm=8.0, tilt_deg=0.0, seconds=12.4, hover_floor_3sigma_cm=6.5
+chain: seg_004.json found; checking it while holding
+chain: seg_004.json accepted (24.9 s, guard keep-out >= 18 mm); playing
+chain: segment 4 done; HOLDING, waiting for seg_005.json or finish
+[  92.8 s] home: the arm returns to the fold and switches off  why=trace done
+chain: finish: returning to the fold
+all motors DISABLED (confirmed): j1, j2, j3, j4, j5, j6, j7
+outcome: completed
+max |ref-pos| per joint: j1 0.011, j2 0.075, j3 0.022, j4 0.019, j5 0.006, j6 0.005, j7 0.001; max gap 26.0 ms; csv /home/boosterk1/rebot_setup/runs/traj_spec03_first_20261111T211638Z.csv
+summary: /home/boosterk1/rebot_setup/runs/traj_spec03_first_20261111T211638Z.json
+
+all motors DISABLED (confirmed): j1, j2, j3, j4, j5, j6, j7
+outcome: completed
+smooth spec03: arm run exit 0, smooth_run exit 0; record /home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/spec03_smooth/smooth_run.json
+  trace preview /home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/spec03_smooth/trace_preview.png

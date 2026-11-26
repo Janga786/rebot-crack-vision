@@ -1,0 +1,14 @@
+/home/boosterk1/miniconda3/envs/crackvision/lib/python3.11/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+Trainer 'nnUNetTrainerSaveEvery10' not found in nnunetv2.training.nnUNetTrainer.
+Searching in external trainer paths from environment variable 'nnUNet_extTrainer'...
+Searching in: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+Searching for class nnUNetTrainerSaveEvery10 in folder /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer with current module None
+  Inspecting module: nnUNetTrainerSaveEvery10
+Found class nnUNetTrainerSaveEvery10 in nnUNetTrainerSaveEvery10
+Using trainer 'nnUNetTrainerSaveEvery10' from: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+captured case print02: frame 4/10 (sharpest), arm at [-0.06, -1.428, -1.23, 1.153, 0.007, 0.027] (scan pose [-0.068, -1.396, -1.241, 1.154, 0.007, 0.028])
+crack filter: 1 of 2 component(s) accepted (6 in the raw mask); depth used
+  #1 L 143 mm W 7.3 mm p 0.92 ridge 1.00 asym 0.04 tort 1.09 wcv 0.22 z 25 cm groove ? (narrow)
+  #2 L 206 mm W 23.7 mm p 0.78 ridge 1.00 asym 0.01 tort 1.03 wcv 0.27 z 116 cm JOINT? no groove rejected: low_confidence,out_of_working_range,depth_step,too_wide_mm,no_groove
+perception: 1 crack component(s); overlay data/paths/print02_paths_overlay.png

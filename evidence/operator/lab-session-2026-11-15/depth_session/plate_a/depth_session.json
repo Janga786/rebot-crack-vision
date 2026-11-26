@@ -1,0 +1,505 @@
+{
+ "schema": "crackvision.depth_session/1",
+ "case": "plate_a",
+ "created_utc": "2026-11-15T01:01:05Z",
+ "end_effector": {
+  "file": "/home/boosterk1/Projects/rebot_crack_vision/config/robot/end_effector.handeye_20261115.yaml",
+  "sha256": "1ecad976135e51c03462ee7be5427bcb85fe7c92d238c5c3b810e49165f93569"
+ },
+ "plan_centre_m": [
+  0.25,
+  0.0
+ ],
+ "events": [
+  {
+   "t_s": 3.24,
+   "what": "ready: camera checked; waiting for the go at the fold",
+   "views": "h30,h25"
+  },
+  {
+   "t_s": 22.01,
+   "what": "at h30: capturing",
+   "camera": [
+    0.25,
+    0.0,
+    0.315
+   ]
+  },
+  {
+   "t_s": 41.62,
+   "what": "h30 done",
+   "burst": 30,
+   "stereo": "ok",
+   "plate": "centre [0.29692, -0.02749] top z 0.02153 tilt 2.549 deg"
+  },
+  {
+   "t_s": 41.91,
+   "what": "re-centred on the measured plate",
+   "shift_mm": 54.4
+  },
+  {
+   "t_s": 52.13,
+   "what": "at h25: capturing",
+   "camera": [
+    0.297,
+    -0.027,
+    0.265
+   ]
+  },
+  {
+   "t_s": 74.69,
+   "what": "h25 done",
+   "burst": 30,
+   "stereo": "ok",
+   "plate": "centre [0.29841, -0.0291] top z 0.02146 tilt 3.296 deg"
+  },
+  {
+   "t_s": 74.69,
+   "what": "home: the arm returns to the fold and switches off",
+   "why": "all views captured"
+  }
+ ],
+ "views": [
+  {
+   "name": "h30",
+   "height_m": 0.3,
+   "planned_camera_m": [
+    0.25,
+    0.0,
+    0.315
+   ],
+   "burst": {
+    "frames": 30,
+    "dir": "burst",
+    "usb": "3.2",
+    "exposure_us_median": 31979.0,
+    "median_grey": 42.0,
+    "sensor_options": {
+     "enable_auto_exposure": 1.0,
+     "exposure": 33000.0,
+     "gain": 16.0,
+     "visual_preset": 0.0,
+     "depth_units": 9.999999747378752e-05,
+     "hdr_enabled": 0.0,
+     "auto_exposure_limit": 165000.0,
+     "auto_gain_limit": 248.0,
+     "ae_roi": [
+      106,
+      60,
+      742,
+      420
+     ]
+    },
+    "ae_roi": null
+   },
+   "stereo": {
+    "dir": "stereo",
+    "sets": [
+     {
+      "name": "auto",
+      "exposure_us": 31979.0,
+      "left_median_grey": 24.0,
+      "left_saturated_fraction": 0.0
+     },
+     {
+      "name": "exp_x4",
+      "exposure_us": 127916.0,
+      "left_median_grey": 36.0,
+      "left_saturated_fraction": 0.0
+     },
+     {
+      "name": "exp_x8",
+      "exposure_us": 165000.0,
+      "left_median_grey": 41.0,
+      "left_saturated_fraction": 0.0
+     }
+    ],
+    "options_restored": {
+     "exposure": 33000.0,
+     "enable_auto_exposure": 1.0
+    },
+    "options_after": {
+     "enable_auto_exposure": 1.0,
+     "exposure": 33000.0,
+     "gain": 16.0,
+     "depth_units": 9.999999747378752e-05,
+     "visual_preset": 0.0,
+     "hdr_enabled": 0.0
+    },
+    "restore_errors": {}
+   },
+   "q_measured_rad": [
+    -0.03052,
+    -0.86271,
+    -0.90467,
+    1.08129,
+    0.01087,
+    -0.00668
+   ],
+   "q_spread_mrad": 0.0,
+   "q_minus_planned_mrad": [
+    7.0,
+    0.7,
+    13.7,
+    2.5,
+    -0.4,
+    -3.3
+   ],
+   "camera_measured_m": [
+    0.2492,
+    0.0021,
+    0.3092
+   ],
+   "plate": {
+    "registered": true,
+    "registration": {
+     "method": "outline+fiducials",
+     "reproj_px_rms": 0.845,
+     "reproj_px_max": 1.02,
+     "pnp_reproj_px_rms": 0.538,
+     "plane_rms_mm": 0.459,
+     "plane_inliers": 19620,
+     "pnp_vs_plane_normal_deg": 1.34,
+     "candidates": 4,
+     "parallax_shift_mm": 0.196,
+     "hidden_fiducials": [],
+     "fiducials_rc": [
+      [
+       229.51,
+       361.51
+      ],
+      [
+       236.41,
+       562.94
+      ],
+      [
+       108.5,
+       554.55
+      ],
+      [
+       105.0,
+       365.1
+      ]
+     ],
+     "R": [
+      [
+       0.99882,
+       0.029578,
+       -0.038523
+      ],
+      [
+       0.030984,
+       -0.998856,
+       0.03642
+      ],
+      [
+       -0.037401,
+       -0.037571,
+       -0.998594
+      ]
+     ],
+     "t_m": [
+      -0.04683,
+      -0.004436,
+      0.291622
+     ],
+     "warnings": []
+    },
+    "centre_m": [
+     0.29692,
+     -0.02749,
+     0.02153
+    ],
+    "top_z_m": 0.02153,
+    "tilt_deg": 2.549,
+    "yaw_long_side_deg": -91.51,
+    "crack_dir_xy": [
+     -0.2273,
+     -0.9738
+    ],
+    "T_base_plate": [
+     [
+      -0.026335,
+      0.999433,
+      -0.020968,
+      0.248919
+     ],
+     [
+      -0.998905,
+      -0.025498,
+      0.039224,
+      0.048701
+     ],
+     [
+      0.038667,
+      0.021978,
+      0.99901,
+      0.017528
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "surface": {
+     "plain_pixels": 20019,
+     "one_frame": {
+      "valid_fraction": 1.0,
+      "rms_mm": 0.7131,
+      "p95_abs_mm": 1.4492,
+      "bias_mm": -0.1069
+     },
+     "fused": {
+      "valid_fraction": 1.0,
+      "rms_mm": 0.4891,
+      "p95_abs_mm": 1.0036,
+      "bias_mm": -0.1592
+     },
+     "frames": 30
+    }
+   }
+  },
+  {
+   "name": "h25",
+   "height_m": 0.25,
+   "planned_camera_m": [
+    0.2969,
+    -0.0275,
+    0.265
+   ],
+   "burst": {
+    "frames": 30,
+    "dir": "burst",
+    "usb": "3.2",
+    "exposure_us_median": 31979.0,
+    "median_grey": 46.0,
+    "sensor_options": {
+     "enable_auto_exposure": 1.0,
+     "exposure": 33000.0,
+     "gain": 16.0,
+     "visual_preset": 0.0,
+     "depth_units": 9.999999747378752e-05,
+     "hdr_enabled": 0.0,
+     "auto_exposure_limit": 165000.0,
+     "auto_gain_limit": 248.0,
+     "ae_roi": [
+      106,
+      60,
+      742,
+      420
+     ]
+    },
+    "ae_roi": null
+   },
+   "stereo": {
+    "dir": "stereo",
+    "sets": [
+     {
+      "name": "auto",
+      "exposure_us": 31979.0,
+      "left_median_grey": 25.0,
+      "left_saturated_fraction": 0.0
+     },
+     {
+      "name": "exp_x4",
+      "exposure_us": 127916.0,
+      "left_median_grey": 36.0,
+      "left_saturated_fraction": 0.0
+     },
+     {
+      "name": "exp_x8",
+      "exposure_us": 165000.0,
+      "left_median_grey": 42.0,
+      "left_saturated_fraction": 0.0
+     }
+    ],
+    "options_restored": {
+     "exposure": 33000.0,
+     "enable_auto_exposure": 1.0
+    },
+    "options_after": {
+     "enable_auto_exposure": 1.0,
+     "exposure": 33000.0,
+     "gain": 16.0,
+     "depth_units": 9.999999747378752e-05,
+     "visual_preset": 0.0,
+     "hdr_enabled": 0.0
+    },
+    "restore_errors": {}
+   },
+   "hd": {
+    "frames": 15,
+    "dir": "hd"
+   },
+   "q_measured_rad": [
+    -0.10491,
+    -1.03819,
+    -0.79137,
+    0.76696,
+    0.0246,
+    0.01402
+   ],
+   "q_spread_mrad": 2.29,
+   "q_minus_planned_mrad": [
+    7.0,
+    6.6,
+    -7.2,
+    3.4,
+    -1.5,
+    -6.8
+   ],
+   "camera_measured_m": [
+    0.2967,
+    -0.0246,
+    0.2693
+   ],
+   "plate": {
+    "registered": true,
+    "registration": {
+     "method": "outline+fiducials",
+     "reproj_px_rms": 0.668,
+     "reproj_px_max": 0.919,
+     "pnp_reproj_px_rms": 0.719,
+     "plane_rms_mm": 0.418,
+     "plane_inliers": 19280,
+     "pnp_vs_plane_normal_deg": 2.27,
+     "candidates": 4,
+     "parallax_shift_mm": 0.179,
+     "hidden_fiducials": [],
+     "fiducials_rc": [
+      [
+       328.39,
+       315.22
+      ],
+      [
+       315.6,
+       547.91
+      ],
+      [
+       168.53,
+       523.98
+      ],
+      [
+       184.46,
+       305.77
+      ]
+     ],
+     "R": [
+      [
+       0.996756,
+       -0.064914,
+       -0.04758
+      ],
+      [
+       -0.064113,
+       -0.997777,
+       0.018183
+      ],
+      [
+       -0.048654,
+       -0.015073,
+       -0.998702
+      ]
+     ],
+     "t_m": [
+      -0.06778,
+      0.055082,
+      0.252221
+     ],
+     "warnings": []
+    },
+    "centre_m": [
+     0.29841,
+     -0.0291,
+     0.02146
+    ],
+    "top_z_m": 0.02146,
+    "tilt_deg": 3.296,
+    "yaw_long_side_deg": -91.8,
+    "crack_dir_xy": [
+     -0.2324,
+     -0.9726
+    ],
+    "T_base_plate": [
+     [
+      -0.031393,
+      0.99923,
+      -0.023555,
+      0.250808
+     ],
+     [
+      -0.998169,
+      -0.030123,
+      0.052448,
+      0.047265
+     ],
+     [
+      0.051698,
+      0.025158,
+      0.998346,
+      0.01632
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "surface": {
+     "plain_pixels": 28943,
+     "one_frame": {
+      "valid_fraction": 1.0,
+      "rms_mm": 0.5792,
+      "p95_abs_mm": 1.1522,
+      "bias_mm": 0.0467
+     },
+     "fused": {
+      "valid_fraction": 1.0,
+      "rms_mm": 0.4774,
+      "p95_abs_mm": 0.8853,
+      "bias_mm": 0.034
+     },
+     "frames": 30
+    }
+   }
+  }
+ ],
+ "recentred": {
+  "measured_centre_m": [
+   0.2969,
+   -0.0275
+  ],
+  "shift_mm": 54.4,
+  "across_xy": [
+   0.9738,
+   -0.2273
+  ]
+ },
+ "result": "completed",
+ "analysis": {
+  "depth_benchmark": {
+   "exit": 0,
+   "json": "analysis/depth_benchmark_plate_a_real.json",
+   "tail": ""
+  },
+  "stereo": {
+   "h30": {
+    "exit": 0,
+    "json": "analysis/stereo_groove_plate_a_h30.json",
+    "tail": ""
+   },
+   "h25": {
+    "exit": 0,
+    "json": "analysis/stereo_groove_plate_a_h25.json",
+    "tail": ""
+   }
+  },
+  "depth_benchmark_hd": {
+   "exit": 0,
+   "json": "analysis/depth_benchmark_plate_a_hd_real.json"
+  }
+ }
+}

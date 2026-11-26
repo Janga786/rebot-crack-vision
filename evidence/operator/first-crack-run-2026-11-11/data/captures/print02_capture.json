@@ -1,0 +1,83 @@
+{
+  "schema": "crackvision.capture_3d/1",
+  "case_id": "print02",
+  "synthetic": false,
+  "image": {
+    "height": 480,
+    "width": 848
+  },
+  "color_intrinsics": {
+    "fx": 436.2304382324219,
+    "fy": 435.7750244140625,
+    "ppx": 418.736083984375,
+    "ppy": 248.59432983398438,
+    "model": "distortion.inverse_brown_conrady",
+    "coeffs": [
+      -0.05390405282378197,
+      0.05609230697154999,
+      0.0004913255106657743,
+      0.0002767232072073966,
+      -0.017763759940862656
+    ],
+    "width": 848,
+    "height": 480
+  },
+  "depth": {
+    "file": "data/camera/print02/print02_depth.png",
+    "depth_scale_m_per_unit": 9.999999747378752e-05,
+    "aligned_to": "color"
+  },
+  "source": {
+    "kind": "d405_live",
+    "ref": "<D405-serial-redacted>",
+    "frame_index": 8
+  },
+  "capture_stamp_ns": 1794427799037869437,
+  "clock": "utc_epoch_ns",
+  "robot": {
+    "joint_names": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6"
+    ],
+    "positions_rad": [
+      -0.059892,
+      -1.427672,
+      -1.229687,
+      1.153391,
+      0.006676,
+      0.026512
+    ],
+    "stamp_ns": 1794427799037653013,
+    "stamp_source": "demo_move_state_file",
+    "kinematic_model": {
+      "path": "presentation/sim/reBot_B601_DM_with_gripper.urdf",
+      "sha256": "697012de95acb99bda4a257d327c955a174a5b528dbefd2e9a9aafc1851e5c5b"
+    }
+  },
+  "end_effector": {
+    "path": "config/robot/end_effector.yaml",
+    "sha256": "c8133145469e3662c501c5bfe60e7a8cc6b66be7d809b50fc02f3ad70e6bb877",
+    "wrist_camera_value_status": "nominal",
+    "tool_value_status": "nominal"
+  },
+  "camera_optical": {
+    "T_camera_link_camera_color_optical_frame": {
+      "xyz_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat_xyzw": [
+        -0.5,
+        0.4999999999999999,
+        -0.5,
+        0.5000000000000001
+      ]
+    },
+    "source": "nominal_d405"
+  }
+}

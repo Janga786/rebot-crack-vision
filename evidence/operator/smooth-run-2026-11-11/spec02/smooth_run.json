@@ -1,0 +1,113 @@
+{
+ "schema": "crackvision.smooth_run/1",
+ "case": "spec02",
+ "events": [
+  {
+   "t_s": 11.02,
+   "what": "ready: camera + crack model up; waiting for the go at the fold"
+  },
+  {
+   "t_s": 30.56,
+   "what": "search stop 1/6: looking",
+   "camera_m": [
+    0.26,
+    -0.15,
+    0.25
+   ]
+  },
+  {
+   "t_s": 31.63,
+   "what": "CRACK FOUND at stop 1: search stops here",
+   "length_mm": 130,
+   "p": 0.93,
+   "centre_m": [
+    0.3185,
+    -0.0595,
+    -0.0196
+   ],
+   "edge": false
+  },
+  {
+   "t_s": 32.36,
+   "what": "scan height raised to 16 cm",
+   "why": "15 cm: gripper_link would go to z 0.038 m on the way to the scan pose (floor 0.04 m): raise --scan-view-m"
+  },
+  {
+   "t_s": 32.37,
+   "what": "moving in: camera 16 cm above the crack",
+   "seconds": 3.9
+  },
+  {
+   "t_s": 44.05,
+   "what": "scan: crack confirmed close up",
+   "accepted": 1
+  },
+  {
+   "t_s": 44.08,
+   "what": "home: the arm returns to the fold and switches off",
+   "why": "path3d failed"
+  }
+ ],
+ "config": {
+  "specimen": true,
+  "groove_filter": true,
+  "lift_method": "band_plane"
+ },
+ "search_stops": [
+  [
+   0.26,
+   -0.15,
+   0.25
+  ],
+  [
+   0.26,
+   0.0,
+   0.25
+  ],
+  [
+   0.26,
+   0.15,
+   0.25
+  ],
+  [
+   0.36,
+   0.15,
+   0.25
+  ],
+  [
+   0.36,
+   0.0,
+   0.25
+  ],
+  [
+   0.36,
+   -0.15,
+   0.25
+  ]
+ ],
+ "first": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/spec02_first.json",
+ "search": {
+  "found_at_stop": 0,
+  "located": {
+   "crack_px": 2816,
+   "centroid_px": [
+    233.9,
+    237.5
+   ],
+   "depth_m": 0.2527,
+   "target_base_m": [
+    0.3185,
+    -0.0595,
+    -0.0196
+   ],
+   "touches_border": false,
+   "extent_base_m": 0.114,
+   "id": 1,
+   "score": 120.75,
+   "length_mm": 130.4,
+   "width_mm": 7.26,
+   "mean_p": 0.926
+  }
+ },
+ "camera_dropouts": []
+}

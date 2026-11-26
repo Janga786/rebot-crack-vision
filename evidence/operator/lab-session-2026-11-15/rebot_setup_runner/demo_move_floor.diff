@@ -1,0 +1,4 @@
+123c123
+< TABLE_Z_MIN = 0.07                                # gripper_link origin above the base plane, m
+---
+> TABLE_Z_MIN = 0.045                               # gripper_link origin above the base plane, m (2026-11-15 operator: was 0.07; = arm_guard.toml floor)

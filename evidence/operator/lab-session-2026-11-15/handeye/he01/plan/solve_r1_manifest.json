@@ -1,0 +1,231 @@
+{
+ "schema": "crackvision.handeye_plan/1",
+ "created_utc": "2026-11-15T00:34:29Z",
+ "poses_file": "/home/boosterk1/Projects/rebot_crack_vision/config/calibration/handeye_poses.json",
+ "poses_file_sha256": "6f01851eb493dea4283cc0b041815ee663b9301f0ba592ebbc759f371fb38d09",
+ "prefix": "solve_r1",
+ "batch_size": 5,
+ "dwell_s": 4.0,
+ "files": [
+  {
+   "file": "solve_r1_01.json",
+   "path": "/home/boosterk1/Projects/rebot_crack_vision/data/handeye/he01/plan/solve_r1_01.json",
+   "poses": [
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05"
+   ],
+   "sha256": "488dffb441b8cfff0aecf8fb15b0c39f8e1b3859c64398c0c1b5cab6a1423df6",
+   "duration_s": 26.45,
+   "n_points": 170,
+   "approach_s": 2.0,
+   "return_s": 2.27,
+   "peak_speed_fraction_of_cap": [
+    0.592,
+    0.306,
+    0.559,
+    0.361,
+    0.263,
+    0.54
+   ],
+   "slow_to_fit_factor": 1.0,
+   "motion_clearance": {
+    "min_body_z_m": 0.2007,
+    "lowest_box": "camera_mount_link",
+    "min_gripper_z_m": 0.1519
+   },
+   "min_gripper_z_m": 0.1519,
+   "min_camera_body_z_m": 0.2007,
+   "min_guard_keepout_margin_m": 0.0407,
+   "max_abs_j2_torque_nm": 1.102,
+   "max_abs_j2_torque_fraction_of_cap": 0.1102,
+   "max_abs_predicted_j2_sag_mrad": 4.8,
+   "max_abs_model_torque_nm_j3_j4": [
+    7.98,
+    2.0
+   ],
+   "rehearsal": [
+    {
+     "slow": 2.0,
+     "demo_extra": "--gains j2=100/4,j3=80/4",
+     "ok": true,
+     "exit_code": 0,
+     "outcome": "completed",
+     "guard_preflight_ok": true,
+     "guard_fault": false,
+     "command_cycles": 13288,
+     "keepout_margin_mm": 41,
+     "sim_max_ref_minus_pos": "j1 0.007, j2 0.007, j3 0.024, j4 0.020, j5 0.006, j6 0.010, j7 0.008",
+     "tail": null
+    }
+   ]
+  },
+  {
+   "file": "solve_r1_02.json",
+   "path": "/home/boosterk1/Projects/rebot_crack_vision/data/handeye/he01/plan/solve_r1_02.json",
+   "poses": [
+    "p06",
+    "p07",
+    "p08",
+    "p09",
+    "p10"
+   ],
+   "sha256": "7bb1de62c8b4d7839b1c20a2d78ae096056457a8b8f019a441dbcb253f51e406",
+   "duration_s": 26.7,
+   "n_points": 175,
+   "approach_s": 2.0,
+   "return_s": 2.88,
+   "peak_speed_fraction_of_cap": [
+    0.51,
+    0.599,
+    0.488,
+    0.373,
+    0.478,
+    0.597
+   ],
+   "slow_to_fit_factor": 1.0,
+   "motion_clearance": {
+    "min_body_z_m": 0.1912,
+    "lowest_box": "camera_mount_link",
+    "min_gripper_z_m": 0.1453
+   },
+   "min_gripper_z_m": 0.1453,
+   "min_camera_body_z_m": 0.1912,
+   "min_guard_keepout_margin_m": 0.0407,
+   "max_abs_j2_torque_nm": 2.233,
+   "max_abs_j2_torque_fraction_of_cap": 0.2233,
+   "max_abs_predicted_j2_sag_mrad": 20.3,
+   "max_abs_model_torque_nm_j3_j4": [
+    8.01,
+    2.0
+   ],
+   "rehearsal": [
+    {
+     "slow": 2.0,
+     "demo_extra": "--gains j2=100/4,j3=80/4",
+     "ok": true,
+     "exit_code": 0,
+     "outcome": "completed",
+     "guard_preflight_ok": true,
+     "guard_fault": false,
+     "command_cycles": 13633,
+     "keepout_margin_mm": 41,
+     "sim_max_ref_minus_pos": "j1 0.006, j2 0.012, j3 0.024, j4 0.020, j5 0.007, j6 0.010, j7 0.008",
+     "tail": null
+    }
+   ]
+  },
+  {
+   "file": "solve_r1_03.json",
+   "path": "/home/boosterk1/Projects/rebot_crack_vision/data/handeye/he01/plan/solve_r1_03.json",
+   "poses": [
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15"
+   ],
+   "sha256": "582aa2e511e58690f838060c109737bb09ecddcaf341fa82ae12627df2f14698",
+   "duration_s": 26.4,
+   "n_points": 169,
+   "approach_s": 2.66,
+   "return_s": 2.2,
+   "peak_speed_fraction_of_cap": [
+    0.514,
+    0.486,
+    0.595,
+    0.247,
+    0.47,
+    0.591
+   ],
+   "slow_to_fit_factor": 1.0,
+   "motion_clearance": {
+    "min_body_z_m": 0.1816,
+    "lowest_box": "camera_mount_link",
+    "min_gripper_z_m": 0.1512
+   },
+   "min_gripper_z_m": 0.1512,
+   "min_camera_body_z_m": 0.1816,
+   "min_guard_keepout_margin_m": 0.0403,
+   "max_abs_j2_torque_nm": 1.941,
+   "max_abs_j2_torque_fraction_of_cap": 0.1941,
+   "max_abs_predicted_j2_sag_mrad": 12.2,
+   "max_abs_model_torque_nm_j3_j4": [
+    8.03,
+    2.0
+   ],
+   "rehearsal": [
+    {
+     "slow": 2.0,
+     "demo_extra": "--gains j2=100/4,j3=80/4",
+     "ok": true,
+     "exit_code": 0,
+     "outcome": "completed",
+     "guard_preflight_ok": true,
+     "guard_fault": false,
+     "command_cycles": 13483,
+     "keepout_margin_mm": 40,
+     "sim_max_ref_minus_pos": "j1 0.006, j2 0.009, j3 0.028, j4 0.020, j5 0.007, j6 0.012, j7 0.008",
+     "tail": null
+    }
+   ]
+  },
+  {
+   "file": "solve_r1_04.json",
+   "path": "/home/boosterk1/Projects/rebot_crack_vision/data/handeye/he01/plan/solve_r1_04.json",
+   "poses": [
+    "p16",
+    "p17",
+    "p18"
+   ],
+   "sha256": "bd0e41d4face6166948944dd8866d31e47446d945fe2307717358fd2c82dcb7a",
+   "duration_s": 17.55,
+   "n_points": 136,
+   "approach_s": 2.8,
+   "return_s": 3.84,
+   "peak_speed_fraction_of_cap": [
+    0.581,
+    0.599,
+    0.302,
+    0.044,
+    0.531,
+    0.594
+   ],
+   "slow_to_fit_factor": 1.0,
+   "motion_clearance": {
+    "min_body_z_m": 0.2086,
+    "lowest_box": "camera_mount_link",
+    "min_gripper_z_m": 0.1497
+   },
+   "min_gripper_z_m": 0.1497,
+   "min_camera_body_z_m": 0.2086,
+   "min_guard_keepout_margin_m": 0.0407,
+   "max_abs_j2_torque_nm": 3.027,
+   "max_abs_j2_torque_fraction_of_cap": 0.3027,
+   "max_abs_predicted_j2_sag_mrad": 25.8,
+   "max_abs_model_torque_nm_j3_j4": [
+    8.03,
+    2.0
+   ],
+   "rehearsal": [
+    {
+     "slow": 2.0,
+     "demo_extra": "--gains j2=100/4,j3=80/4",
+     "ok": true,
+     "exit_code": 0,
+     "outcome": "completed",
+     "guard_preflight_ok": true,
+     "guard_fault": false,
+     "command_cycles": 10676,
+     "keepout_margin_mm": 41,
+     "sim_max_ref_minus_pos": "j1 0.010, j2 0.019, j3 0.026, j4 0.030, j5 0.007, j6 0.010, j7 0.008",
+     "tail": null
+    }
+   ]
+  }
+ ],
+ "rehearsed": true,
+ "all_rehearsals_ok": true
+}

@@ -1,0 +1,319 @@
+{
+ "schema": "crackvision.depth_noise/1",
+ "source": "saved real frames (D405 <D405-serial-redacted>, 848x480, depth aligned to colour)",
+ "tile_px": 16,
+ "edge_grad_mm_per_px": 1.5,
+ "temporal": {
+  "bins": [
+   {
+    "range_m": [
+     0.07,
+     0.1
+    ],
+    "n": 6191,
+    "mean_distance_m": 0.0959,
+    "sigma_mm_median": 0.0828,
+    "sigma_mm_rms": 0.0883,
+    "sigma_mm_p90": 0.1157
+   },
+   {
+    "range_m": [
+     0.1,
+     0.15
+    ],
+    "n": 10728,
+    "mean_distance_m": 0.1114,
+    "sigma_mm_median": 0.102,
+    "sigma_mm_rms": 0.1262,
+    "sigma_mm_p90": 0.1601
+   },
+   {
+    "range_m": [
+     0.25,
+     0.3
+    ],
+    "n": 1704,
+    "mean_distance_m": 0.2989,
+    "sigma_mm_median": 1.479,
+    "sigma_mm_rms": 1.7395,
+    "sigma_mm_p90": 2.4628
+   },
+   {
+    "range_m": [
+     0.3,
+     0.35
+    ],
+    "n": 71246,
+    "mean_distance_m": 0.3266,
+    "sigma_mm_median": 0.6662,
+    "sigma_mm_rms": 1.425,
+    "sigma_mm_p90": 2.3618
+   },
+   {
+    "range_m": [
+     0.35,
+     0.4
+    ],
+    "n": 70989,
+    "mean_distance_m": 0.372,
+    "sigma_mm_median": 0.7131,
+    "sigma_mm_rms": 1.4314,
+    "sigma_mm_p90": 1.6268
+   },
+   {
+    "range_m": [
+     0.4,
+     0.5
+    ],
+    "n": 31200,
+    "mean_distance_m": 0.4197,
+    "sigma_mm_median": 0.8177,
+    "sigma_mm_rms": 1.6693,
+    "sigma_mm_p90": 2.0633
+   },
+   {
+    "range_m": [
+     0.5,
+     0.7
+    ],
+    "n": 16110,
+    "mean_distance_m": 0.5455,
+    "sigma_mm_median": 5.8921,
+    "sigma_mm_rms": 6.376,
+    "sigma_mm_p90": 8.6692
+   },
+   {
+    "range_m": [
+     0.7,
+     1.0
+    ],
+    "n": 742,
+    "mean_distance_m": 0.8019,
+    "sigma_mm_median": 5.807,
+    "sigma_mm_rms": 6.0083,
+    "sigma_mm_p90": 7.8509
+   }
+  ],
+  "fit": {
+   "k_mm_per_m2": 5.4643,
+   "bins_used": 6,
+   "from": "sigma_mm_median",
+   "max_abs_residual_mm": 0.9908,
+   "sigma_mm_at": {
+    "0.10 m": 0.0546,
+    "0.15 m": 0.1229,
+    "0.20 m": 0.2186,
+    "0.25 m": 0.3415,
+    "0.30 m": 0.4918,
+    "0.35 m": 0.6694,
+    "0.50 m": 1.3661
+   }
+  }
+ },
+ "spatial": {
+  "bins": [
+   {
+    "range_m": [
+     0.2,
+     0.25
+    ],
+    "n": 833,
+    "mean_distance_m": 0.2371,
+    "sigma_mm_median": 0.178,
+    "sigma_mm_rms": 0.388,
+    "sigma_mm_p90": 0.6942
+   },
+   {
+    "range_m": [
+     0.25,
+     0.3
+    ],
+    "n": 1140,
+    "mean_distance_m": 0.2711,
+    "sigma_mm_median": 0.5189,
+    "sigma_mm_rms": 0.6414,
+    "sigma_mm_p90": 1.0119
+   },
+   {
+    "range_m": [
+     0.3,
+     0.35
+    ],
+    "n": 254,
+    "mean_distance_m": 0.3233,
+    "sigma_mm_median": 0.4428,
+    "sigma_mm_rms": 0.6111,
+    "sigma_mm_p90": 0.9526
+   },
+   {
+    "range_m": [
+     0.35,
+     0.4
+    ],
+    "n": 72,
+    "mean_distance_m": 0.3652,
+    "sigma_mm_median": 0.382,
+    "sigma_mm_rms": 0.4375,
+    "sigma_mm_p90": 0.5594
+   }
+  ],
+  "fit": {
+   "k_mm_per_m2": 4.5877,
+   "bins_used": 4,
+   "from": "sigma_mm_median",
+   "max_abs_residual_mm": 0.2299,
+   "sigma_mm_at": {
+    "0.10 m": 0.0459,
+    "0.15 m": 0.1032,
+    "0.20 m": 0.1835,
+    "0.25 m": 0.2867,
+    "0.30 m": 0.4129,
+    "0.35 m": 0.562,
+    "0.50 m": 1.1469
+   }
+  }
+ },
+ "quantisation": {
+  "step_mm_at": {
+   "0.15 m": 0.0881,
+   "0.20 m": 0.1566,
+   "0.25 m": 0.2446,
+   "0.30 m": 0.3523,
+   "0.35 m": 0.4795
+  },
+  "fb_px_m_assuming_32_subpixel_levels": 7.984,
+  "bins_used": 15,
+  "depth_unit_mm": 0.1,
+  "note": "below about 0.17 m the 0.1 mm depth unit is coarser than one disparity level"
+ },
+ "residual_correlation": {
+  "along_columns_px": {
+   "1": 0.986,
+   "2": 0.961,
+   "4": 0.87,
+   "6": 0.738,
+   "8": 0.594,
+   "12": 0.342,
+   "16": 0.179
+  },
+  "along_rows_px": {
+   "1": 0.975,
+   "2": 0.924,
+   "4": 0.752,
+   "6": 0.538,
+   "8": 0.349,
+   "12": 0.123,
+   "16": 0.041
+  },
+  "frame_to_frame": -0.082
+ },
+ "disparity_sigma_px": 0.0436,
+ "per_source": [
+  {
+   "recording": "cam01_20261022T174624Z",
+   "frames": 30,
+   "temporal_pixels": 10354,
+   "spatial_tiles": 5,
+   "temporal_sigma_mm_median": 109.8231,
+   "spatial_sigma_mm_median": 0.0,
+   "median_distance_m": 6.473
+  },
+  {
+   "recording": "cam01_20261029T012940Z",
+   "frames": 30,
+   "temporal_pixels": 34344,
+   "spatial_tiles": 55,
+   "temporal_sigma_mm_median": 0.6509,
+   "spatial_sigma_mm_median": 0.3171,
+   "median_distance_m": 0.352
+  },
+  {
+   "recording": "preflight_20261029T012703Z",
+   "frames": 30,
+   "temporal_pixels": 34393,
+   "spatial_tiles": 47,
+   "temporal_sigma_mm_median": 0.6538,
+   "spatial_sigma_mm_median": 0.328,
+   "median_distance_m": 0.352
+  },
+  {
+   "recording": "preflight_20261029T013546Z",
+   "frames": 30,
+   "temporal_pixels": 34768,
+   "spatial_tiles": 52,
+   "temporal_sigma_mm_median": 0.6543,
+   "spatial_sigma_mm_median": 0.3193,
+   "median_distance_m": 0.351
+  },
+  {
+   "recording": "preflight_20261029T042442Z",
+   "frames": 30,
+   "temporal_pixels": 0,
+   "spatial_tiles": 0,
+   "temporal_sigma_mm_median": null,
+   "spatial_sigma_mm_median": null,
+   "median_distance_m": null
+  },
+  {
+   "recording": "preflight_20261029T043443Z",
+   "frames": 30,
+   "temporal_pixels": 0,
+   "spatial_tiles": 0,
+   "temporal_sigma_mm_median": null,
+   "spatial_sigma_mm_median": null,
+   "median_distance_m": null
+  },
+  {
+   "recording": "preflight_20261029T205938Z",
+   "frames": 30,
+   "temporal_pixels": 42417,
+   "spatial_tiles": 34,
+   "temporal_sigma_mm_median": 0.9679,
+   "spatial_sigma_mm_median": 0.3463,
+   "median_distance_m": 0.39
+  },
+  {
+   "recording": "preflight_20261029T210200Z",
+   "frames": 30,
+   "temporal_pixels": 30029,
+   "spatial_tiles": 28,
+   "temporal_sigma_mm_median": 0.7932,
+   "spatial_sigma_mm_median": 0.373,
+   "median_distance_m": 0.365
+  },
+  {
+   "recording": "preflight_20261030T184653Z",
+   "frames": 30,
+   "temporal_pixels": 31474,
+   "spatial_tiles": 45,
+   "temporal_sigma_mm_median": 0.6848,
+   "spatial_sigma_mm_median": 0.3765,
+   "median_distance_m": 0.35
+  },
+  {
+   "frame": "oct30/stop_00_depth",
+   "spatial_tiles": 813,
+   "spatial_sigma_mm_median": 0.4678,
+   "median_distance_m": 0.255
+  },
+  {
+   "frame": "oct30/stop_01_depth",
+   "spatial_tiles": 558,
+   "spatial_sigma_mm_median": 0.4789,
+   "median_distance_m": 0.256
+  },
+  {
+   "frame": "oct30/stop_02_depth",
+   "spatial_tiles": 358,
+   "spatial_sigma_mm_median": 0.2588,
+   "median_distance_m": 0.255
+  },
+  {
+   "frame": "oct30/stop_03_depth",
+   "spatial_tiles": 351,
+   "spatial_sigma_mm_median": 0.1877,
+   "median_distance_m": 0.257
+  }
+ ],
+ "model": "sigma_z = k * z^2 (z in m, sigma in mm); fitted through the bin medians up to 0.5 m"
+}

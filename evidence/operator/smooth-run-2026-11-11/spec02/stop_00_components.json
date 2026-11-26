@@ -1,0 +1,222 @@
+{
+ "schema": "crackvision.crack_components/1",
+ "case_id": "spec02_stop_00",
+ "params": {
+  "seed_p": 0.9,
+  "grow_p": 0.5,
+  "min_mean_p": 0.8,
+  "min_length_px": 15,
+  "min_length_mm": 10.0,
+  "max_width_mm": 10.0,
+  "working_range_m": [
+   0.07,
+   0.5
+  ],
+  "require_surface_depth": true,
+  "annulus_inner_px": 4,
+  "annulus_outer_px": 14,
+  "min_annulus_px": 50,
+  "min_interior_px": 20,
+  "max_plane_rms_mm": 3.0,
+  "max_step_mm": 5.0,
+  "max_surface_tilt_deg": 60.0,
+  "ridge_min_contrast": 8.0,
+  "min_ridge_fraction": 0.5,
+  "max_flank_asymmetry": null,
+  "joint_max_tortuosity": 1.08,
+  "joint_max_width_cv": 0.3,
+  "joint_min_width_px": 2.0,
+  "joint_reject": false,
+  "border_px": 24,
+  "burst_vote_frames": 3,
+  "burst_vote_min": 2,
+  "text_veto": true,
+  "text": {
+   "hat_px": 9,
+   "blob_min_contrast": 14.0,
+   "blob_rel_contrast": 0.3,
+   "min_blob_h": 1.5,
+   "max_blob_h": 14.0,
+   "max_blob_aspect": 14.0,
+   "min_blobs": 8,
+   "max_gap_h": 4.0,
+   "max_height_ratio": 2.0,
+   "max_offset_h": 0.7,
+   "min_length_h": 8.0,
+   "fill_range": [
+    0.25,
+    0.97
+   ],
+   "max_height_cv": 0.45,
+   "min_uniformity": 4.0,
+   "pad_h": 1.0,
+   "regions": false,
+   "veto_overlap": 0.5,
+   "profile_min_len_px": 40,
+   "profile_max_straightness": 0.42,
+   "profile_min_dips_per_h": 0.4,
+   "profile_min_dip_depth": 0.3,
+   "profile_min_contrast": 6.0
+  },
+  "groove_filter": true,
+  "groove_require_verified": false,
+  "groove_sigma": 3.0,
+  "groove_min_mm": 1.0,
+  "groove_min_dark_width_px": 7.0,
+  "groove_min_valid_fraction": 0.3,
+  "depth_fixed_pattern_fraction": 0.46,
+  "depth_noise_k_mm_per_m2": 5.46
+ },
+ "summary": {
+  "argmax_px": 3773,
+  "argmax_components": 3,
+  "candidate_px": 3193,
+  "candidate_components": 2,
+  "accepted_components": 1,
+  "accepted_px": 2816,
+  "depth": "used",
+  "gray": "used",
+  "vote": true,
+  "gates_skipped": [],
+  "best_id": 1
+ },
+ "best_id": 1,
+ "components": [
+  {
+   "id": 1,
+   "area_px": 2816,
+   "centroid_px": [
+    233.9,
+    237.5
+   ],
+   "bbox_rc": [
+    188,
+    154,
+    279,
+    328
+   ],
+   "skeleton_length_px": 224.9,
+   "main_path_px": 193.5,
+   "width_px": 12.52,
+   "mean_p": 0.926,
+   "max_p": 0.996,
+   "core_px": 2136,
+   "elongation": 5.0,
+   "tortuosity": 1.09,
+   "width_cv": 0.241,
+   "touches_border": false,
+   "depth_m": 0.2527,
+   "mm_per_px": 0.5796,
+   "length_mm": 130.4,
+   "width_mm": 7.26,
+   "annulus_px": 4236,
+   "plane_rms_mm": 0.49,
+   "surface_tilt_deg": 21.4,
+   "interior_offset_mm": 0.09,
+   "depth_step": false,
+   "ridge_fraction": 1.0,
+   "text_profile": {
+    "straightness": 0.645,
+    "contrast": 191.8,
+    "height_px": 15.24,
+    "length_px": 184.8,
+    "dips_per_h": 0.0,
+    "dip_depth": 0.0
+   },
+   "groove": {
+    "verdict": "unverified_narrow",
+    "median_mm": 0.09,
+    "p75_mm": 0.4,
+    "p90_mm": 0.83,
+    "p10_mm": -0.65,
+    "valid_fraction": 1.0,
+    "threshold_mm": 1.05,
+    "dark_width_px": 4.49
+   },
+   "ridge_contrast": 205.7,
+   "flank_asymmetry": 0.059,
+   "flags": [
+    "depth_unverified"
+   ],
+   "reject_reasons": [],
+   "accepted": true,
+   "score": 120.75,
+   "score_units": "mean_p*mm"
+  },
+  {
+   "id": 2,
+   "area_px": 377,
+   "centroid_px": [
+    29.3,
+    348.4
+   ],
+   "bbox_rc": [
+    333,
+    0,
+    364,
+    50
+   ],
+   "skeleton_length_px": 74.8,
+   "main_path_px": 60.4,
+   "width_px": 5.04,
+   "mean_p": 0.827,
+   "max_p": 0.903,
+   "core_px": 11,
+   "elongation": 5.5,
+   "tortuosity": 1.088,
+   "width_cv": 0.538,
+   "touches_border": true,
+   "depth_m": 1.3536,
+   "mm_per_px": 3.1046,
+   "length_mm": 232.3,
+   "width_mm": 15.64,
+   "annulus_px": 698,
+   "plane_rms_mm": 6.06,
+   "surface_tilt_deg": 55.7,
+   "interior_offset_mm": 17.26,
+   "depth_step": true,
+   "ridge_fraction": 1.0,
+   "text_profile": {
+    "straightness": 0.398,
+    "contrast": 171.0,
+    "height_px": 6.64,
+    "length_px": 56.7,
+    "dips_per_h": 0.0,
+    "dip_depth": 0.0
+   },
+   "groove": {
+    "verdict": "unverified_narrow",
+    "median_mm": 17.26,
+    "p75_mm": 22.26,
+    "p90_mm": 25.55,
+    "p10_mm": -3.45,
+    "valid_fraction": 0.499,
+    "threshold_mm": 30.01,
+    "dark_width_px": 5.02
+   },
+   "ridge_contrast": 157.0,
+   "flank_asymmetry": 2.48,
+   "flags": [
+    "depth_unverified",
+    "touches_border"
+   ],
+   "reject_reasons": [
+    "out_of_working_range",
+    "depth_step",
+    "too_wide_mm"
+   ],
+   "accepted": false,
+   "score": 192.11,
+   "score_units": "mean_p*mm"
+  }
+ ],
+ "burst": {
+  "frames": [
+   2,
+   3,
+   0
+  ],
+  "min_votes": 2,
+  "model_s": 0.204
+ }
+}

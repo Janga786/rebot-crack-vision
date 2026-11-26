@@ -1,0 +1,85 @@
+{
+ "schema": "crackvision.handeye_validation/1",
+ "session": "he01",
+ "created_utc": "2026-11-15T00:53:49Z",
+ "views_used": [
+  "v01",
+  "v02",
+  "v03",
+  "v04"
+ ],
+ "views_skipped": {},
+ "board": {
+  "check_square_mm": 50.0,
+  "print_scale": 1.0,
+  "measured": true
+ },
+ "threshold_mm": 3.0,
+ "pass": false,
+ "new_transform": {
+  "corner_spread_mm": {
+   "mean": 13.930678511,
+   "rms": 16.442003695,
+   "max": 25.72439369
+  },
+  "max_pairwise_corner_distance_mm": 45.474596393,
+  "per_view_rms_mm": {
+   "v01": 19.268052763,
+   "v02": 8.383742725,
+   "v03": 2.957149509,
+   "v04": 25.121071025
+  },
+  "vs_solve_board": {
+   "position_mm": {
+    "mean": 13.926477925,
+    "rms": 17.127389255,
+    "max": 30.50916174
+   },
+   "rotation_deg": {
+    "mean": 1.122832417,
+    "rms": 1.228272262,
+    "max": 1.638633858
+   },
+   "per_view_position_rms_mm": {
+    "v01": 14.53372138,
+    "v02": 3.943460203,
+    "v03": 7.415736,
+    "v04": 29.859952693
+   },
+   "per_view_rotation_deg": {
+    "v01": 1.594213852,
+    "v02": 0.718917774,
+    "v03": 0.539564183,
+    "v04": 1.638633858
+   }
+  }
+ },
+ "cad_transform": {
+  "corner_spread_mm": {
+   "mean": 28.63735985,
+   "rms": 32.62718186,
+   "max": 62.729645379
+  },
+  "max_pairwise_corner_distance_mm": 92.537013072,
+  "per_view_rms_mm": {
+   "v01": 15.919763043,
+   "v02": 25.05025456,
+   "v03": 54.467333658,
+   "v04": 20.260489622
+  }
+ },
+ "in_force_transform": null,
+ "plan_layer3": {
+  "position_rms_mm": 17.127389255,
+  "rotation_max_deg": 1.638633858,
+  "limits": {
+   "position_mm": 2.0,
+   "rotation_deg": 0.5
+  },
+  "pass": false
+ },
+ "uncertainty": {
+  "position_sigma_m": 0.017127389,
+  "rotation_sigma_rad": 0.021437395
+ }
+}

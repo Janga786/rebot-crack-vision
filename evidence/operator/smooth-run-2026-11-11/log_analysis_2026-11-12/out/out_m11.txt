@@ -1,0 +1,4 @@
+spec02 camera centre z meas 147.3 mm vs ref 155.3 mm (drop 8.0 mm); horizontal shift 2.5 mm; optical-axis tilt from vertical meas 19.5 deg, ref 17.8 deg
+spec03 camera centre z meas 199.4 mm vs ref 207.5 mm (drop 8.1 mm); horizontal shift 2.9 mm; optical-axis tilt from vertical meas 19.3 deg, ref 17.8 deg
+spec04 camera centre z meas 199.1 mm vs ref 207.2 mm (drop 8.1 mm); horizontal shift 3.0 mm; optical-axis tilt from vertical meas 19.2 deg, ref 17.8 deg
+print02 camera centre z meas 256.5 mm vs ref 269.6 mm (drop 13.2 mm); horizontal shift 3.5 mm; optical-axis tilt from vertical meas 20.1 deg, ref 17.8 deg

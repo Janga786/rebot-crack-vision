@@ -1,0 +1,30 @@
+===== traj_spec01_first_20261111T210517Z
+  chain_hold 17.12..19.18 (2.06 s): >10ms 0 (0.0%), >20ms 0, max 9.0; gaps>10ms span None s after start; 1s-binned counts []
+  mean dt: chain_hold 5.02 path 5.01
+===== traj_spec02_first_20261111T210814Z
+  chain_hold 16.75..20.48 (3.72 s): >10ms 67 (11.3%), >20ms 0, max 19.5; gaps>10ms span (np.float64(1.31), np.float64(3.68)) s after start; 1s-binned counts [0, 1, 26, 40]
+  chain_hold 28.24..30.91 (2.66 s): >10ms 0 (0.0%), >20ms 0, max 6.9; gaps>10ms span None s after start; 1s-binned counts []
+  non-hold >10ms gaps: n=9, interval median 3.67 s, min 0.05
+  mean dt: chain_hold 5.68 path 5.01
+===== traj_spec03_first_20261111T211638Z
+  chain_hold 18.49..21.01 (2.51 s): >10ms 50 (12.8%), >20ms 5, max 27.8; gaps>10ms span (np.float64(1.61), np.float64(2.47)) s after start; 1s-binned counts [0, 22, 28]
+  chain_hold 26.62..29.18 (2.56 s): >10ms 55 (13.8%), >20ms 0, max 19.3; gaps>10ms span (np.float64(0.11), np.float64(2.55)) s after start; 1s-binned counts [1, 23, 31]
+  chain_hold 34.79..38.05 (3.26 s): >10ms 79 (15.9%), >20ms 3, max 24.1; gaps>10ms span (np.float64(1.99), np.float64(3.26)) s after start; 1s-binned counts [0, 2, 59, 18]
+  chain_hold 46.11..55.08 (8.97 s): >10ms 213 (16.4%), >20ms 4, max 22.0; gaps>10ms span (np.float64(4.73), np.float64(8.97)) s after start; 1s-binned counts [0, 0, 0, 0, 11, 63, 48, 46, 45]
+  chain_hold 79.94..80.51 (0.57 s): >10ms 0 (0.0%), >20ms 0, max 5.3; gaps>10ms span None s after start; 1s-binned counts []
+  non-hold >10ms gaps: n=19, interval median 2.59 s, min 0.18
+  mean dt: chain_hold 6.62 path 5.01
+===== traj_spec04_first_20261111T212525Z
+  chain_hold 19.19..22.85 (3.66 s): >10ms 48 (8.0%), >20ms 1, max 20.3; gaps>10ms span (np.float64(0.71), np.float64(3.66)) s after start; 1s-binned counts [2, 1, 27, 18]
+  chain_hold 28.47..32.12 (3.65 s): >10ms 35 (5.7%), >20ms 2, max 22.3; gaps>10ms span (np.float64(1.44), np.float64(3.62)) s after start; 1s-binned counts [0, 1, 23, 11]
+  chain_hold 37.73..42.45 (4.73 s): >10ms 49 (6.3%), >20ms 4, max 23.3; gaps>10ms span (np.float64(0.99), np.float64(4.66)) s after start; 1s-binned counts [1, 1, 9, 19, 19]
+  chain_hold 50.51..63.78 (13.27 s): >10ms 167 (7.8%), >20ms 12, max 40.6; gaps>10ms span (np.float64(2.24), np.float64(13.27)) s after start; 1s-binned counts [0, 0, 1, 1, 3, 0, 0, 27, 23, 31, 26, 23, 24, 8]
+  chain_hold 88.51..89.12 (0.61 s): >10ms 2 (1.7%), >20ms 0, max 15.2; gaps>10ms span (np.float64(0.2), np.float64(0.25)) s after start; 1s-binned counts [2]
+  non-hold >10ms gaps: n=31, interval median 1.87 s, min 0.18
+  mean dt: chain_hold 6.09 path 5.08
+===== traj_search_20261111T200638Z
+  non-hold >10ms gaps: n=37, interval median 2.08 s, min 0.01
+  mean dt: chain_hold nan path 5.02
+===== traj_smoke_raise_20261022T192035Z
+  non-hold >10ms gaps: n=31, interval median 0.93 s, min 0.07
+  mean dt: chain_hold nan path 5.02

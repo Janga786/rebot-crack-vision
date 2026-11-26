@@ -1,0 +1,23 @@
+2026-11-18 21:42:36,652 INFO    smooth_run: camera connected (1 attempt(s)), USB 3.2
+/home/boosterk1/miniconda3/envs/crackvision/lib/python3.11/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+Trainer 'nnUNetTrainerSaveEvery10' not found in nnunetv2.training.nnUNetTrainer.
+Searching in external trainer paths from environment variable 'nnUNet_extTrainer'...
+Searching in: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+Searching for class nnUNetTrainerSaveEvery10 in folder /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer with current module None
+  Inspecting module: nnUNetTrainerSaveEvery10
+Found class nnUNetTrainerSaveEvery10 in nnUNetTrainerSaveEvery10
+Using trainer 'nnUNetTrainerSaveEvery10' from: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+[   9.4 s] ready: camera + crack model up; waiting for the go at the fold
+[  39.2 s] sweep stop 1/3: crack seen  length_mm=144, p=0.92, centre_m=[0.3243, -0.0234, 0.0193], edge=False
+[  52.7 s] sweep stop 2/3: crack seen  length_mm=149, p=0.93, centre_m=[0.3295, -0.0085, 0.022], edge=False
+[  65.9 s] sweep stop 3/3: crack seen  length_mm=140, p=0.89, centre_m=[0.3318, 0.0091, 0.0249], edge=False
+[  65.9 s] whole crack from 3 view(s)  length_mm=146, centre_m=[0.328, -0.011, 0.022]
+[  66.3 s] moving in: camera 20 cm above the crack  seconds=3.5
+    crack filter: 2 of 2 component(s) accepted (2 in the raw mask); depth used
+      #2 L 146 mm W 5.2 mm p 0.93 ridge 1.00 asym 0.06 tort 1.10 wcv 0.29 z 21 cm groove 3.9 mm
+      #1 L 48 mm W 3.1 mm p 0.84 ridge 1.00 tort 1.11 wcv 0.32 z 22 cm groove 2.8 mm
+[  84.8 s] scan: crack confirmed close up  accepted=2
+[  86.4 s] trace refused before sending  
+2026-11-18 21:44:00,057 ERROR   smooth_run: the trace needs j2 10.06 Nm (cap 10) with a 0.05 rad sag (the runner's gravity margin): the crack reaches 0.343 m from the J1 axis; move the plate closer to the arm (every crack point within ~0.29 m) and run again
+[  86.4 s] home: the arm returns to the fold and switches off  why=no trace: the trace needs j2 10.06 Nm (cap 10) with a 0.05 rad sag (the runner's gravity margin): the crack reaches 0.343 m from the J1 axis; move the plate closer to the arm (every crack point within ~0.29 m) and run again

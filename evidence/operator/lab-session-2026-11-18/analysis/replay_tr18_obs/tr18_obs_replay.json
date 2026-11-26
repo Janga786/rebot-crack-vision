@@ -1,0 +1,402 @@
+{
+ "tool": "tools/trace_tracker_replay.py",
+ "case": "tr18_obs",
+ "run": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/tr18_obs_smooth",
+ "state_source": "interp",
+ "runner_csv": {
+  "csv": "/home/boosterk1/rebot_setup/runs/traj_tr18_obs_first_20261118T215421Z.csv",
+  "offset_s": 1795038871.305491,
+  "anchors_used": 45,
+  "anchors_matched": 52,
+  "residual_ms_max": 2.54,
+  "residual_ms_median": 0.41,
+  "rows": 23800,
+  "j1_offset": 0.00591278076171875
+ },
+ "stages": "roi_first",
+ "roi_source": "crop",
+ "cache": null,
+ "end_effector": "/home/boosterk1/Projects/rebot_crack_vision/config/robot/end_effector.handeye_20261115.yaml",
+ "tip_in_camera_m": [
+  0.0082,
+  0.0358,
+  0.1382
+ ],
+ "seconds": 26.9,
+ "summary": {
+  "mode": "shadow",
+  "axes": "c",
+  "counts": {
+   "frames": 52,
+   "failed": 0,
+   "on_trace": 30,
+   "measured": 47,
+   "written": 0,
+   "gated_out": 3
+  },
+  "measured_by_stage": {
+   "full_frame": 1,
+   "roi": 46
+  },
+  "latency_ms": {
+   "median": 408.5,
+   "p95": 1321.8,
+   "max": 1779.0
+  },
+  "inference_ms": {
+   "median": 214.2,
+   "p95": 950.1,
+   "max": 1215.7
+  },
+  "last_filter": {
+   "b_prior": [
+    8.28342,
+    -3.10617
+   ],
+   "P_prior": [
+    0.25193,
+    0.07627
+   ],
+   "b_post": [
+    8.30216,
+    -3.04627
+   ],
+   "P_post": [
+    0.15271,
+    0.05393
+   ],
+   "sigma_post": [
+    0.3908,
+    0.2322
+   ],
+   "innov": [
+    0.0476,
+    0.20459
+   ],
+   "nis": [
+    0.0035,
+    0.1607
+   ],
+   "status": [
+    "used",
+    "used"
+   ],
+   "used_since_reset": [
+    30,
+    30
+   ],
+   "used_since_reject": [
+    999,
+    999
+   ],
+   "total_post": [
+    8.2213,
+    -4.5668
+   ]
+  },
+  "failures": {},
+  "written": 0,
+  "kf": {
+   "q_per_mm": [
+    0.3,
+    0.03
+   ],
+   "q_per_s": [
+    0.0,
+    0.0
+   ],
+   "p0": [
+    100.0,
+    100.0
+   ],
+   "x0": [
+    0.0,
+    0.0
+   ],
+   "gate_chi2": 6.63,
+   "reset_after": 3,
+   "joint_sigma_mm": 0.3
+  },
+  "gates": {
+   "min_used": 2,
+   "min_used_after_reject": 3,
+   "max_sigma_c_mm": 1.0,
+   "max_sigma_h_mm": 0.6,
+   "max_age_s": 1.2,
+   "corridor_c_mm": [
+    -5.0,
+    5.0
+   ],
+   "corridor_h_mm": [
+    0.0,
+    6.0
+   ]
+  },
+  "measurer": {
+   "stage_order": "roi_first",
+   "roi_source": "crop",
+   "roi_radius_mm": 35.0
+  },
+  "state_source": "interp"
+ },
+ "latency": {
+  "processing_ms": {
+   "n": 52,
+   "median": 408.5,
+   "p95": 1321.8,
+   "max": 1779.0
+  },
+  "inference_ms": {
+   "n": 52,
+   "median": 214.2,
+   "p95": 950.1,
+   "max": 1215.7
+  },
+  "latency_ms": {
+   "n": 52,
+   "median": 408.5,
+   "p95": 1321.8,
+   "max": 1779.0
+  }
+ },
+ "vs_offline": {
+  "a": "offline (/tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/eval_all/tr18_obs_frames.json)",
+  "b": "replay",
+  "frames_compared": 52,
+  "max_abs_diff": {
+   "c_joint": {
+    "n": 52,
+    "max_abs": 1.0065,
+    "at": "0034",
+    "median_abs": 0.0526
+   },
+   "h_joint": {
+    "n": 52,
+    "max_abs": 0.9716,
+    "at": "0047",
+    "median_abs": 0.0156
+   },
+   "plan_arc_mm": {
+    "n": 52,
+    "max_abs": 0.316,
+    "at": "0028",
+    "median_abs": 0.059
+   },
+   "c_meas": {
+    "n": 47,
+    "max_abs": 1.0469,
+    "at": "0045",
+    "median_abs": 0.0568
+   },
+   "h_meas": {
+    "n": 47,
+    "max_abs": 0.1008,
+    "at": "0051",
+    "median_abs": 0.0096
+   },
+   "var_c": {
+    "n": 47,
+    "max_abs": 12.05741,
+    "at": "0037",
+    "median_abs": 0.00011
+   },
+   "var_h": {
+    "n": 47,
+    "max_abs": 0.0005,
+    "at": "0045",
+    "median_abs": 4e-05
+   },
+   "b_post[c]": {
+    "n": 28,
+    "max_abs": 4.743617,
+    "at": "0025",
+    "median_abs": 0.128441
+   },
+   "b_post[h]": {
+    "n": 28,
+    "max_abs": 0.54064,
+    "at": "0028",
+    "median_abs": 0.065413
+   },
+   "total_post[c]": {
+    "n": 28,
+    "max_abs": 4.748597,
+    "at": "0025",
+    "median_abs": 0.108565
+   },
+   "total_post[h]": {
+    "n": 28,
+    "max_abs": 0.502168,
+    "at": "0017",
+    "median_abs": 0.044482
+   },
+   "P_post[c]": {
+    "n": 28,
+    "max_abs": 2.920553,
+    "at": "0025",
+    "median_abs": 0.001687
+   }
+  },
+  "mismatch": {
+   "on_trace": [
+    "0015",
+    "0045"
+   ],
+   "stage": [
+    "0005: full_frame vs roi",
+    "0006: full_frame vs roi",
+    "0007: full_frame vs roi",
+    "0008: full_frame vs roi",
+    "0009: full_frame vs roi",
+    "0010: full_frame vs roi",
+    "0011: full_frame vs roi",
+    "0012: full_frame vs roi",
+    "0013: full_frame vs roi",
+    "0015: full_frame vs roi",
+    "0016: full_frame vs roi",
+    "0017: full_frame vs roi",
+    "0018: full_frame vs roi",
+    "0019: full_frame vs roi",
+    "0020: full_frame vs roi",
+    "0021: full_frame vs roi",
+    "0022: full_frame vs roi",
+    "0023: roi_fallback vs roi",
+    "0024: roi_fallback vs roi",
+    "0025: full_frame vs roi",
+    "0026: full_frame vs roi",
+    "0027: full_frame vs roi",
+    "0028: full_frame vs roi",
+    "0029: full_frame vs roi",
+    "0030: full_frame vs roi",
+    "0031: roi_fallback vs roi",
+    "0032: full_frame vs roi",
+    "0033: full_frame vs roi",
+    "0034: full_frame vs roi",
+    "0035: full_frame vs roi",
+    "0036: full_frame vs roi",
+    "0037: roi_fallback vs roi",
+    "0038: roi_fallback vs roi",
+    "0039: roi_fallback vs roi",
+    "0040: roi_fallback vs roi",
+    "0041: roi_fallback vs roi",
+    "0042: roi_fallback vs roi",
+    "0043: full_frame vs roi",
+    "0044: full_frame vs roi",
+    "0045: full_frame vs roi",
+    "0046: full_frame vs roi",
+    "0047: roi_fallback vs roi",
+    "0048: roi_fallback vs roi",
+    "0049: roi_fallback vs roi",
+    "0050: roi_fallback vs roi",
+    "0051: roi_fallback vs roi"
+   ],
+   "status": [
+    "0024: ['gated', 'used'] vs ['used', 'used']",
+    "0025: ['gated', 'used'] vs ['used', 'used']"
+   ]
+  },
+  "offline": "/tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/eval_all/tr18_obs_frames.json"
+ },
+ "replay_measurement_vs_offline_truth": {
+  "cross_track": {
+   "n": 24,
+   "bias": -0.432,
+   "rms": 0.624,
+   "max_abs": 1.284
+  },
+  "height": {
+   "n": 24,
+   "bias": 0.093,
+   "rms": 0.16,
+   "max_abs": 0.327
+  }
+ },
+ "vs_live_log": {
+  "a": "live log (data/crack_trace/tr18_obs_smooth/trace_tracker_live.jsonl)",
+  "b": "replay",
+  "frames_compared": 52,
+  "max_abs_diff": {
+   "c_joint": {
+    "n": 51,
+    "max_abs": 0.2507,
+    "at": "0003",
+    "median_abs": 0.0179
+   },
+   "h_joint": {
+    "n": 51,
+    "max_abs": 0.3308,
+    "at": "0006",
+    "median_abs": 0.0099
+   },
+   "plan_arc_mm": {
+    "n": 51,
+    "max_abs": 0.018,
+    "at": "0033",
+    "median_abs": 0.005
+   },
+   "c_meas": {
+    "n": 46,
+    "max_abs": 0.1854,
+    "at": "0006",
+    "median_abs": 0.0
+   },
+   "h_meas": {
+    "n": 46,
+    "max_abs": 0.0088,
+    "at": "0006",
+    "median_abs": 0.0
+   },
+   "var_c": {
+    "n": 46,
+    "max_abs": 7e-05,
+    "at": "0006",
+    "median_abs": 0.0
+   },
+   "var_h": {
+    "n": 46,
+    "max_abs": 3e-05,
+    "at": "0006",
+    "median_abs": 0.0
+   },
+   "b_post[c]": {
+    "n": 28,
+    "max_abs": 0.11269,
+    "at": "0034",
+    "median_abs": 0.015725
+   },
+   "b_post[h]": {
+    "n": 28,
+    "max_abs": 0.48649,
+    "at": "0017",
+    "median_abs": 0.007845
+   },
+   "total_post[c]": {
+    "n": 28,
+    "max_abs": 0.1492,
+    "at": "0037",
+    "median_abs": 0.0047
+   },
+   "total_post[h]": {
+    "n": 28,
+    "max_abs": 0.4864,
+    "at": "0017",
+    "median_abs": 0.0059
+   },
+   "P_post[c]": {
+    "n": 28,
+    "max_abs": 0.16536,
+    "at": "0017",
+    "median_abs": 0.00015
+   }
+  },
+  "mismatch": {
+   "on_trace": [
+    "0015",
+    "0045"
+   ],
+   "measured_only_in_one": [
+    "0005"
+   ]
+  }
+ }
+}

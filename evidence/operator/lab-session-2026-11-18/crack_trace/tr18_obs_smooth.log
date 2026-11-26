@@ -1,0 +1,24 @@
+2026-11-18 21:54:14,143 INFO    smooth_run: camera connected (1 attempt(s)), USB 3.2
+/home/boosterk1/miniconda3/envs/crackvision/lib/python3.11/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+Trainer 'nnUNetTrainerSaveEvery10' not found in nnunetv2.training.nnUNetTrainer.
+Searching in external trainer paths from environment variable 'nnUNet_extTrainer'...
+Searching in: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+Searching for class nnUNetTrainerSaveEvery10 in folder /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer with current module None
+  Inspecting module: nnUNetTrainerSaveEvery10
+Found class nnUNetTrainerSaveEvery10 in nnUNetTrainerSaveEvery10
+Using trainer 'nnUNetTrainerSaveEvery10' from: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+[   9.5 s] ready: camera + crack model up; waiting for the go at the fold
+[  36.7 s] sweep stop 1/3: no crack
+[  50.1 s] sweep stop 2/3: crack seen  length_mm=146, p=0.92, centre_m=[0.2816, -0.0044, 0.0208], edge=False
+[  63.9 s] sweep stop 3/3: no crack
+[  63.9 s] whole crack from 1 view(s)  length_mm=113, centre_m=[0.281, -0.008, 0.021]
+[  64.2 s] moving in: camera 20 cm above the crack  seconds=3.5
+    crack filter: 1 of 1 component(s) accepted (1 in the raw mask); depth used
+      #1 L 151 mm W 3.9 mm p 0.94 ridge 1.00 asym 0.08 tort 1.12 wcv 0.33 z 20 cm groove 4.4 mm
+[  82.0 s] scan: crack confirmed close up  accepted=1
+[  83.9 s] trace tracker on (shadow, axes c)  basis=none
+[  83.9 s] tracing the crack  length_mm=130, hover_cm=4.5, tilt_deg=0.0, seconds=19.9, hover_floor_3sigma_cm=5.5, hover_sigma_k=2.0, hover_floor_cm=3.7
+[ 152.5 s] trace frames recorded  frames=52
+[ 152.6 s] trace tracker  frames=51, on_trace=28, measured=46, written=0, latency_ms_median=404.1, bias_last=[8.28383, -3.11065]
+[ 153.1 s] home: the arm returns to the fold and switches off  why=trace done

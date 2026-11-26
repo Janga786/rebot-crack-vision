@@ -1,0 +1,364 @@
+{
+  "script": "demo_move.py",
+  "version": "2026-11-11.2",
+  "choreo": "trajectory",
+  "slow": 2.0,
+  "speed": 1.0,
+  "trajectory": {
+    "schema": "crackvision.joint_trajectory/1",
+    "created_utc": "2026-11-15T01:07:09Z",
+    "producer": "crackvision.smooth_run",
+    "purpose": "test",
+    "planning_frame": "base_link",
+    "joint_names": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6"
+    ],
+    "notes": "smooth run spec06: fold -> search stop 0 (camera 0.25 m above the table, looking down); the rest is chained",
+    "limits_file": {
+      "path": "config/robot/b601_dm_limits.yaml",
+      "sha256": null
+    },
+    "end_effector_config_sha256": null,
+    "scene_config_sha256": null,
+    "source": {
+      "paths3d": null
+    },
+    "path": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/spec06_first.json",
+    "sha256": "b16d9348185a22a3fce72a029d0d4fbb4805bcf9295e843847a981c459bd3b50",
+    "n_points": 2
+  },
+  "plan_cap": {
+    "4340P": 0.6,
+    "4310": 1.2
+  },
+  "vel_abort": {
+    "4340P": 1.0,
+    "4310": 1.6
+  },
+  "operator_go": "operator ran run-trajectory.sh",
+  "gains": {
+    "j1": [
+      100.0,
+      4.0
+    ],
+    "j2": [
+      100.0,
+      4.0
+    ],
+    "j3": [
+      80.0,
+      4.0
+    ],
+    "j4": [
+      40.0,
+      1.0
+    ],
+    "j5": [
+      40.0,
+      1.0
+    ],
+    "j6": [
+      40.0,
+      1.0
+    ],
+    "j7": [
+      40.0,
+      0.5
+    ]
+  },
+  "gains_override": {
+    "j2": [
+      100.0,
+      4.0
+    ],
+    "j3": [
+      80.0,
+      4.0
+    ]
+  },
+  "ff_bias": {},
+  "gravity_scale": {
+    "j1": 1.0,
+    "j2": 1.0,
+    "j3": 1.0,
+    "j4": 1.0,
+    "j5": 1.0,
+    "j6": 1.0,
+    "j7": 0.0
+  },
+  "gravity_model": {
+    "file": "/home/boosterk1/Projects/rebot_crack_vision/config/robot/gravity_model.yaml",
+    "sha256": "d75f6c9e5f963cfb39b59dff20e872fe0897563e1e3697ad3e945e7eb49bddf1",
+    "urdf_sha256": "f808f6f0d33274b226c7e59db6d27d1498feb7e0955a94fe30f3f215a7425fa6",
+    "scale": {
+      "j2": 1.0,
+      "j3": 1.0,
+      "j4": 1.0,
+      "j5": 1.0,
+      "j6": 1.0
+    },
+    "created_utc": "2026-11-11T21:35:46Z",
+    "extrapolated": true,
+    "bodies": [
+      [
+        "link3",
+        [
+          -0.00903,
+          -0.09539,
+          0.0
+        ],
+        0.3158
+      ],
+      [
+        "link4",
+        [
+          0.01522,
+          0.002,
+          0.0
+        ],
+        0.4093
+      ],
+      [
+        "link5",
+        [
+          -0.02522,
+          -0.01348,
+          0.0018
+        ],
+        0.455
+      ],
+      [
+        "link6",
+        [
+          -0.00314,
+          0.0015,
+          -0.02662
+        ],
+        0.4311
+      ],
+      [
+        "gripper_link",
+        [
+          -0.04631,
+          0.00261,
+          0.00546
+        ],
+        0.2478
+      ],
+      [
+        "gripper_link",
+        [
+          -0.0887,
+          0.0,
+          -0.0627
+        ],
+        0.1
+      ]
+    ],
+    "ff_limit_margin_nm": 0.05
+  },
+  "friction": {
+    "j1": 1.0,
+    "j2": 1.0,
+    "j3": 2.0,
+    "j4": 0.5,
+    "j5": 0.3,
+    "j6": 0.1,
+    "j7": 0.0
+  },
+  "friction_override": {},
+  "simulated": false,
+  "start": {
+    "j1": -0.02307891845703125,
+    "j2": -0.00019073486328125,
+    "j3": -0.01506805419921875,
+    "j4": 0.02307891845703125,
+    "j5": 0.032616615295410156,
+    "j6": -0.00667572021484375,
+    "j7": -0.00095367431640625
+  },
+  "j1_offset": 0.00591278076171875,
+  "path_kinds": [
+    [
+      "approach",
+      8.3621
+    ],
+    [
+      "trajectory",
+      1.0
+    ]
+  ],
+  "guard_preflight": {
+    "problems": [],
+    "warnings": [],
+    "offsets": {
+      "j1": 0.0,
+      "j2": 0.0,
+      "j3": 0.0,
+      "j4": 0.0,
+      "j5": 0.0,
+      "j6": 0.0,
+      "j7": 0.0
+    },
+    "n_ticks": 2874,
+    "min_keepout_m": 0.04074105378771009,
+    "gravity_margin_nm": {
+      "j1": 10.0,
+      "j2": 5.732,
+      "j3": 1.797,
+      "j4": 0.5,
+      "j5": 2.479,
+      "j6": 2.487,
+      "j7": 2.5
+    }
+  },
+  "planned_peak_rad_s": {
+    "j1": 0.07613277511774665,
+    "j2": 0.2699999664816765,
+    "j3": 0.18147673266570247,
+    "j4": 0.14149447643031396,
+    "j5": 0.011575687436358355,
+    "j6": 0.014114602861867038,
+    "j7": 0.0
+  },
+  "chain": [
+    {
+      "file": "/home/boosterk1/rebot_setup/runs/chain_spec06_20261115T010707Z/seg_001.json",
+      "problems": [],
+      "sha256": "1a7af2bb3ec597ffff9b85009c42b241156d06555a4f285b83cfd58413363843",
+      "n_points": 57,
+      "purpose": "test",
+      "join_rad": 0.0,
+      "guard": {
+        "n_ticks": 1320,
+        "min_keepout_m": 0.048303790599413976,
+        "warnings": [],
+        "return_min_keepout_m": 0.04074105378771009
+      },
+      "duration_s": 5.6,
+      "kinds": [
+        [
+          "trajectory",
+          5.6
+        ]
+      ]
+    },
+    {
+      "file": "/home/boosterk1/rebot_setup/runs/chain_spec06_20261115T010707Z/seg_002.json",
+      "problems": [],
+      "sha256": "273e7a1babaeea7fe8279c06b19670d4f176e8152b1f1a71ac01356d826b843e",
+      "n_points": 57,
+      "purpose": "test",
+      "join_rad": 0.0,
+      "guard": {
+        "n_ticks": 1320,
+        "min_keepout_m": 0.04830478989284123,
+        "warnings": [],
+        "return_min_keepout_m": 0.04074105378771009
+      },
+      "duration_s": 5.6,
+      "kinds": [
+        [
+          "trajectory",
+          5.6
+        ]
+      ]
+    },
+    {
+      "file": "/home/boosterk1/rebot_setup/runs/chain_spec06_20261115T010707Z/seg_003.json",
+      "problems": [],
+      "sha256": "5d1abe4355c24ace6577c3cee5ad3dc800dff94acf8af790a635040532c35026",
+      "n_points": 72,
+      "purpose": "test",
+      "join_rad": 0.0,
+      "guard": {
+        "n_ticks": 1602,
+        "min_keepout_m": 0.019562819264091397,
+        "warnings": [],
+        "return_min_keepout_m": 0.019562819264091508
+      },
+      "duration_s": 7.007,
+      "kinds": [
+        [
+          "trajectory",
+          7.007
+        ]
+      ]
+    },
+    {
+      "file": "/home/boosterk1/rebot_setup/runs/chain_spec06_20261115T010707Z/seg_004.json",
+      "problems": [],
+      "sha256": "83d93f54ce750e58664a91b006312a1b68ee0e9c7e59d989a8980802bd804bf9",
+      "n_points": 261,
+      "purpose": "crack_task",
+      "join_rad": 0.0,
+      "guard": {
+        "n_ticks": 7407,
+        "min_keepout_m": 0.019562819264091397,
+        "warnings": [],
+        "return_min_keepout_m": 0.04074105378771009
+      },
+      "duration_s": 36.034,
+      "kinds": [
+        [
+          "trajectory",
+          36.034
+        ]
+      ]
+    }
+  ],
+  "second_go": "Enter (run-trajectory.sh)",
+  "chain_end": "finish",
+  "outcome": "completed",
+  "trigger": null,
+  "stats": {
+    "n_cmd": 22054,
+    "max_err": {
+      "j1": 0.009919166564941406,
+      "j2": 0.038038572240751245,
+      "j3": 0.02498626708984375,
+      "j4": 0.020770423515891312,
+      "j5": 0.005211227545246465,
+      "j6": 0.010165464083229787,
+      "j7": 0.00095367431640625
+    },
+    "max_gap_s": 0.03095976822078228,
+    "parked": false,
+    "wait_logged": true
+  },
+  "csv": "/home/boosterk1/rebot_setup/runs/traj_spec06_first_20261115T010718Z.csv",
+  "all_disabled_confirmed": true,
+  "guard": {
+    "simulated": false,
+    "config_sha256": "cf0298c554248220551668c7a14e5a12ed73ce2fe6d5d3127b94ece313c7c23f",
+    "latched_at_end": "",
+    "events": [
+      {
+        "t_wall": 1794704838.7888298,
+        "kind": "bus",
+        "msg": "opened /dev/ttyACM0",
+        "pid": 741306
+      },
+      {
+        "t_wall": 1794704847.1891353,
+        "kind": "startup",
+        "msg": "startup check passed",
+        "pid": 741306,
+        "readings": {
+          "j1": -0.02307891845703125,
+          "j2": -0.00019073486328125,
+          "j3": -0.01506805419921875,
+          "j4": 0.02307891845703125,
+          "j5": 0.032616615295410156,
+          "j6": -0.00667572021484375,
+          "j7": -0.00095367431640625
+        }
+      }
+    ]
+  }
+}

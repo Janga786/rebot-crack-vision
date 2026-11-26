@@ -1,0 +1,8 @@
+# Stereo on the groove: image matchers against the simulated chip
+
+
+## Real capture `/home/boosterk1/Projects/rebot_crack_vision/data/depth_session/plate_a/h25/stereo` (no truth; plane 0.2476 m away)
+
+Sets: auto (15 frames, median grey 25.1), exp_x4 (15 frames, median grey 35.9), exp_x8 (15 frames, median grey 41.9)
+
+- **component 1 (accepted)** (2850 px): chip {'measured_fraction': 1.0, 'below_median_mm': 0.365, 'below_p90_mm': 2.445}; auto {'pixels': 2850, 'measured_fraction': 0.7656, 'reads_groove_fraction': 0.0986, 'verdict': 'unknown', 'reasons': {'ok': 0.7656, 'no_texture': 0.0954, 'low_score': 0.0007, 'ambiguous': 0.1361, 'left_right': 0.0021}, 'below_median_mm': 0.123, 'below_p90_mm': 1.211, 'below_max_mm': 12.619}; exp_x4 {'pixels': 2850, 'measured_fraction': 0.8084, 'reads_groove_fraction': 0.1333, 'verdict': 'unknown', 'reasons': {'ok': 0.8084, 'no_texture': 0.0418, 'low_score': 0.0018, 'ambiguous': 0.146, 'left_right': 0.0021}, 'below_median_mm': 0.181, 'below_p90_mm': 1.697, 'below_max_mm': 13.176}; exp_x8 {'pixels': 2850, 'measured_fraction': 0.8147, 'reads_groove_fraction': 0.1579, 'verdict': 'groove', 'reasons': {'ok': 0.8147, 'no_texture': 0.0302, 'low_score': 0.0018, 'ambiguous': 0.1481, 'left_right': 0.0053}, 'below_median_mm': 0.235, 'below_p90_mm': 2.053, 'below_max_mm': 10.281}; merged {'pixels': 2850, 'measured_fraction': 0.8467, 'reads_groove_fraction': 0.1684, 'verdict': 'groove', 'reasons': {'ok': 0.8467, 'no_texture': 0.0361, 'low_score': 0.0007, 'ambiguous': 0.1158, 'left_right': 0.0007}, 'below_median_mm': 0.108, 'below_p90_mm': 1.803, 'below_max_mm': 13.176}

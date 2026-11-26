@@ -1,0 +1,15 @@
+2026-11-15 01:04:50,485 INFO    smooth_run: camera connected (1 attempt(s)), USB 3.2
+/home/boosterk1/miniconda3/envs/crackvision/lib/python3.11/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+Trainer 'nnUNetTrainerSaveEvery10' not found in nnunetv2.training.nnUNetTrainer.
+Searching in external trainer paths from environment variable 'nnUNet_extTrainer'...
+Searching in: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+Searching for class nnUNetTrainerSaveEvery10 in folder /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer with current module None
+  Inspecting module: nnUNetTrainerSaveEvery10
+Found class nnUNetTrainerSaveEvery10 in nnUNetTrainerSaveEvery10
+Using trainer 'nnUNetTrainerSaveEvery10' from: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+[   9.5 s] ready: camera + crack model up; waiting for the go at the fold
+[  35.2 s] sweep stop 1/3: no crack
+[  48.3 s] sweep stop 2/3: no crack
+[  62.0 s] sweep stop 3/3: no crack
+[  62.0 s] home: the arm returns to the fold and switches off  why=no crack at any sweep stop

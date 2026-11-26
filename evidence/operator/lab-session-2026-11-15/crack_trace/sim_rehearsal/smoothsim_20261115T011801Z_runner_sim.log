@@ -1,0 +1,37 @@
+gravity model for this run: /home/boosterk1/Projects/rebot_crack_vision/config/robot/gravity_model.yaml (sha256 d75f6c9e5f963cfb...): 6 extra point masses, 1.96 kg; gravity scale j2 1, j3 1, j4 1, j5 1, j6 1 (instead of URDF x j2 0.6, j3 2.5, j4 2.5, j5 1, j6 1); the part above the plain URDF fades in over 1 s; Coulomb term kept 0.05 Nm inside the caps; EXTRAPOLATED outside the logged poses
+gains override for this run: j2 kp 100 kd 4, j3 kp 80 kd 4
+pre-checks OK; path OK: trajectory smoothsim_20261115T011801Z_first.json (2 points, purpose 'test', x1 slower): approach 4.2 s, trajectory 0.5 s; gripper stays >= 0.045 m above the base plane
+arm_guard pre-flight OK: 1938 command cycles x 7 motors accepted; keep-out margin >= 41 mm
+speed x1: planned peaks j1 0.17, j2 0.54, j3 0.36, j4 0.28, j5 0.02, j6 0.03, j7 0.00 rad/s; velocity aborts 1.00 (J1-J3) / 1.60 (J4-J7) rad/s; tracking abort 0.1 rad
+start: j1 +0.017, j2 +0.000, j3 +0.000, j4 +0.000, j5 +0.000, j6 +0.000, j7 +0.000
+ABORT -> controlled PARK back to this start pose, then all motors off. 24 V switch = e-stop: cutting it while raised DROPS the arm.
+confirmation: the operator's go, given in chat: 'smooth-sim'
+mode: enable, move to zero over 3.0 s, HOLD; the demo starts when /tmp/smooth_go.Ol29r8 appears (the operator's second go), or everything is disabled after 300 s
+chain: after the first segment the arm HOLDS and plays /home/boosterk1/rebot_setup/runs_sim/chain_smoothsim_20261115T011801Z_20261115T011801Z/seg_NNN.json as they appear (each checked first); /home/boosterk1/rebot_setup/runs_sim/chain_smoothsim_20261115T011801Z_20261115T011801Z/finish or 120 s without one -> back to the fold
+all 7 motors ENABLED, holding the start pose; settling 1.0 s
+at zero, HOLDING; waiting for the operator's go
+second go received: 'auto go (simulation)'; starting the demo
+  segment 0: 4.2 s
+  segment 1: 0.5 s
+chain: segment 0 done; HOLDING, waiting for seg_001.json or finish
+chain: seg_001.json found; checking it while holding
+chain: seg_001.json accepted (2.8 s, guard keep-out >= 73 mm); playing
+  segment 0: 2.8 s
+chain: segment 1 done; HOLDING, waiting for seg_002.json or finish
+chain: seg_002.json found; checking it while holding
+chain: seg_002.json accepted (2.8 s, guard keep-out >= 73 mm); playing
+  segment 0: 2.8 s
+chain: segment 2 done; HOLDING, waiting for seg_003.json or finish
+chain: seg_003.json found; checking it while holding
+chain: seg_003.json accepted (3.4 s, guard keep-out >= 38 mm); playing
+  segment 0: 3.4 s
+chain: segment 3 done; HOLDING, waiting for seg_004.json or finish
+chain: seg_004.json found; checking it while holding
+chain: seg_004.json accepted (19.7 s, guard keep-out >= 22 mm); playing
+  segment 0: 19.7 s
+chain: segment 4 done; HOLDING, waiting for seg_005.json or finish
+chain: finish: returning to the fold
+all motors DISABLED (confirmed): j1, j2, j3, j4, j5, j6, j7
+outcome: completed
+max |ref-pos| per joint: j1 0.008, j2 0.093, j3 0.023, j4 0.039, j5 0.007, j6 0.008, j7 0.008; max gap 12.0 ms; csv /home/boosterk1/rebot_setup/runs_sim/traj_smoothsim_20261115T011801Z_first_20261115T011810Z_SIM.csv
+summary: /home/boosterk1/rebot_setup/runs_sim/traj_smoothsim_20261115T011801Z_first_20261115T011810Z_SIM.json

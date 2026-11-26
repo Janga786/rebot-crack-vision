@@ -1,0 +1,841 @@
+{
+ "oct30_search": {
+  "stops": [
+   {
+    "stop": 0,
+    "saved_best_component": 1,
+    "rerun_best_component": 1,
+    "rerun_best_is": "crack",
+    "saved_target_base_m": [
+     0.3819,
+     -0.1103,
+     -0.01
+    ],
+    "rerun_target_base_m": [
+     0.382,
+     -0.1104,
+     -0.01
+    ],
+    "target_difference_mm": 0.14,
+    "measured_pose": {
+     "t0_s": 106.42,
+     "t1_s": 112.85,
+     "j1_reference_offset_rad": 0.00594,
+     "q_measured": [
+      -0.50472,
+      -1.31323,
+      -1.11753,
+      1.1656,
+      0.03643,
+      0.13218
+     ],
+     "q_planned": [
+      -0.51124,
+      -1.2834,
+      -1.1365,
+      1.16454,
+      0.0363,
+      0.13598
+     ],
+     "error_mrad": [
+      6.5,
+      -29.8,
+      19.0,
+      1.1,
+      0.1,
+      -3.8
+     ],
+     "max_abs_error_mrad": 29.8
+    },
+    "table_vs_saved": {
+     "pairs": [
+      {
+       "new_id": 1,
+       "saved_id": 1,
+       "paired": true,
+       "accepted_new": true,
+       "accepted_saved": true,
+       "same_decision": true,
+       "reasons_new": [],
+       "reasons_saved": [],
+       "diff": {
+        "area_px": 32.0,
+        "mean_p": -0.007,
+        "length_mm": -0.3,
+        "width_mm": 0.08,
+        "depth_m": 0.0,
+        "plane_rms_mm": 0.0,
+        "interior_offset_mm": -0.01,
+        "surface_tilt_deg": 0.0,
+        "ridge_fraction": 0.0,
+        "tortuosity": -0.002,
+        "width_cv": -0.002
+       }
+      },
+      {
+       "new_id": 2,
+       "saved_id": 2,
+       "paired": true,
+       "accepted_new": false,
+       "accepted_saved": false,
+       "same_decision": true,
+       "reasons_new": [
+        "depth_step"
+       ],
+       "reasons_saved": [
+        "depth_step"
+       ],
+       "diff": {
+        "area_px": 136.0,
+        "mean_p": -0.019,
+        "length_mm": -0.4,
+        "width_mm": 0.51,
+        "depth_m": 0.0009,
+        "plane_rms_mm": 0.18,
+        "interior_offset_mm": -0.1,
+        "surface_tilt_deg": -0.1,
+        "ridge_fraction": -0.008,
+        "tortuosity": 0.0,
+        "width_cv": -0.046
+       }
+      },
+      {
+       "new_id": 3,
+       "saved_id": 3,
+       "paired": true,
+       "accepted_new": false,
+       "accepted_saved": true,
+       "same_decision": false,
+       "reasons_new": [
+        "text_like"
+       ],
+       "reasons_saved": [],
+       "diff": {
+        "area_px": 28.0,
+        "mean_p": -0.003,
+        "length_mm": -1.2,
+        "width_mm": 0.14,
+        "depth_m": 0.0,
+        "plane_rms_mm": 0.0,
+        "interior_offset_mm": 0.0,
+        "surface_tilt_deg": 0.0,
+        "ridge_fraction": 0.0,
+        "tortuosity": -0.001,
+        "width_cv": -0.043
+       }
+      }
+     ],
+     "all_paired": true,
+     "same_decisions": false,
+     "worst_relative_diff": {
+      "area_px": 0.0948,
+      "mean_p": 0.0224,
+      "length_mm": 0.0088,
+      "width_mm": 0.1097,
+      "depth_m": 0.0042,
+      "plane_rms_mm": 0.0483,
+      "interior_offset_mm": 0.0885,
+      "surface_tilt_deg": 0.0027,
+      "ridge_fraction": 0.0084,
+      "tortuosity": 0.0018,
+      "width_cv": 0.2323
+     }
+    },
+    "accepted_rerun": [
+     1
+    ],
+    "accepted_saved": [
+     1,
+     3
+    ]
+   },
+   {
+    "stop": 1,
+    "saved_best_component": 1,
+    "rerun_best_component": null,
+    "rerun_best_is": null,
+    "saved_target_base_m": [
+     0.3167,
+     -0.0407,
+     -0.0108
+    ],
+    "rerun_target_base_m": null,
+    "target_difference_mm": null,
+    "measured_pose": {
+     "t0_s": 118.59,
+     "t1_s": 125.82,
+     "j1_reference_offset_rad": 0.00592,
+     "q_measured": [
+      -0.04235,
+      -1.1698,
+      -1.05306,
+      1.21748,
+      0.00134,
+      -0.00019
+     ],
+     "q_planned": [
+      -0.03582,
+      -1.12681,
+      -1.03949,
+      1.22168,
+      -0.00069,
+      -0.00256
+     ],
+     "error_mrad": [
+      -6.5,
+      -43.0,
+      -13.6,
+      -4.2,
+      2.0,
+      2.4
+     ],
+     "max_abs_error_mrad": 43.0
+    },
+    "table_vs_saved": {
+     "pairs": [
+      {
+       "new_id": 1,
+       "saved_id": 1,
+       "paired": true,
+       "accepted_new": false,
+       "accepted_saved": true,
+       "same_decision": false,
+       "reasons_new": [
+        "text_like"
+       ],
+       "reasons_saved": [],
+       "diff": {
+        "area_px": 33.0,
+        "mean_p": -0.005,
+        "length_mm": 2.4,
+        "width_mm": -0.03,
+        "depth_m": 0.0,
+        "plane_rms_mm": 0.0,
+        "interior_offset_mm": 0.0,
+        "surface_tilt_deg": 0.0,
+        "ridge_fraction": -0.008,
+        "tortuosity": 0.008,
+        "width_cv": 0.016
+       }
+      }
+     ],
+     "all_paired": true,
+     "same_decisions": false,
+     "worst_relative_diff": {
+      "area_px": 0.0117,
+      "mean_p": 0.0056,
+      "length_mm": 0.0161,
+      "width_mm": 0.0047,
+      "depth_m": 0.0,
+      "plane_rms_mm": 0.0,
+      "interior_offset_mm": 0.0,
+      "surface_tilt_deg": 0.0,
+      "ridge_fraction": 0.0083,
+      "tortuosity": 0.0079,
+      "width_cv": 0.1096
+     }
+    },
+    "accepted_rerun": [],
+    "accepted_saved": [
+     1
+    ]
+   },
+   {
+    "stop": 2,
+    "saved_best_component": 2,
+    "rerun_best_component": 1,
+    "rerun_best_is": "crack",
+    "saved_target_base_m": [
+     0.3124,
+     0.0112,
+     -0.0269
+    ],
+    "rerun_target_base_m": [
+     0.3907,
+     0.0067,
+     -0.0077
+    ],
+    "target_difference_mm": 80.75,
+    "measured_pose": {
+     "t0_s": 131.59,
+     "t1_s": 137.97,
+     "j1_reference_offset_rad": 0.00594,
+     "q_measured": [
+      0.45432,
+      -1.31437,
+      -1.12135,
+      1.15721,
+      -0.02384,
+      -0.10166
+     ],
+     "q_planned": [
+      0.46206,
+      -1.28788,
+      -1.13958,
+      1.16207,
+      -0.02706,
+      -0.10117
+     ],
+     "error_mrad": [
+      -7.8,
+      -26.5,
+      18.2,
+      -4.9,
+      3.2,
+      -0.5
+     ],
+     "max_abs_error_mrad": 26.5
+    },
+    "table_vs_saved": {
+     "pairs": [
+      {
+       "new_id": 1,
+       "saved_id": 1,
+       "paired": true,
+       "accepted_new": true,
+       "accepted_saved": true,
+       "same_decision": true,
+       "reasons_new": [],
+       "reasons_saved": [],
+       "diff": {
+        "area_px": 26.0,
+        "mean_p": -0.003,
+        "length_mm": 0.0,
+        "width_mm": 0.06,
+        "depth_m": 0.0,
+        "plane_rms_mm": 0.0,
+        "interior_offset_mm": 0.0,
+        "surface_tilt_deg": 0.0,
+        "ridge_fraction": 0.0,
+        "tortuosity": 0.0,
+        "width_cv": 0.0
+       }
+      },
+      {
+       "new_id": 2,
+       "saved_id": 2,
+       "paired": true,
+       "accepted_new": false,
+       "accepted_saved": true,
+       "same_decision": false,
+       "reasons_new": [
+        "text_like"
+       ],
+       "reasons_saved": [],
+       "diff": {
+        "area_px": 45.0,
+        "mean_p": -0.005,
+        "length_mm": 0.0,
+        "width_mm": 0.12,
+        "depth_m": 0.0,
+        "plane_rms_mm": -0.01,
+        "interior_offset_mm": -0.01,
+        "surface_tilt_deg": -0.1,
+        "ridge_fraction": 0.0,
+        "tortuosity": 0.0,
+        "width_cv": 0.001
+       }
+      }
+     ],
+     "all_paired": true,
+     "same_decisions": false,
+     "worst_relative_diff": {
+      "area_px": 0.0162,
+      "mean_p": 0.0056,
+      "length_mm": 0.0,
+      "width_mm": 0.0157,
+      "depth_m": 0.0,
+      "plane_rms_mm": 0.0059,
+      "interior_offset_mm": 0.0435,
+      "surface_tilt_deg": 0.0044,
+      "ridge_fraction": 0.0,
+      "tortuosity": 0.0,
+      "width_cv": 0.0111
+     }
+    },
+    "accepted_rerun": [
+     1
+    ],
+    "accepted_saved": [
+     1,
+     2
+    ]
+   },
+   {
+    "stop": 3,
+    "saved_best_component": 3,
+    "rerun_best_component": 2,
+    "rerun_best_is": "crack",
+    "saved_target_base_m": [
+     0.3187,
+     0.0062,
+     -0.0479
+    ],
+    "rerun_target_base_m": [
+     0.4029,
+     -0.048,
+     -0.0266
+    ],
+    "target_difference_mm": 102.38,
+    "measured_pose": {
+     "t0_s": 142.52,
+     "t1_s": 148.96,
+     "j1_reference_offset_rad": 0.0059,
+     "q_measured": [
+      0.37042,
+      -1.65847,
+      -1.42309,
+      1.12287,
+      -0.0082,
+      -0.03185
+     ],
+     "q_planned": [
+      0.3651,
+      -1.62673,
+      -1.43772,
+      1.12008,
+      -0.0075,
+      -0.02799
+     ],
+     "error_mrad": [
+      5.3,
+      -31.7,
+      14.6,
+      2.8,
+      -0.7,
+      -3.9
+     ],
+     "max_abs_error_mrad": 31.7
+    },
+    "table_vs_saved": {
+     "pairs": [
+      {
+       "new_id": 1,
+       "saved_id": 1,
+       "paired": true,
+       "accepted_new": false,
+       "accepted_saved": false,
+       "same_decision": true,
+       "reasons_new": [
+        "low_confidence"
+       ],
+       "reasons_saved": [
+        "low_confidence"
+       ],
+       "diff": {
+        "area_px": 1.0,
+        "mean_p": 0.0,
+        "length_mm": 0.1,
+        "width_mm": 0.0,
+        "depth_m": 0.0002,
+        "plane_rms_mm": 0.0,
+        "interior_offset_mm": 0.0,
+        "surface_tilt_deg": 0.0,
+        "ridge_fraction": 0.0,
+        "tortuosity": 0.0,
+        "width_cv": 0.0
+       }
+      },
+      {
+       "new_id": 2,
+       "saved_id": 2,
+       "paired": true,
+       "accepted_new": true,
+       "accepted_saved": true,
+       "same_decision": true,
+       "reasons_new": [],
+       "reasons_saved": [],
+       "diff": {
+        "area_px": 86.0,
+        "mean_p": -0.016,
+        "length_mm": 0.6,
+        "width_mm": 0.23,
+        "depth_m": 0.0,
+        "plane_rms_mm": 0.01,
+        "interior_offset_mm": -0.01,
+        "surface_tilt_deg": 0.0,
+        "ridge_fraction": 0.0,
+        "tortuosity": 0.005,
+        "width_cv": 0.027
+       }
+      },
+      {
+       "new_id": 3,
+       "saved_id": 3,
+       "paired": true,
+       "accepted_new": false,
+       "accepted_saved": true,
+       "same_decision": false,
+       "reasons_new": [
+        "text_like"
+       ],
+       "reasons_saved": [],
+       "diff": {
+        "area_px": 24.0,
+        "mean_p": -0.004,
+        "length_mm": 0.6,
+        "width_mm": 0.04,
+        "depth_m": 0.0,
+        "plane_rms_mm": 0.0,
+        "interior_offset_mm": 0.01,
+        "surface_tilt_deg": 0.0,
+        "ridge_fraction": 0.0,
+        "tortuosity": 0.0,
+        "width_cv": 0.004
+       }
+      }
+     ],
+     "all_paired": true,
+     "same_decisions": false,
+     "worst_relative_diff": {
+      "area_px": 0.0587,
+      "mean_p": 0.0178,
+      "length_mm": 0.0049,
+      "width_mm": 0.0541,
+      "depth_m": 0.0009,
+      "plane_rms_mm": 0.0238,
+      "interior_offset_mm": 0.5,
+      "surface_tilt_deg": 0.0,
+      "ridge_fraction": 0.0,
+      "tortuosity": 0.0046,
+      "width_cv": 0.1436
+     }
+    },
+    "accepted_rerun": [
+     2
+    ],
+    "accepted_saved": [
+     2,
+     3
+    ]
+   }
+  ],
+  "saved_best_stop": 1,
+  "rerun_best_stop": 0,
+  "saved_final_target_base_m": [
+   0.3167,
+   -0.0407,
+   -0.0108
+  ],
+  "rerun_final_target_base_m": [
+   0.382,
+   -0.1104,
+   -0.01
+  ],
+  "stops_planned": 6,
+  "stops_done": 4,
+  "unvisited_stop_poses": {
+   "4": {
+    "t0_s": 155.11,
+    "t1_s": 162.15,
+    "j1_reference_offset_rad": 0.00587,
+    "q_measured": [
+     -0.0156,
+     -1.59247,
+     -1.32773,
+     1.12287,
+     0.00629,
+     0.01965
+    ],
+    "q_planned": [
+     -0.01887,
+     -1.51187,
+     -1.32304,
+     1.12024,
+     0.00618,
+     0.02308
+    ],
+    "error_mrad": [
+     3.3,
+     -80.6,
+     -4.7,
+     2.6,
+     0.1,
+     -3.4
+    ],
+    "max_abs_error_mrad": 80.6
+   },
+   "5": {
+    "t0_s": 167.71,
+    "t1_s": 174.21,
+    "j1_reference_offset_rad": 0.00587,
+    "q_measured": [
+     -0.3944,
+     -1.65656,
+     -1.4147,
+     1.12364,
+     0.02117,
+     0.07191
+    ],
+    "q_planned": [
+     -0.39977,
+     -1.62493,
+     -1.43586,
+     1.12069,
+     0.02014,
+     0.07528
+    ],
+    "error_mrad": [
+     5.4,
+     -31.6,
+     21.2,
+     3.0,
+     1.0,
+     -3.4
+    ],
+    "max_abs_error_mrad": 31.6
+   }
+  },
+  "intrinsics_from": "data/recordings/preflight_20261030T184653Z/session.json",
+  "note": "re-run on the one saved frame per stop without the burst vote; the run itself voted over the three sharpest frames of each burst",
+  "gate_settings": "text_veto True, groove_filter False"
+ },
+ "other_frames": [
+  {
+   "frame": "bench/bench_20261029T012919Z",
+   "candidates": 2,
+   "accepted": [],
+   "depth": "used",
+   "table_vs_saved": {
+    "pairs": [
+     {
+      "new_id": 1,
+      "saved_id": 1,
+      "paired": true,
+      "accepted_new": false,
+      "accepted_saved": false,
+      "same_decision": true,
+      "reasons_new": [
+       "out_of_working_range",
+       "depth_step",
+       "too_wide_mm"
+      ],
+      "reasons_saved": [
+       "out_of_working_range",
+       "depth_step",
+       "too_wide_mm"
+      ],
+      "diff": {
+       "area_px": 76.0,
+       "mean_p": -0.031,
+       "length_mm": -6.4,
+       "width_mm": 5.73,
+       "depth_m": -0.0035,
+       "plane_rms_mm": 0.66,
+       "interior_offset_mm": 0.43,
+       "surface_tilt_deg": -0.8,
+       "ridge_fraction": 0.054,
+       "tortuosity": 0.001,
+       "width_cv": -0.027
+      }
+     },
+     {
+      "new_id": 2,
+      "saved_id": 2,
+      "paired": true,
+      "accepted_new": false,
+      "accepted_saved": false,
+      "same_decision": true,
+      "reasons_new": [
+       "depth_step",
+       "text_like"
+      ],
+      "reasons_saved": [
+       "depth_step"
+      ],
+      "diff": {
+       "area_px": 42.0,
+       "mean_p": -0.01,
+       "length_mm": 0.0,
+       "width_mm": 0.19,
+       "depth_m": 0.0,
+       "plane_rms_mm": 0.0,
+       "interior_offset_mm": -0.02,
+       "surface_tilt_deg": 0.0,
+       "ridge_fraction": 0.0,
+       "tortuosity": 0.0,
+       "width_cv": 0.018
+      }
+     }
+    ],
+    "all_paired": true,
+    "same_decisions": true,
+    "worst_relative_diff": {
+     "area_px": 0.149,
+     "mean_p": 0.0351,
+     "length_mm": 0.0677,
+     "width_mm": 0.2244,
+     "depth_m": 0.0037,
+     "plane_rms_mm": 0.039,
+     "interior_offset_mm": 0.0323,
+     "surface_tilt_deg": 0.0147,
+     "ridge_fraction": 0.0571,
+     "tortuosity": 0.0009,
+     "width_cv": 0.0968
+    }
+   }
+  },
+  {
+   "frame": "bench/print01",
+   "candidates": 2,
+   "accepted": [],
+   "depth": "used",
+   "table_vs_saved": {
+    "pairs": [
+     {
+      "new_id": 1,
+      "saved_id": 1,
+      "paired": true,
+      "accepted_new": false,
+      "accepted_saved": false,
+      "same_decision": true,
+      "reasons_new": [
+       "depth_step"
+      ],
+      "reasons_saved": [
+       "depth_step"
+      ],
+      "diff": {
+       "area_px": 35.0,
+       "mean_p": -0.008,
+       "length_mm": 0.0,
+       "width_mm": 0.1,
+       "depth_m": 0.0,
+       "plane_rms_mm": 0.0,
+       "interior_offset_mm": -0.01,
+       "surface_tilt_deg": 0.0,
+       "ridge_fraction": 0.0,
+       "tortuosity": 0.0,
+       "width_cv": -0.005
+      }
+     },
+     {
+      "new_id": 2,
+      "saved_id": 2,
+      "paired": true,
+      "accepted_new": false,
+      "accepted_saved": false,
+      "same_decision": true,
+      "reasons_new": [
+       "depth_step",
+       "text_like"
+      ],
+      "reasons_saved": [
+       "depth_step"
+      ],
+      "diff": {
+       "area_px": 48.0,
+       "mean_p": -0.013,
+       "length_mm": 0.0,
+       "width_mm": 0.26,
+       "depth_m": 0.0,
+       "plane_rms_mm": -0.05,
+       "interior_offset_mm": -0.18,
+       "surface_tilt_deg": -0.4,
+       "ridge_fraction": 0.0,
+       "tortuosity": 0.0,
+       "width_cv": 0.039
+      }
+     }
+    ],
+    "all_paired": true,
+    "same_decisions": true,
+    "worst_relative_diff": {
+     "area_px": 0.0436,
+     "mean_p": 0.0153,
+     "length_mm": 0.0,
+     "width_mm": 0.0433,
+     "depth_m": 0.0,
+     "plane_rms_mm": 0.0147,
+     "interior_offset_mm": 2.5714,
+     "surface_tilt_deg": 0.0494,
+     "ridge_fraction": 0.0,
+     "tortuosity": 0.0,
+     "width_cv": 0.1313
+    }
+   }
+  },
+  {
+   "frame": "camera/d405_20261029T043306Z",
+   "candidates": 0,
+   "accepted": [],
+   "depth": "used"
+  },
+  {
+   "frame": "camera/d405_first_snap",
+   "candidates": 0,
+   "accepted": [],
+   "depth": "used"
+  },
+  {
+   "frame": "camera/d405_live_snapshot",
+   "candidates": 1,
+   "accepted": [],
+   "depth": "missing"
+  },
+  {
+   "frame": "camera/live_20261022T174914Z",
+   "candidates": 1,
+   "accepted": [],
+   "depth": "used"
+  },
+  {
+   "frame": "recordings/cam01_20261022T174624Z#0",
+   "candidates": 1,
+   "accepted": [],
+   "depth": "used"
+  },
+  {
+   "frame": "recordings/cam01_20261029T012940Z#0",
+   "candidates": 3,
+   "accepted": [
+    2
+   ],
+   "depth": "used"
+  },
+  {
+   "frame": "recordings/preflight_20261029T012703Z#0",
+   "candidates": 3,
+   "accepted": [
+    2
+   ],
+   "depth": "used"
+  },
+  {
+   "frame": "recordings/preflight_20261029T013546Z#0",
+   "candidates": 3,
+   "accepted": [],
+   "depth": "used"
+  },
+  {
+   "frame": "recordings/preflight_20261029T042442Z#0",
+   "candidates": 0,
+   "accepted": [],
+   "depth": "used"
+  },
+  {
+   "frame": "recordings/preflight_20261029T043443Z#0",
+   "candidates": 0,
+   "accepted": [],
+   "depth": "used"
+  },
+  {
+   "frame": "recordings/preflight_20261029T205938Z#0",
+   "candidates": 0,
+   "accepted": [],
+   "depth": "used"
+  },
+  {
+   "frame": "recordings/preflight_20261029T210200Z#0",
+   "candidates": 0,
+   "accepted": [],
+   "depth": "used"
+  },
+  {
+   "frame": "recordings/preflight_20261030T184653Z#0",
+   "candidates": 1,
+   "accepted": [],
+   "depth": "used"
+  }
+ ]
+}

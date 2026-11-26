@@ -1,0 +1,21 @@
+{
+ "file": "/home/boosterk1/rebot_setup/runs/chain_spec06_20261115T010707Z/seg_001.json",
+ "problems": [],
+ "sha256": "1a7af2bb3ec597ffff9b85009c42b241156d06555a4f285b83cfd58413363843",
+ "n_points": 57,
+ "purpose": "test",
+ "join_rad": 0.0,
+ "guard": {
+  "n_ticks": 1320,
+  "min_keepout_m": 0.048303790599413976,
+  "warnings": [],
+  "return_min_keepout_m": 0.04074105378771009
+ },
+ "duration_s": 5.6,
+ "kinds": [
+  [
+   "trajectory",
+   5.6
+  ]
+ ]
+}

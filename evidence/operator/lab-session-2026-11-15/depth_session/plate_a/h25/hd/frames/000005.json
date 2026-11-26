@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "frame_index": 10,
+  "color_timestamp": 1794704534.5750744,
+  "color_timestamp_domain": "global_time",
+  "depth_timestamp": 1794704534.5745335,
+  "depth_timestamp_domain": "global_time",
+  "color_frame_number": 40,
+  "depth_frame_number": 54,
+  "host_monotonic_ns": 3040208130263852,
+  "extra": {
+    "exposure_us": 31979,
+    "gain": 0,
+    "depth_exposure_us": 31979,
+    "depth_gain": 21,
+    "connection": 1,
+    "source_frame_index": 10
+  },
+  "files": {
+    "color": "color/000005_color.png",
+    "depth": "depth/000005_depth.png"
+  }
+}

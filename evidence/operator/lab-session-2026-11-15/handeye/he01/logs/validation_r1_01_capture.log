@@ -1,0 +1,10 @@
+2026-11-15 00:52:31,814 INFO    handeye_capture: camera connected (1 attempt(s)), USB 3.2
+2026-11-15 00:52:39,919 INFO    handeye_capture: arm: settle/None
+2026-11-15 00:52:40,950 INFO    handeye_capture: arm: to_zero/None
+2026-11-15 00:52:43,917 INFO    handeye_capture: arm: wait_go/None
+2026-11-15 00:52:45,184 INFO    handeye_capture: arm: path/approach
+2026-11-15 00:52:49,152 INFO    handeye_capture: arm: path/trajectory
+2026-11-15 00:52:50,339 INFO    handeye_capture: pose v01: captured, 24/25 ChArUco corners, reprojection 0.19 px, board 29.3 cm away; arm still for 0.9 s, measured - planned J2 -7 mrad (max |.| 16 mrad on j3)
+2026-11-15 00:53:02,251 INFO    handeye_capture: pose v02: captured, 25/25 ChArUco corners, reprojection 0.21 px, board 26.8 cm away; arm still for 1.0 s, measured - planned J2 -11 mrad (max |.| 19 mrad on j3)  [15 % of the image saturated: glare on the board? consider realsense.ae_roi: center]
+2026-11-15 00:53:16,048 INFO    handeye_capture: pose v03: captured, 25/25 ChArUco corners, reprojection 0.32 px, board 35.2 cm away; arm still for 1.0 s, measured - planned J2 -6 mrad (max |.| 30 mrad on j3)  [11 % of the image saturated: glare on the board? consider realsense.ae_roi: center]
+2026-11-15 00:53:31,049 INFO    handeye_capture: pose v04: captured, 25/25 ChArUco corners, reprojection 0.14 px, board 35.8 cm away; arm still for 1.0 s, measured - planned J2 -7 mrad (max |.| 24 mrad on j3)

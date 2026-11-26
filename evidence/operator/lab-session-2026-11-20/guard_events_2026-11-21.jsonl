@@ -1,0 +1,299 @@
+{"t_wall": 1795280671.090935, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1279500}
+{"t_wall": 1795280737.8688571, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1279668}
+{"t_wall": 1795281215.2323492, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1280771}
+{"t_wall": 1795281226.6393108, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1280928}
+{"t_wall": 1795281236.2529776, "kind": "startup", "msg": "startup check passed", "pid": 1280928, "readings": {"j1": -0.07228946685791016, "j2": -0.00019073486328125, "j3": -0.01354217529296875, "j4": 0.01621246337890625, "j5": 0.035668373107910156, "j6": -0.01621246337890625, "j7": -0.00095367431640625}}
+{"t_wall": 1795281538.0735607, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1283266}
+{"t_wall": 1795281549.6698828, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1283533}
+{"t_wall": 1795281559.8415234, "kind": "startup", "msg": "startup check passed", "pid": 1283533, "readings": {"j1": -0.07228946685791016, "j2": -0.00057220458984375, "j3": -0.01468658447265625, "j4": 0.02231597900390625, "j5": 0.035668373107910156, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795281695.6136286, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1286518}
+{"t_wall": 1795281815.8819642, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1288581}
+{"t_wall": 1795281816.4091468, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1288628}
+{"t_wall": 1795281833.2629964, "kind": "startup", "msg": "startup check passed", "pid": 1288628, "readings": {"j1": -0.07228946685791016, "j2": -0.00095367431640625, "j3": -0.01468658447265625, "j4": 0.02231597900390625, "j5": 0.035668373107910156, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795281889.0530794, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1290318}
+{"t_wall": 1795282009.314778, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1292386}
+{"t_wall": 1795282009.867938, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1292429}
+{"t_wall": 1795282030.1704195, "kind": "startup", "msg": "startup check passed", "pid": 1292429, "readings": {"j1": -0.07267093658447266, "j2": -0.00133514404296875, "j3": -0.01468658447265625, "j4": 0.02193450927734375, "j5": 0.032998085021972656, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795282030.4492557, "kind": "retry", "msg": "j7: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2", "pid": 1292429}
+{"t_wall": 1795282208.6724682, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1296363}
+{"t_wall": 1795282209.1960084, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1296403}
+{"t_wall": 1795282229.9667811, "kind": "startup", "msg": "startup check passed", "pid": 1296403, "readings": {"j1": -0.07267093658447266, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02231597900390625, "j5": 0.032998085021972656, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795282230.2193117, "kind": "retry", "msg": "j5: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2", "pid": 1296403}
+{"t_wall": 1795282299.9685802, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1298481}
+{"t_wall": 1795282420.2292585, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1300546}
+{"t_wall": 1795282420.7649164, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1300593}
+{"t_wall": 1795282437.5091045, "kind": "startup", "msg": "startup check passed", "pid": 1300593, "readings": {"j1": -0.07267093658447266, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.032616615295410156, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795282493.4008257, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1302265}
+{"t_wall": 1795282613.6635542, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1304332}
+{"t_wall": 1795282614.198796, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1304378}
+{"t_wall": 1795282635.913915, "kind": "startup", "msg": "startup check passed", "pid": 1304378, "readings": {"j1": -0.07267093658447266, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.032616615295410156, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795282636.1405256, "kind": "retry", "msg": "j3: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2", "pid": 1304378}
+{"t_wall": 1795282705.9933622, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1306485}
+{"t_wall": 1795282826.2484627, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1308584}
+{"t_wall": 1795282826.7707121, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1308630}
+{"t_wall": 1795282843.6485336, "kind": "startup", "msg": "startup check passed", "pid": 1308630, "readings": {"j1": -0.07267093658447266, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.032616615295410156, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795282899.4051092, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1310316}
+{"t_wall": 1795283019.6732662, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1312389}
+{"t_wall": 1795283020.2051678, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1312435}
+{"t_wall": 1795283036.9630182, "kind": "startup", "msg": "startup check passed", "pid": 1312435, "readings": {"j1": -0.07267093658447266, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.032616615295410156, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795283092.8458538, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1314109}
+{"t_wall": 1795283213.1112473, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1316186}
+{"t_wall": 1795283213.650657, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1316224}
+{"t_wall": 1795283236.9074667, "kind": "startup", "msg": "startup check passed", "pid": 1316224, "readings": {"j1": -0.07267093658447266, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.032616615295410156, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795283306.4428368, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1318349}
+{"t_wall": 1795283426.7343102, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1319902}
+{"t_wall": 1795283427.263784, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1319949}
+{"t_wall": 1795283443.9079359, "kind": "startup", "msg": "startup check passed", "pid": 1319949, "readings": {"j1": -0.07267093658447266, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.032616615295410156, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795283444.1590183, "kind": "retry", "msg": "j5: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2", "pid": 1319949}
+{"t_wall": 1795283499.9436104, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1321229}
+{"t_wall": 1795283620.2306411, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1322641}
+{"t_wall": 1795283620.76175, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1322684}
+{"t_wall": 1795283641.1542962, "kind": "startup", "msg": "startup check passed", "pid": 1322684, "readings": {"j1": -0.07267093658447266, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.032616615295410156, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795283641.4076922, "kind": "retry", "msg": "j5: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2", "pid": 1322684}
+{"t_wall": 1795283712.5364766, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1324254}
+{"t_wall": 1795283832.820772, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1325657}
+{"t_wall": 1795283844.395548, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1325967}
+{"t_wall": 1795283855.2348113, "kind": "startup", "msg": "startup check passed", "pid": 1325967, "readings": {"j1": -0.07267093658447266, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.032616615295410156, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795284001.450366, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1328316}
+{"t_wall": 1795284121.7453227, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1329838}
+{"t_wall": 1795284122.2740278, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1329881}
+{"t_wall": 1795284138.891834, "kind": "startup", "msg": "startup check passed", "pid": 1329881, "readings": {"j1": -0.07228946685791016, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.035668373107910156, "j6": -0.00057220458984375, "j7": -0.00095367431640625}}
+{"t_wall": 1795284193.9538648, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1331149}
+{"t_wall": 1795284314.242792, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1332561}
+{"t_wall": 1795284434.5415924, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1333964}
+{"t_wall": 1795284554.8332322, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1335371}
+{"t_wall": 1795284675.1263976, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1336793}
+{"t_wall": 1795284795.4246328, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1338204}
+{"t_wall": 1795284915.7171876, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1339620}
+{"t_wall": 1795285036.0146854, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1341028}
+{"t_wall": 1795285156.315347, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1342440}
+{"t_wall": 1795285276.613469, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1343811}
+{"t_wall": 1795285396.912569, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1345215}
+{"t_wall": 1795285517.2041774, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1346637}
+{"t_wall": 1795285637.5009582, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1348040}
+{"t_wall": 1795285757.7958581, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1349452}
+{"t_wall": 1795285878.0917811, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1350918}
+{"t_wall": 1795285889.6780548, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1351215}
+{"t_wall": 1795285900.0618546, "kind": "startup", "msg": "startup check passed", "pid": 1351215, "readings": {"j1": -0.07267093658447266, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.032616615295410156, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795285900.2902067, "kind": "retry", "msg": "j3: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2", "pid": 1351215}
+{"t_wall": 1795286033.7026842, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1353371}
+{"t_wall": 1795286153.9909048, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1354877}
+{"t_wall": 1795286274.2784283, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1356298}
+{"t_wall": 1795286394.576333, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1357706}
+{"t_wall": 1795286514.8679142, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1359145}
+{"t_wall": 1795286526.4508946, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1359459}
+{"t_wall": 1795286535.9509375, "kind": "startup", "msg": "startup check passed", "pid": 1359459, "readings": {"j1": -0.07228946685791016, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.035286903381347656, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795286693.4017367, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1361884}
+{"t_wall": 1795286813.6902688, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1363299}
+{"t_wall": 1795286814.223343, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1363349}
+{"t_wall": 1795286831.4334936, "kind": "startup", "msg": "startup check passed", "pid": 1363349, "readings": {"j1": -0.07267093658447266, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.034905433654785156, "j6": -0.00476837158203125, "j7": -0.00095367431640625}}
+{"t_wall": 1795286886.89045, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1364643}
+{"t_wall": 1795287007.1832151, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1366013}
+{"t_wall": 1795287127.4804075, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1367429}
+{"t_wall": 1795287139.0659869, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1367740}
+{"t_wall": 1795287148.6351373, "kind": "startup", "msg": "startup check passed", "pid": 1367740, "readings": {"j1": -0.07267093658447266, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.032616615295410156, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795287288.07259, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1369955}
+{"t_wall": 1795287408.3755386, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1371460}
+{"t_wall": 1795287528.6732626, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1372890}
+{"t_wall": 1795287529.2151759, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1372936}
+{"t_wall": 1795287545.8370047, "kind": "startup", "msg": "startup check passed", "pid": 1372936, "readings": {"j1": -0.07228946685791016, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.035286903381347656, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795287600.882603, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1374204}
+{"t_wall": 1795287721.1696959, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1375618}
+{"t_wall": 1795287721.7104723, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1375664}
+{"t_wall": 1795287742.5721693, "kind": "startup", "msg": "startup check passed", "pid": 1375664, "readings": {"j1": -0.07267093658447266, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.032616615295410156, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795287742.825055, "kind": "retry", "msg": "j5: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2", "pid": 1375664}
+{"t_wall": 1795287812.5075715, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1377227}
+{"t_wall": 1795287937.3245423, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1378771}
+{"t_wall": 1795287937.844459, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1378817}
+{"t_wall": 1795287958.9494112, "kind": "startup", "msg": "startup check passed", "pid": 1378817, "readings": {"j1": -0.07267093658447266, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.032616615295410156, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795288028.6298864, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1380385}
+{"t_wall": 1795288058.9219615, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1380756}
+{"t_wall": 1795288089.2166574, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1381130}
+{"t_wall": 1795288119.5067093, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1381510}
+{"t_wall": 1795288149.8034072, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1381882}
+{"t_wall": 1795288180.0979648, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1382281}
+{"t_wall": 1795288210.3960748, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1382655}
+{"t_wall": 1795288240.6934924, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1383027}
+{"t_wall": 1795288270.9896424, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1383404}
+{"t_wall": 1795288301.2855399, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1383781}
+{"t_wall": 1795288331.5840602, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1384153}
+{"t_wall": 1795288361.8719141, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1384533}
+{"t_wall": 1795288392.1647596, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1384906}
+{"t_wall": 1795288422.4639442, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1385284}
+{"t_wall": 1795288434.0447936, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1385597}
+{"t_wall": 1795288443.8244076, "kind": "startup", "msg": "startup check passed", "pid": 1385597, "readings": {"j1": -0.07267093658447266, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.032616615295410156, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795288590.4535122, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1387900}
+{"t_wall": 1795288619.1411452, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1388267}
+{"t_wall": 1795288630.7198715, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1388589}
+{"t_wall": 1795288640.248083, "kind": "startup", "msg": "startup check passed", "pid": 1388589, "readings": {"j1": -0.07228946685791016, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.035286903381347656, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795288785.759988, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1390838}
+{"t_wall": 1795288786.2903726, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1390883}
+{"t_wall": 1795288807.042818, "kind": "startup", "msg": "startup check passed", "pid": 1390883, "readings": {"j1": -0.07228946685791016, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.035286903381347656, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795288876.0658405, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1392417}
+{"t_wall": 1795288876.5858634, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1392463}
+{"t_wall": 1795288897.812137, "kind": "startup", "msg": "startup check passed", "pid": 1392463, "readings": {"j1": -0.07267093658447266, "j2": -0.00095367431640625, "j3": -0.01621246337890625, "j4": 0.02269744873046875, "j5": 0.032616615295410156, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795288967.3715837, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1394024}
+{"t_wall": 1795288978.9626522, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1394328}
+{"t_wall": 1795288988.535917, "kind": "startup", "msg": "startup check passed", "pid": 1394328, "readings": {"j1": -0.07267093658447266, "j2": -0.00095367431640625, "j3": -0.01659393310546875, "j4": 0.02307891845703125, "j5": 0.032235145568847656, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795288988.737256, "kind": "retry", "msg": "j1: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2", "pid": 1394328}
+{"t_wall": 1795288988.9905784, "kind": "retry", "msg": "j5: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2", "pid": 1394328}
+{"t_wall": 1795289133.0103407, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1396615}
+{"t_wall": 1795289133.5383816, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1396669}
+{"t_wall": 1795289154.058178, "kind": "startup", "msg": "startup check passed", "pid": 1396669, "readings": {"j1": -0.07228946685791016, "j2": -0.00095367431640625, "j3": -0.01621246337890625, "j4": 0.02269744873046875, "j5": 0.034905433654785156, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795289223.337986, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1398191}
+{"t_wall": 1795289234.915112, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1398512}
+{"t_wall": 1795289244.452574, "kind": "startup", "msg": "startup check passed", "pid": 1398512, "readings": {"j1": -0.07038211822509766, "j2": -0.00095367431640625, "j3": -0.01659393310546875, "j4": 0.02269744873046875, "j5": 0.032235145568847656, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795289387.9581192, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1400769}
+{"t_wall": 1795289399.5443985, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1401077}
+{"t_wall": 1795289409.1649733, "kind": "startup", "msg": "startup check passed", "pid": 1401077, "readings": {"j1": -0.07228946685791016, "j2": -0.00095367431640625, "j3": -0.01621246337890625, "j4": 0.02269744873046875, "j5": 0.034905433654785156, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795289409.4420807, "kind": "retry", "msg": "j7: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2", "pid": 1401077}
+{"t_wall": 1795289543.5420852, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1403235}
+{"t_wall": 1795289544.066678, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1403277}
+{"t_wall": 1795289561.212193, "kind": "startup", "msg": "startup check passed", "pid": 1403277, "readings": {"j1": -0.07228946685791016, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02269744873046875, "j5": 0.035286903381347656, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795289616.751553, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1404553}
+{"t_wall": 1795289628.3274515, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1404865}
+{"t_wall": 1795289637.877676, "kind": "startup", "msg": "startup check passed", "pid": 1404865, "readings": {"j1": -0.07228946685791016, "j2": -0.00095367431640625, "j3": -0.01621246337890625, "j4": 0.02269744873046875, "j5": 0.032235145568847656, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795289781.335112, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1407137}
+{"t_wall": 1795289781.8609014, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1407183}
+{"t_wall": 1795289798.5484564, "kind": "startup", "msg": "startup check passed", "pid": 1407183, "readings": {"j1": -0.07228946685791016, "j2": -0.00095367431640625, "j3": -0.01659393310546875, "j4": 0.02269744873046875, "j5": 0.034523963928222656, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795289853.537893, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1408441}
+{"t_wall": 1795289865.1130435, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1408753}
+{"t_wall": 1795289874.830023, "kind": "startup", "msg": "startup check passed", "pid": 1408753, "readings": {"j1": -0.07228946685791016, "j2": -0.00095367431640625, "j3": -0.01621246337890625, "j4": 0.02269744873046875, "j5": 0.032235145568847656, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795290018.1217175, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1411020}
+{"t_wall": 1795290029.716345, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1411325}
+{"t_wall": 1795290041.0127444, "kind": "startup", "msg": "startup check passed", "pid": 1411325, "readings": {"j1": -0.07228946685791016, "j2": -0.00095367431640625, "j3": -0.01621246337890625, "j4": 0.02269744873046875, "j5": 0.034905433654785156, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795290265.972455, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1414047}
+{"t_wall": 1795290266.4923618, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1414088}
+{"t_wall": 1795290287.786253, "kind": "startup", "msg": "startup check passed", "pid": 1414088, "readings": {"j1": -0.07228946685791016, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02307891845703125, "j5": 0.035668373107910156, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795290357.2948847, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1414821}
+{"t_wall": 1795290368.8871126, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1415081}
+{"t_wall": 1795290378.6043181, "kind": "startup", "msg": "startup check passed", "pid": 1415081, "readings": {"j1": -0.07267093658447266, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02193450927734375, "j5": 0.032235145568847656, "j6": 0.00057220458984375, "j7": -0.00095367431640625}}
+{"t_wall": 1795290528.0123808, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1415938}
+{"t_wall": 1795290539.5843472, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1416140}
+{"t_wall": 1795290548.8593228, "kind": "startup", "msg": "startup check passed", "pid": 1416140, "readings": {"j1": -0.07228946685791016, "j2": -0.00095367431640625, "j3": -0.01544952392578125, "j4": 0.02193450927734375, "j5": 0.032616615295410156, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795290676.5791087, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1416908}
+{"t_wall": 1795290688.1732707, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1417114}
+{"t_wall": 1795290695.9582832, "kind": "startup", "msg": "startup check passed", "pid": 1417114, "readings": {"j1": -0.08068180084228516, "j2": -0.00171661376953125, "j3": -0.01811981201171875, "j4": 0.02460479736328125, "j5": 0.032998085021972656, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795290858.5162117, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1417973}
+{"t_wall": 1795290859.0362527, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1418014}
+{"t_wall": 1795290879.545443, "kind": "startup", "msg": "startup check passed", "pid": 1418014, "readings": {"j1": -0.09174442291259766, "j2": -0.00209808349609375, "j3": -0.01811981201171875, "j4": 0.02422332763671875, "j5": 0.032998085021972656, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795290948.8498394, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1418712}
+{"t_wall": 1795290949.3714314, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1418753}
+{"t_wall": 1795290966.3846405, "kind": "startup", "msg": "startup check passed", "pid": 1418753, "readings": {"j1": -0.09212589263916016, "j2": -0.00171661376953125, "j3": -0.01621246337890625, "j4": 0.02231597900390625, "j5": 0.031853675842285156, "j6": 0.00057220458984375, "j7": -0.00095367431640625}}
+{"t_wall": 1795291022.0710764, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1419343}
+{"t_wall": 1795291022.5847015, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1419388}
+{"t_wall": 1795291039.5504053, "kind": "startup", "msg": "startup check passed", "pid": 1419388, "readings": {"j1": -0.09212589263916016, "j2": -0.00171661376953125, "j3": -0.01621246337890625, "j4": 0.02231597900390625, "j5": 0.031853675842285156, "j6": 0.00057220458984375, "j7": -0.00095367431640625}}
+{"t_wall": 1795291109.3517728, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1420041}
+{"t_wall": 1795291120.9400876, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1420235}
+{"t_wall": 1795291130.3874543, "kind": "startup", "msg": "startup check passed", "pid": 1420235, "readings": {"j1": -0.08182621002197266, "j2": -0.00171661376953125, "j3": -0.01850128173828125, "j4": 0.02422332763671875, "j5": 0.032616615295410156, "j6": 0.00057220458984375, "j7": -0.00095367431640625}}
+{"t_wall": 1795291278.0273864, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1421088}
+{"t_wall": 1795291278.5433714, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1421131}
+{"t_wall": 1795291295.1262434, "kind": "startup", "msg": "startup check passed", "pid": 1421131, "readings": {"j1": -0.08068180084228516, "j2": -0.00171661376953125, "j3": -0.01544952392578125, "j4": 0.02193450927734375, "j5": 0.032235145568847656, "j6": 0.00057220458984375, "j7": -0.00095367431640625}}
+{"t_wall": 1795291350.225842, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1421723}
+{"t_wall": 1795291350.759986, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1421765}
+{"t_wall": 1795291371.1177359, "kind": "startup", "msg": "startup check passed", "pid": 1421765, "readings": {"j1": -0.08106327056884766, "j2": -0.00133514404296875, "j3": -0.01621246337890625, "j4": 0.02231597900390625, "j5": 0.031853675842285156, "j6": 0.00057220458984375, "j7": -0.00095367431640625}}
+{"t_wall": 1795291440.5417123, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1422457}
+{"t_wall": 1795291441.059591, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1422499}
+{"t_wall": 1795291457.70332, "kind": "startup", "msg": "startup check passed", "pid": 1422499, "readings": {"j1": -0.08144474029541016, "j2": -0.00171661376953125, "j3": -0.01659393310546875, "j4": 0.02231597900390625, "j5": 0.031853675842285156, "j6": 0.00057220458984375, "j7": -0.00095367431640625}}
+{"t_wall": 1795291512.7575433, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1423164}
+{"t_wall": 1795291513.2694821, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1423205}
+{"t_wall": 1795291526.5241618, "kind": "startup", "msg": "startup check passed", "pid": 1423205, "readings": {"j1": -0.08144474029541016, "j2": -0.00171661376953125, "j3": -0.01659393310546875, "j4": 0.02231597900390625, "j5": 0.031853675842285156, "j6": 0.00057220458984375, "j7": -0.00095367431640625}}
+{"t_wall": 1795291581.9555564, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1423738}
+{"t_wall": 1795291593.5304368, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1423940}
+{"t_wall": 1795291601.412005, "kind": "startup", "msg": "startup check passed", "pid": 1423940, "readings": {"j1": -0.07457828521728516, "j2": -0.00171661376953125, "j3": -0.01850128173828125, "j4": 0.02422332763671875, "j5": 0.032235145568847656, "j6": 0.00057220458984375, "j7": -0.00095367431640625}}
+{"t_wall": 1795291725.5224636, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1424677}
+{"t_wall": 1795291726.0424745, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1424719}
+{"t_wall": 1795291739.2361982, "kind": "startup", "msg": "startup check passed", "pid": 1424719, "readings": {"j1": -0.08258914947509766, "j2": -0.00095367431640625, "j3": -0.01850128173828125, "j4": 0.02422332763671875, "j5": 0.032235145568847656, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795291794.6967719, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1425250}
+{"t_wall": 1795291806.272171, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1425456}
+{"t_wall": 1795291815.8893242, "kind": "startup", "msg": "startup check passed", "pid": 1425456, "readings": {"j1": -0.07457828521728516, "j2": -0.00095367431640625, "j3": -0.01888275146484375, "j4": 0.02422332763671875, "j5": 0.032235145568847656, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795291963.3539126, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1426304}
+{"t_wall": 1795291974.9461799, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1426510}
+{"t_wall": 1795291984.4995577, "kind": "startup", "msg": "startup check passed", "pid": 1426510, "readings": {"j1": -0.07228946685791016, "j2": -0.00019073486328125, "j3": -0.01659393310546875, "j4": 0.02231597900390625, "j5": 0.031853675842285156, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795292125.996944, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1427324}
+{"t_wall": 1795292126.5220013, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1427366}
+{"t_wall": 1795292143.1105883, "kind": "startup", "msg": "startup check passed", "pid": 1427366, "readings": {"j1": -0.07228946685791016, "j2": -0.00095367431640625, "j3": -0.01659393310546875, "j4": 0.02307891845703125, "j5": 0.032235145568847656, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795292143.3764665, "kind": "retry", "msg": "j6: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2", "pid": 1427366}
+{"t_wall": 1795292213.306793, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1428008}
+{"t_wall": 1795292213.8262606, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1428052}
+{"t_wall": 1795292231.425672, "kind": "startup", "msg": "startup check passed", "pid": 1428052, "readings": {"j1": -0.061989784240722656, "j2": -0.00095367431640625, "j3": -0.01926422119140625, "j4": 0.02422332763671875, "j5": 0.032235145568847656, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795292300.6208136, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1428714}
+{"t_wall": 1795292301.1531131, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1428755}
+{"t_wall": 1795292314.4023945, "kind": "startup", "msg": "startup check passed", "pid": 1428755, "readings": {"j1": -0.053597450256347656, "j2": -0.00209808349609375, "j3": -0.01926422119140625, "j4": 0.02422332763671875, "j5": 0.032235145568847656, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795292369.8205447, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1429290}
+{"t_wall": 1795292381.3861442, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1429486}
+{"t_wall": 1795292395.8427758, "kind": "startup", "msg": "startup check passed", "pid": 1429486, "readings": {"j1": -0.046349525451660156, "j2": -0.00209808349609375, "j3": -0.01888275146484375, "j4": 0.02422332763671875, "j5": 0.031853675842285156, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795292529.5090022, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1430360}
+{"t_wall": 1795292530.0327003, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1430404}
+{"t_wall": 1795292552.5959926, "kind": "startup", "msg": "startup check passed", "pid": 1430404, "readings": {"j1": -0.046349525451660156, "j2": -0.00209808349609375, "j3": -0.01735687255859375, "j4": 0.02307891845703125, "j5": 0.031853675842285156, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795292837.683342, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1431648}
+{"t_wall": 1795292838.2134016, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1431689}
+{"t_wall": 1795292850.5674953, "kind": "startup", "msg": "startup check passed", "pid": 1431689, "readings": {"j1": -0.046349525451660156, "j2": -0.00171661376953125, "j3": -0.01850128173828125, "j4": 0.02460479736328125, "j5": 0.03032684326171875, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795292889.779638, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1432611}
+{"t_wall": 1795292890.3062468, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1432657}
+{"t_wall": 1795292920.1419938, "kind": "startup", "msg": "startup check passed", "pid": 1432657, "readings": {"j1": -0.046349525451660156, "j2": -0.00133514404296875, "j3": -0.01735687255859375, "j4": 0.02307891845703125, "j5": 0.03032684326171875, "j6": -0.00476837158203125, "j7": -0.00095367431640625}}
+{"t_wall": 1795292920.3693593, "kind": "retry", "msg": "j3: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2", "pid": 1432657}
+{"t_wall": 1795293022.344769, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1434905}
+{"t_wall": 1795293022.8587055, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1434948}
+{"t_wall": 1795293053.9116135, "kind": "startup", "msg": "startup check passed", "pid": 1434948, "readings": {"j1": -0.046349525451660156, "j2": -0.00171661376953125, "j3": -0.01926422119140625, "j4": 0.02613067626953125, "j5": 0.02994537353515625, "j6": -0.00476837158203125, "j7": -0.00095367431640625}}
+{"t_wall": 1795293155.906737, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1437186}
+{"t_wall": 1795293167.4855344, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1437499}
+{"t_wall": 1795293179.5260284, "kind": "startup", "msg": "startup check passed", "pid": 1437499, "readings": {"j1": -0.046349525451660156, "j2": -0.00209808349609375, "j3": -0.01926422119140625, "j4": 0.02651214599609375, "j5": 0.03032684326171875, "j6": -0.00782012939453125, "j7": -0.00095367431640625}}
+{"t_wall": 1795293179.7275987, "kind": "retry", "msg": "j1: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2", "pid": 1437499}
+{"t_wall": 1795293313.5185683, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1439707}
+{"t_wall": 1795293314.051986, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1439754}
+{"t_wall": 1795293339.5959227, "kind": "startup", "msg": "startup check passed", "pid": 1439754, "readings": {"j1": -0.045968055725097656, "j2": -0.00209808349609375, "j3": -0.01926422119140625, "j4": 0.02536773681640625, "j5": 0.032235145568847656, "j6": -0.00743865966796875, "j7": -0.00095367431640625}}
+{"t_wall": 1795293408.919479, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1441409}
+{"t_wall": 1795293409.4304452, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1441456}
+{"t_wall": 1795293439.7613623, "kind": "startup", "msg": "startup check passed", "pid": 1441456, "readings": {"j1": -0.046349525451660156, "j2": -0.00095367431640625, "j3": -0.01926422119140625, "j4": 0.02613067626953125, "j5": 0.03108978271484375, "j6": -0.00438690185546875, "j7": -0.00095367431640625}}
+{"t_wall": 1795293440.0253527, "kind": "retry", "msg": "j6: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2", "pid": 1441456}
+{"t_wall": 1795293541.4994574, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1443674}
+{"t_wall": 1795293553.0685153, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1443982}
+{"t_wall": 1795293562.60036, "kind": "startup", "msg": "startup check passed", "pid": 1443982, "readings": {"j1": -0.046349525451660156, "j2": -0.00171661376953125, "j3": -0.01926422119140625, "j4": 0.02613067626953125, "j5": 0.03070831298828125, "j6": -0.00476837158203125, "j7": -0.00095367431640625}}
+{"t_wall": 1795293710.1086822, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1446310}
+{"t_wall": 1795293721.68648, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1446615}
+{"t_wall": 1795293727.3866942, "kind": "startup", "msg": "startup check passed", "pid": 1446615, "readings": {"j1": -0.047875404357910156, "j2": -0.00171661376953125, "j3": -0.01926422119140625, "j4": 0.02460479736328125, "j5": 0.032235145568847656, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795293810.4111953, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1447997}
+{"t_wall": 1795293810.9314961, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1448047}
+{"t_wall": 1795293822.3753154, "kind": "startup", "msg": "startup check passed", "pid": 1448047, "readings": {"j1": -0.047875404357910156, "j2": -0.00171661376953125, "j3": -0.01735687255859375, "j4": 0.02307891845703125, "j5": 0.032235145568847656, "j6": -0.00438690185546875, "j7": -0.00095367431640625}}
+{"t_wall": 1795293861.4828439, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1448977}
+{"t_wall": 1795293873.0687256, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1449277}
+{"t_wall": 1795293882.6624386, "kind": "startup", "msg": "startup check passed", "pid": 1449277, "readings": {"j1": -0.048638343811035156, "j2": -0.00095367431640625, "j3": -0.01926422119140625, "j4": 0.02498626708984375, "j5": 0.03070831298828125, "j6": -0.00438690185546875, "j7": -0.00095367431640625}}
+{"t_wall": 1795294024.1102297, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1451524}
+{"t_wall": 1795294035.6778688, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1451836}
+{"t_wall": 1795294045.4080455, "kind": "startup", "msg": "startup check passed", "pid": 1451836, "readings": {"j1": -0.048256874084472656, "j2": -0.00095367431640625, "j3": -0.01926422119140625, "j4": 0.02460479736328125, "j5": 0.032235145568847656, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795294183.6890666, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1454049}
+{"t_wall": 1795294184.2160158, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1454094}
+{"t_wall": 1795294195.0942385, "kind": "startup", "msg": "startup check passed", "pid": 1454094, "readings": {"j1": -0.047875404357910156, "j2": -0.00171661376953125, "j3": -0.01735687255859375, "j4": 0.02307891845703125, "j5": 0.032235145568847656, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795294234.799871, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1455012}
+{"t_wall": 1795294246.383919, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1455325}
+{"t_wall": 1795294252.5644934, "kind": "startup", "msg": "startup check passed", "pid": 1455325, "readings": {"j1": -0.048638343811035156, "j2": -0.00209808349609375, "j3": -0.01926422119140625, "j4": 0.02422332763671875, "j5": 0.03032684326171875, "j6": -0.00476837158203125, "j7": -0.00095367431640625}}
+{"t_wall": 1795294336.1439445, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1456714}
+{"t_wall": 1795294336.6683054, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1456769}
+{"t_wall": 1795294357.7568557, "kind": "startup", "msg": "startup check passed", "pid": 1456769, "readings": {"j1": -0.048256874084472656, "j2": -0.00171661376953125, "j3": -0.01735687255859375, "j4": 0.02307891845703125, "j5": 0.032235145568847656, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795294427.478685, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1458338}
+{"t_wall": 1795294439.0643873, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1458642}
+{"t_wall": 1795294444.4752913, "kind": "startup", "msg": "startup check passed", "pid": 1458642, "readings": {"j1": -0.048638343811035156, "j2": -0.00209808349609375, "j3": -0.01926422119140625, "j4": 0.02574920654296875, "j5": 0.03032684326171875, "j6": -0.00438690185546875, "j7": -0.00095367431640625}}
+{"t_wall": 1795294444.7281854, "kind": "retry", "msg": "j5: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2", "pid": 1458642}
+{"t_wall": 1795294531.8100226, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1460069}
+{"t_wall": 1795294562.0969, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1460444}
+{"t_wall": 1795294562.6458445, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1460492}
+{"t_wall": 1795294627.1013012, "kind": "startup", "msg": "startup check passed", "pid": 1460492, "readings": {"j1": -0.048256874084472656, "j2": -0.00171661376953125, "j3": -0.01735687255859375, "j4": 0.02307891845703125, "j5": 0.032235145568847656, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795294879.778892, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1465507}
+{"t_wall": 1795294910.0634294, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1465906}
+{"t_wall": 1795294940.3592877, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1466275}
+{"t_wall": 1795294940.8936458, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1466321}
+{"t_wall": 1795295001.1394558, "kind": "startup", "msg": "startup check passed", "pid": 1466321, "readings": {"j1": -0.046349525451660156, "j2": -0.00019073486328125, "j3": -0.01735687255859375, "j4": 0.02269744873046875, "j5": 0.02994537353515625, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795295001.3661711, "kind": "retry", "msg": "j3: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2", "pid": 1466321}
+{"t_wall": 1795295262.5692554, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1471364}
+{"t_wall": 1795295292.8597057, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1471743}
+{"t_wall": 1795295323.1528974, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1472109}
+{"t_wall": 1795295353.4550955, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1472488}
+{"t_wall": 1795295383.7501662, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1472865}
+{"t_wall": 1795295384.2916038, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1472911}
+{"t_wall": 1795295433.6279233, "kind": "startup", "msg": "startup check passed", "pid": 1472911, "readings": {"j1": -0.046349525451660156, "j2": -0.00019073486328125, "j3": -0.01735687255859375, "j4": 0.02269744873046875, "j5": 0.02956390380859375, "j6": 0.00019073486328125, "j7": -0.00095367431640625}}
+{"t_wall": 1795295627.9814067, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1476812}
+{"t_wall": 1795295658.276949, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1477195}
+{"t_wall": 1795295688.5768034, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1477558}
+{"t_wall": 1795295689.1069057, "kind": "bus", "msg": "opened /dev/ttyACM0", "pid": 1477604}
+{"t_wall": 1795295744.9629352, "kind": "startup", "msg": "startup check passed", "pid": 1477604, "readings": {"j1": -0.046349525451660156, "j2": -0.00019073486328125, "j3": -0.01735687255859375, "j4": 0.02269744873046875, "j5": 0.02956390380859375, "j6": -0.00019073486328125, "j7": -0.00095367431640625}}

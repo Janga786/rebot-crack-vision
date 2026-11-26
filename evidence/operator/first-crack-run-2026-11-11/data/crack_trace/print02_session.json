@@ -1,0 +1,94 @@
+{
+ "schema": "crackvision.first_run_session/1",
+ "case": "print02",
+ "slow": "2",
+ "demo_extra": "--gains j2=100/4,j3=80/4",
+ "started_utc": "2026-11-11T20:04:06Z",
+ "started_unix": 1794427446.7956383,
+ "preflight": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_trace/preflight_20261111T200019Z.json",
+ "steps": [
+  {
+   "step": "search",
+   "argv": [
+    "search",
+    "print02",
+    "2"
+   ],
+   "started_utc": "2026-11-11T20:06:28Z",
+   "started_unix": 1794427588.3688416,
+   "rc": 0,
+   "ended_utc": "2026-11-11T20:08:31Z",
+   "runner": {
+    "path": "/home/boosterk1/rebot_setup/runs/traj_search_20261111T200638Z.json",
+    "outcome": "completed",
+    "csv": "/home/boosterk1/rebot_setup/runs/traj_search_20261111T200638Z.csv",
+    "refusal": null,
+    "guard_faults": []
+   }
+  },
+  {
+   "step": "scan-plan",
+   "argv": [
+    "scan-plan",
+    "--from-search",
+    "print02"
+   ],
+   "started_utc": "2026-11-11T20:08:48Z",
+   "started_unix": 1794427728.9327633,
+   "rc": 0,
+   "ended_utc": "2026-11-11T20:09:18Z"
+  },
+  {
+   "step": "scan",
+   "argv": [
+    "scan",
+    "print02",
+    "2"
+   ],
+   "started_utc": "2026-11-11T20:09:21Z",
+   "started_unix": 1794427761.6671205,
+   "rc": 0,
+   "ended_utc": "2026-11-11T20:10:39Z",
+   "runner": {
+    "path": "/home/boosterk1/rebot_setup/runs/traj_scan_20261111T200931Z.json",
+    "outcome": "completed",
+    "csv": "/home/boosterk1/rebot_setup/runs/traj_scan_20261111T200931Z.csv",
+    "refusal": null,
+    "guard_faults": []
+   }
+  },
+  {
+   "step": "plan",
+   "argv": [
+    "plan",
+    "print02"
+   ],
+   "started_utc": "2026-11-11T20:10:48Z",
+   "started_unix": 1794427848.438355,
+   "rc": 0,
+   "ended_utc": "2026-11-11T20:11:13Z"
+  },
+  {
+   "step": "trace",
+   "argv": [
+    "trace",
+    "print02",
+    "2"
+   ],
+   "started_utc": "2026-11-11T20:11:21Z",
+   "started_unix": 1794427881.758686,
+   "rc": 0,
+   "ended_utc": "2026-11-11T20:12:15Z",
+   "runner": {
+    "path": "/home/boosterk1/rebot_setup/runs/traj_print02_trace_20261111T201121Z.json",
+    "outcome": "completed",
+    "csv": "/home/boosterk1/rebot_setup/runs/traj_print02_trace_20261111T201121Z.csv",
+    "refusal": null,
+    "guard_faults": []
+   }
+  }
+ ],
+ "outcome": "completed",
+ "ended_utc": "2026-11-11T20:12:15Z",
+ "ended_unix": 1794427935.5530763
+}

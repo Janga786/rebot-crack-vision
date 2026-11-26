@@ -1,0 +1,21 @@
+{
+ "file": "/home/boosterk1/rebot_setup/runs/chain_tr18_fric_20261118T214758Z/seg_002.json",
+ "problems": [],
+ "sha256": "12dab23878364c402dd29a8ba7740b7bafc5f319c76793ddad7d42bfe6ce4075",
+ "n_points": 57,
+ "purpose": "test",
+ "join_rad": 0.0,
+ "guard": {
+  "n_ticks": 1320,
+  "min_keepout_m": 0.07330478989284124,
+  "warnings": [],
+  "return_min_keepout_m": 0.04074105378771006
+ },
+ "duration_s": 5.6,
+ "kinds": [
+  [
+   "trajectory",
+   5.6
+  ]
+ ]
+}

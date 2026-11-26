@@ -1,0 +1,105 @@
+{
+ "schema": "crackvision.first_run_bench/1",
+ "created_utc": "2026-11-11T20:03:20Z",
+ "case": "print02",
+ "source": "d405 <D405-serial-redacted>",
+ "frames": 10,
+ "chosen_frame": 7,
+ "burst": {
+  "frames": [
+   7,
+   9,
+   8
+  ],
+  "min_votes": 2,
+  "model_s": 0.187
+ },
+ "distance_m": 0.642,
+ "accepted": false,
+ "verdict": "VERDICT: NO ACCEPTED COMPONENT: 1 candidate(s), all rejected (on a depth step or an object edge, not on a flat surface; the model is not confident enough (mean p < 0.8); outside the 7-50 cm working distance); camera to scene 64 cm. The scene is outside the 7-50 cm working distance: hold the camera about 25 cm over the print",
+ "summary": {
+  "argmax_px": 234,
+  "argmax_components": 2,
+  "candidate_px": 141,
+  "candidate_components": 1,
+  "accepted_components": 0,
+  "accepted_px": 0,
+  "depth": "used",
+  "gray": "used",
+  "vote": true,
+  "gates_skipped": [],
+  "best_id": null
+ },
+ "best": null,
+ "components": [
+  {
+   "id": 1,
+   "area_px": 141,
+   "centroid_px": [
+    229.4,
+    211.6
+   ],
+   "bbox_rc": [
+    189,
+    218,
+    236,
+    241
+   ],
+   "skeleton_length_px": 55.1,
+   "main_path_px": 55.1,
+   "width_px": 2.56,
+   "mean_p": 0.786,
+   "max_p": 0.923,
+   "core_px": 4,
+   "elongation": 15.0,
+   "tortuosity": 1.081,
+   "width_cv": 0.346,
+   "touches_border": false,
+   "depth_m": 0.6049,
+   "mm_per_px": 1.3874,
+   "length_mm": 76.5,
+   "width_mm": 3.55,
+   "annulus_px": 1330,
+   "plane_rms_mm": 5.51,
+   "surface_tilt_deg": 40.1,
+   "interior_offset_mm": 11.4,
+   "depth_step": true,
+   "ridge_fraction": 1.0,
+   "text_profile": {
+    "straightness": 0.347,
+    "contrast": 121.2,
+    "height_px": 2.72,
+    "length_px": 51.9,
+    "dips_per_h": 0.157,
+    "dip_depth": 0.458
+   },
+   "groove": {
+    "verdict": "verified",
+    "median_mm": 11.4,
+    "p75_mm": 15.84,
+    "p90_mm": 17.03,
+    "p10_mm": -3.51,
+    "valid_fraction": 1.0,
+    "threshold_mm": 5.99,
+    "dark_width_px": 2.21
+   },
+   "ridge_contrast": 110.7,
+   "flank_asymmetry": 0.426,
+   "flags": [],
+   "reject_reasons": [
+    "low_confidence",
+    "out_of_working_range",
+    "depth_step"
+   ],
+   "accepted": false,
+   "score": 60.13,
+   "score_units": "mean_p*mm"
+  }
+ ],
+ "files": {
+  "color.png": "data/crack_trace/bench/print02/color.png",
+  "depth.png": "data/crack_trace/bench/print02/depth.png",
+  "overlay.png": "data/crack_trace/bench/print02/overlay.png",
+  "components.json": "data/crack_trace/bench/print02/components.json"
+ }
+}

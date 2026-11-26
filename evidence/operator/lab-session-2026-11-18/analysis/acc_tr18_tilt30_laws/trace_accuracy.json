@@ -1,0 +1,476 @@
+{
+ "summary": {
+  "frames": 32,
+  "registered": 22,
+  "all_frames": {
+   "frames": 22,
+   "cross_track_mm": {
+    "median": 1.12,
+    "p95": 30.62,
+    "max": 33.24
+   },
+   "height_above_top_mm": {
+    "min": 43.4,
+    "median": 46.3,
+    "max": 84.0
+   },
+   "arc_covered_mm": [
+    36.4,
+    149.5
+   ]
+  },
+  "registered_from_3_holes": 1,
+  "at_hover": {
+   "frames": 15,
+   "cross_track_mm": {
+    "median": 0.98,
+    "p95": 2.75,
+    "max": 4.43
+   },
+   "height_above_top_mm": {
+    "min": 43.4,
+    "median": 45.6,
+    "max": 52.3
+   },
+   "arc_covered_mm": [
+    48.7,
+    149.0
+   ],
+   "hover_level_mm": 46.3
+  }
+ },
+ "rows": [
+  {
+   "frame": "0000",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.95,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 33.24,
+   "arc_mm": 108.2,
+   "height_mm": 62.66,
+   "tip_plate_mm": [
+    66.57,
+    13.44,
+    62.66
+   ]
+  },
+  {
+   "frame": "0001",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.01,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 31.01,
+   "arc_mm": 84.0,
+   "height_mm": 63.94,
+   "tip_plate_mm": [
+    64.09,
+    16.7,
+    63.94
+   ]
+  },
+  {
+   "frame": "0002",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.92,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 23.2,
+   "arc_mm": 70.7,
+   "height_mm": 67.58,
+   "tip_plate_mm": [
+    52.83,
+    24.92,
+    67.58
+   ]
+  },
+  {
+   "frame": "0003",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.68,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 13.04,
+   "arc_mm": 50.2,
+   "height_mm": 73.41,
+   "tip_plate_mm": [
+    38.64,
+    35.24,
+    73.41
+   ]
+  },
+  {
+   "frame": "0004",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.94,
+   "hidden_fiducials": [
+    0
+   ],
+   "three_holes": true,
+   "mode": "path",
+   "cross_track_mm": 3.46,
+   "arc_mm": 36.4,
+   "height_mm": 79.47,
+   "tip_plate_mm": [
+    25.38,
+    47.69,
+    79.47
+   ]
+  },
+  {
+   "frame": "0005",
+   "registered": false,
+   "why": "outline: no bright plate-sized rectangle in view (regions: 150x86 mm, 4-corner fill 0.87; 147x49 mm, 4-corner fill 0.81; 147x36 mm, 4-corner fill 0.78; 151x87 m"
+  },
+  {
+   "frame": "0006",
+   "registered": false,
+   "why": "outline: no bright plate-sized rectangle in view (regions: 148x34 mm, 4-corner fill 0.76; 151x86 mm, 4-corner fill 0.89; 149x86 mm, 4-corner fill 0.90; 151x85 m"
+  },
+  {
+   "frame": "0007",
+   "registered": false,
+   "why": "outline: no bright plate-sized rectangle in view (regions: 150x86 mm, 4-corner fill 0.90; 150x85 mm, 4-corner fill 0.86; 148x51 mm, 4-corner fill 0.83; 151x85 m"
+  },
+  {
+   "frame": "0008",
+   "registered": false,
+   "why": "outline: no bright plate-sized rectangle in view (regions: 18x6 mm, 4-corner fill 0.79; 92x30 mm, 4-corner fill 0.69; 107x3 mm, 4-corner fill 0.47; 53x46 mm, 4-"
+  },
+  {
+   "frame": "0009",
+   "registered": false,
+   "why": "outline: no bright plate-sized rectangle in view (regions: 56x6 mm, 4-corner fill 0.54; 25x14 mm, 4-corner fill 0.78; 42x31 mm, 4-corner fill 0.86; 111x5 mm, 4-"
+  },
+  {
+   "frame": "0010",
+   "registered": false,
+   "why": "outline: no bright plate-sized rectangle in view (regions: 30x11 mm, 4-corner fill 0.77; 15x10 mm, 4-corner fill 0.82; 40x27 mm, 4-corner fill 0.88; 53x12 mm, 4"
+  },
+  {
+   "frame": "0011",
+   "registered": false,
+   "why": "outline: no bright plate-sized rectangle in view (regions: 17x3 mm, 4-corner fill 0.50; 40x30 mm, 4-corner fill 0.89; 59x39 mm, 4-corner fill 0.86; 26x13 mm, 4-"
+  },
+  {
+   "frame": "0012",
+   "registered": false,
+   "why": "outline: no bright plate-sized rectangle in view (regions: 26x16 mm, 4-corner fill 0.75; 52x48 mm, 4-corner fill 0.85; 101x5 mm, 4-corner fill 0.63; 41x33 mm, 4"
+  },
+  {
+   "frame": "0013",
+   "registered": false,
+   "why": "outline: no bright plate-sized rectangle in view (regions: 49x15 mm, 4-corner fill 0.72; 87x28 mm, 4-corner fill 0.74; 25x11 mm, 4-corner fill 0.74; 45x41 mm, 4"
+  },
+  {
+   "frame": "0014",
+   "registered": false,
+   "why": "outline: no bright plate-sized rectangle in view (regions: 98x25 mm, 4-corner fill 0.66; 50x44 mm, 4-corner fill 0.84; 19x19 mm, 4-corner fill 0.83; 81x31 mm, 4"
+  },
+  {
+   "frame": "0015",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.19,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 0.2,
+   "arc_mm": 48.7,
+   "height_mm": 44.94,
+   "tip_plate_mm": [
+    37.0,
+    49.43,
+    44.94
+   ]
+  },
+  {
+   "frame": "0016",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.02,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 4.43,
+   "arc_mm": 56.3,
+   "height_mm": 43.92,
+   "tip_plate_mm": [
+    43.47,
+    46.63,
+    43.92
+   ]
+  },
+  {
+   "frame": "0017",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.1,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 0.73,
+   "arc_mm": 64.7,
+   "height_mm": 45.87,
+   "tip_plate_mm": [
+    50.45,
+    51.97,
+    45.87
+   ]
+  },
+  {
+   "frame": "0018",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.91,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 0.59,
+   "arc_mm": 71.7,
+   "height_mm": 43.37,
+   "tip_plate_mm": [
+    56.33,
+    47.39,
+    43.37
+   ]
+  },
+  {
+   "frame": "0019",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.73,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 1.48,
+   "arc_mm": 81.1,
+   "height_mm": 43.4,
+   "tip_plate_mm": [
+    63.98,
+    47.15,
+    43.4
+   ]
+  },
+  {
+   "frame": "0020",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.84,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 1.03,
+   "arc_mm": 87.5,
+   "height_mm": 46.61,
+   "tip_plate_mm": [
+    71.22,
+    47.92,
+    46.61
+   ]
+  },
+  {
+   "frame": "0021",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.8,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 0.94,
+   "arc_mm": 95.4,
+   "height_mm": 45.64,
+   "tip_plate_mm": [
+    77.62,
+    48.48,
+    45.64
+   ]
+  },
+  {
+   "frame": "0022",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.9,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 1.21,
+   "arc_mm": 105.8,
+   "height_mm": 45.46,
+   "tip_plate_mm": [
+    83.4,
+    44.63,
+    45.46
+   ]
+  },
+  {
+   "frame": "0023",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.49,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 0.57,
+   "arc_mm": 116.1,
+   "height_mm": 46.18,
+   "tip_plate_mm": [
+    89.3,
+    39.91,
+    46.18
+   ]
+  },
+  {
+   "frame": "0024",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.92,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 2.03,
+   "arc_mm": 125.4,
+   "height_mm": 44.39,
+   "tip_plate_mm": [
+    93.22,
+    34.37,
+    44.39
+   ]
+  },
+  {
+   "frame": "0025",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.75,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 0.13,
+   "arc_mm": 131.4,
+   "height_mm": 47.89,
+   "tip_plate_mm": [
+    100.14,
+    32.86,
+    47.89
+   ]
+  },
+  {
+   "frame": "0026",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 1.02,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 0.39,
+   "arc_mm": 139.7,
+   "height_mm": 44.36,
+   "tip_plate_mm": [
+    105.39,
+    30.59,
+    44.36
+   ]
+  },
+  {
+   "frame": "0027",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.55,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 1.77,
+   "arc_mm": 146.5,
+   "height_mm": 45.59,
+   "tip_plate_mm": [
+    111.01,
+    30.93,
+    45.59
+   ]
+  },
+  {
+   "frame": "0028",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.59,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 0.98,
+   "arc_mm": 148.0,
+   "height_mm": 46.49,
+   "tip_plate_mm": [
+    112.05,
+    30.27,
+    46.49
+   ]
+  },
+  {
+   "frame": "0029",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.68,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 1.65,
+   "arc_mm": 149.0,
+   "height_mm": 52.28,
+   "tip_plate_mm": [
+    111.72,
+    30.94,
+    52.28
+   ]
+  },
+  {
+   "frame": "0030",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.41,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 0.99,
+   "arc_mm": 149.5,
+   "height_mm": 70.05,
+   "tip_plate_mm": [
+    112.67,
+    31.15,
+    70.05
+   ]
+  },
+  {
+   "frame": "0031",
+   "registered": true,
+   "method": "outline+fiducials",
+   "reproj_px": 0.63,
+   "hidden_fiducials": [],
+   "three_holes": false,
+   "mode": "path",
+   "cross_track_mm": 0.67,
+   "arc_mm": 148.0,
+   "height_mm": 84.0,
+   "tip_plate_mm": [
+    112.11,
+    29.97,
+    84.0
+   ]
+  }
+ ],
+ "tip_in_camera_m": [
+  0.0082,
+  0.0358,
+  0.1382
+ ],
+ "tip_source": "end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m"
+}

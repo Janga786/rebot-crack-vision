@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "session": "hd",
+  "device": {
+    "serial": "<D405-serial-redacted>",
+    "firmware": "5.15.1.55",
+    "usb_type": "3.2",
+    "name": "RealSense D405",
+    "recommended_firmware": "unknown",
+    "product_line": "D400",
+    "product_id": "0B5B"
+  },
+  "color": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "format": "rgb8"
+  },
+  "depth": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "format": "z16"
+  },
+  "color_intrinsics": {
+    "fx": 654.3456420898438,
+    "fy": 653.6625366210938,
+    "ppx": 632.1041259765625,
+    "ppy": 372.8914794921875,
+    "model": "distortion.inverse_brown_conrady",
+    "coeffs": [
+      -0.05390405282378197,
+      0.05609230697154999,
+      0.0004913255106657743,
+      0.0002767232072073966,
+      -0.017763759940862656
+    ],
+    "width": 1280,
+    "height": 720
+  },
+  "depth_scale_m_per_unit": 9.999999747378752e-05,
+  "extrinsics_depth_to_color": {
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "translation": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "aligned_to": "color",
+  "frame_count": 15
+}

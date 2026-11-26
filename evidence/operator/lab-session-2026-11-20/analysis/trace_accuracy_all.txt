@@ -1,0 +1,163 @@
+######## tr20_000_p1_fric_s2_check
+trace_accuracy: 41 of 44 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 26 frames: cross-track to the true centreline median 4.41 mm, p95 6.93, max 7.1; above the plate top min 34.2 mm, median 39.3; crack arc [19.1, 149.9] mm
+  all frames, 41 frames: cross-track to the true centreline median 4.42 mm, p95 29.28, max 31.76; above the plate top min 34.2 mm, median 40.9; crack arc [18.6, 150.4] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_000_p1_fric_s2_check/trace_accuracy.json, data/lab20/analysis/acc_tr20_000_p1_fric_s2_check/trace_accuracy.png
+######## tr20_001_p1_fric_s2_ref
+trace_accuracy: 39 of 46 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 25 frames: cross-track to the true centreline median 6.07 mm, p95 8.02, max 8.91; above the plate top min 35.4 mm, median 39.8; crack arc [19.1, 149.9] mm
+  all frames, 39 frames: cross-track to the true centreline median 6.07 mm, p95 26.72, max 29.85; above the plate top min 35.4 mm, median 41.2; crack arc [18.6, 150.4] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_001_p1_fric_s2_ref/trace_accuracy.json, data/lab20/analysis/acc_tr20_001_p1_fric_s2_ref/trace_accuracy.png
+######## tr20_012_p1_fric_s2
+trace_accuracy: 45 of 48 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 30 frames: cross-track to the true centreline median 6.94 mm, p95 10.37, max 11.2; above the plate top min 35.8 mm, median 39.6; crack arc [18.6, 150.9] mm
+  all frames, 45 frames: cross-track to the true centreline median 7.84 mm, p95 24.46, max 30.02; above the plate top min 35.8 mm, median 42.6; crack arc [18.6, 150.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_012_p1_fric_s2/trace_accuracy.json, data/lab20/analysis/acc_tr20_012_p1_fric_s2/trace_accuracy.png
+######## tr20_014_p1_fric_s2
+trace_accuracy: 40 of 45 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 26 frames: cross-track to the true centreline median 5.08 mm, p95 7.87, max 8.84; above the plate top min 36.1 mm, median 40.0; crack arc [19.1, 150.9] mm
+  all frames, 40 frames: cross-track to the true centreline median 4.97 mm, p95 26.68, max 30.25; above the plate top min 36.1 mm, median 42.9; crack arc [18.6, 150.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_014_p1_fric_s2/trace_accuracy.json, data/lab20/analysis/acc_tr20_014_p1_fric_s2/trace_accuracy.png
+######## tr20_017_p1_fric_s2_ref
+trace_accuracy: 35 of 46 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 20 frames: cross-track to the true centreline median 6.85 mm, p95 9.14, max 10.02; above the plate top min 36.0 mm, median 39.8; crack arc [18.6, 150.4] mm
+  all frames, 35 frames: cross-track to the true centreline median 7.04 mm, p95 27.51, max 30.83; above the plate top min 36.0 mm, median 43.5; crack arc [18.6, 150.4] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_017_p1_fric_s2_ref/trace_accuracy.json, data/lab20/analysis/acc_tr20_017_p1_fric_s2_ref/trace_accuracy.png
+######## tr20_021_p1_fric_s2
+trace_accuracy: 43 of 48 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 27 frames: cross-track to the true centreline median 6.17 mm, p95 9.58, max 9.86; above the plate top min 37.8 mm, median 39.9; crack arc [18.6, 150.4] mm
+  all frames, 43 frames: cross-track to the true centreline median 7.03 mm, p95 25.12, max 31.4; above the plate top min 37.8 mm, median 41.7; crack arc [18.6, 150.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_021_p1_fric_s2/trace_accuracy.json, data/lab20/analysis/acc_tr20_021_p1_fric_s2/trace_accuracy.png
+######## tr20_022_p1_fric_s2
+trace_accuracy: 46 of 49 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 30 frames: cross-track to the true centreline median 7.11 mm, p95 10.12, max 11.01; above the plate top min 36.6 mm, median 39.9; crack arc [19.1, 150.4] mm
+  all frames, 46 frames: cross-track to the true centreline median 7.83 mm, p95 24.64, max 30.65; above the plate top min 36.6 mm, median 43.0; crack arc [18.6, 150.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_022_p1_fric_s2/trace_accuracy.json, data/lab20/analysis/acc_tr20_022_p1_fric_s2/trace_accuracy.png
+######## tr20_025_p1_fric_s2
+trace_accuracy: 43 of 48 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 29 frames: cross-track to the true centreline median 6.34 mm, p95 9.43, max 9.78; above the plate top min 35.3 mm, median 39.1; crack arc [19.1, 150.4] mm
+  all frames, 43 frames: cross-track to the true centreline median 6.7 mm, p95 26.4, max 31.71; above the plate top min 35.3 mm, median 42.1; crack arc [18.6, 150.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_025_p1_fric_s2/trace_accuracy.json, data/lab20/analysis/acc_tr20_025_p1_fric_s2/trace_accuracy.png
+######## tr20_027_p1_fric_s2
+trace_accuracy: 45 of 49 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 30 frames: cross-track to the true centreline median 7.26 mm, p95 9.91, max 10.6; above the plate top min 35.1 mm, median 39.6; crack arc [18.6, 150.9] mm
+  all frames, 45 frames: cross-track to the true centreline median 7.55 mm, p95 25.03, max 31.92; above the plate top min 35.1 mm, median 42.1; crack arc [18.6, 150.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_027_p1_fric_s2/trace_accuracy.json, data/lab20/analysis/acc_tr20_027_p1_fric_s2/trace_accuracy.png
+######## tr20_028_p1_fric_s2
+trace_accuracy: 37 of 43 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 24 frames: cross-track to the true centreline median 5.6 mm, p95 8.17, max 8.7; above the plate top min 34.1 mm, median 40.1; crack arc [18.6, 150.9] mm
+  all frames, 37 frames: cross-track to the true centreline median 5.73 mm, p95 28.17, max 32.01; above the plate top min 34.1 mm, median 42.8; crack arc [18.6, 150.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_028_p1_fric_s2/trace_accuracy.json, data/lab20/analysis/acc_tr20_028_p1_fric_s2/trace_accuracy.png
+######## tr20_030_p1_fric_s2
+trace_accuracy: 46 of 48 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 32 frames: cross-track to the true centreline median 5.96 mm, p95 8.78, max 10.04; above the plate top min 35.7 mm, median 39.0; crack arc [19.1, 150.4] mm
+  all frames, 46 frames: cross-track to the true centreline median 5.96 mm, p95 25.16, max 32.68; above the plate top min 35.7 mm, median 41.5; crack arc [18.6, 150.4] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_030_p1_fric_s2/trace_accuracy.json, data/lab20/analysis/acc_tr20_030_p1_fric_s2/trace_accuracy.png
+######## tr20_032_p1_fric_s2
+trace_accuracy: 45 of 49 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 30 frames: cross-track to the true centreline median 6.16 mm, p95 10.05, max 10.53; above the plate top min 35.4 mm, median 39.7; crack arc [18.6, 150.4] mm
+  all frames, 45 frames: cross-track to the true centreline median 6.64 mm, p95 25.03, max 32.41; above the plate top min 35.4 mm, median 42.6; crack arc [18.6, 150.4] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_032_p1_fric_s2/trace_accuracy.json, data/lab20/analysis/acc_tr20_032_p1_fric_s2/trace_accuracy.png
+######## tr20_033_p1_fric_s2_ref
+trace_accuracy: 45 of 49 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 29 frames: cross-track to the true centreline median 7.53 mm, p95 10.0, max 10.52; above the plate top min 37.4 mm, median 40.8; crack arc [18.6, 150.9] mm
+  all frames, 45 frames: cross-track to the true centreline median 7.76 mm, p95 24.98, max 30.67; above the plate top min 37.4 mm, median 42.5; crack arc [18.6, 150.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_033_p1_fric_s2_ref/trace_accuracy.json, data/lab20/analysis/acc_tr20_033_p1_fric_s2_ref/trace_accuracy.png
+######## tr20_035_p1_obs_s2
+trace_accuracy: 43 of 49 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 28 frames: cross-track to the true centreline median 6.02 mm, p95 8.13, max 9.37; above the plate top min 36.2 mm, median 39.5; crack arc [19.1, 149.9] mm
+  all frames, 43 frames: cross-track to the true centreline median 6.55 mm, p95 27.01, max 34.98; above the plate top min 36.2 mm, median 42.5; crack arc [18.6, 150.4] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_035_p1_obs_s2/trace_accuracy.json, data/lab20/analysis/acc_tr20_035_p1_obs_s2/trace_accuracy.png
+######## tr20_036_p1_ff0_s2
+trace_accuracy: 43 of 44 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 29 frames: cross-track to the true centreline median 3.83 mm, p95 7.63, max 9.08; above the plate top min 36.9 mm, median 39.9; crack arc [19.1, 149.9] mm
+  all frames, 43 frames: cross-track to the true centreline median 3.72 mm, p95 25.34, max 31.94; above the plate top min 36.9 mm, median 43.8; crack arc [19.1, 149.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_036_p1_ff0_s2/trace_accuracy.json, data/lab20/analysis/acc_tr20_036_p1_ff0_s2/trace_accuracy.png
+######## tr20_037_p1_ff0_s2
+trace_accuracy: 44 of 45 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 29 frames: cross-track to the true centreline median 5.22 mm, p95 8.31, max 10.21; above the plate top min 37.5 mm, median 39.9; crack arc [19.1, 149.9] mm
+  all frames, 44 frames: cross-track to the true centreline median 4.58 mm, p95 25.3, max 32.93; above the plate top min 37.5 mm, median 46.2; crack arc [19.1, 149.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_037_p1_ff0_s2/trace_accuracy.json, data/lab20/analysis/acc_tr20_037_p1_ff0_s2/trace_accuracy.png
+######## tr20_041_p1_obs_s2
+trace_accuracy: 45 of 49 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 29 frames: cross-track to the true centreline median 6.84 mm, p95 8.39, max 8.81; above the plate top min 34.7 mm, median 39.6; crack arc [19.1, 150.9] mm
+  all frames, 45 frames: cross-track to the true centreline median 6.84 mm, p95 26.64, max 34.48; above the plate top min 34.7 mm, median 42.1; crack arc [18.6, 150.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_041_p1_obs_s2/trace_accuracy.json, data/lab20/analysis/acc_tr20_041_p1_obs_s2/trace_accuracy.png
+######## tr20_046_p1_ff0_s2
+trace_accuracy: 39 of 39 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 26 frames: cross-track to the true centreline median 2.08 mm, p95 5.83, max 7.85; above the plate top min 37.2 mm, median 41.0; crack arc [19.1, 149.9] mm
+  all frames, 39 frames: cross-track to the true centreline median 2.66 mm, p95 30.31, max 31.81; above the plate top min 37.2 mm, median 45.5; crack arc [19.1, 149.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_046_p1_ff0_s2/trace_accuracy.json, data/lab20/analysis/acc_tr20_046_p1_ff0_s2/trace_accuracy.png
+######## tr20_048_p1_obs_s2
+trace_accuracy: 40 of 49 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 25 frames: cross-track to the true centreline median 5.84 mm, p95 9.37, max 10.33; above the plate top min 35.7 mm, median 39.3; crack arc [19.1, 150.9] mm
+  all frames, 40 frames: cross-track to the true centreline median 6.3 mm, p95 28.95, max 34.13; above the plate top min 35.7 mm, median 40.4; crack arc [18.6, 150.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_048_p1_obs_s2/trace_accuracy.json, data/lab20/analysis/acc_tr20_048_p1_obs_s2/trace_accuracy.png
+######## tr20_049_p1_fric_s2_ref
+trace_accuracy: 46 of 49 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 31 frames: cross-track to the true centreline median 6.08 mm, p95 8.66, max 9.11; above the plate top min 35.5 mm, median 40.1; crack arc [18.6, 150.4] mm
+  all frames, 46 frames: cross-track to the true centreline median 6.58 mm, p95 24.4, max 31.79; above the plate top min 35.5 mm, median 42.8; crack arc [18.6, 150.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_049_p1_fric_s2_ref/trace_accuracy.json, data/lab20/analysis/acc_tr20_049_p1_fric_s2_ref/trace_accuracy.png
+######## tr20_058_p1_fric_s2
+trace_accuracy: 36 of 46 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 24 frames: cross-track to the true centreline median 5.02 mm, p95 7.15, max 8.52; above the plate top min 37.6 mm, median 40.9; crack arc [18.6, 149.9] mm
+  all frames, 36 frames: cross-track to the true centreline median 4.52 mm, p95 27.14, max 31.19; above the plate top min 37.6 mm, median 43.3; crack arc [18.6, 149.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_058_p1_fric_s2/trace_accuracy.json, data/lab20/analysis/acc_tr20_058_p1_fric_s2/trace_accuracy.png
+######## tr20_061_p1_fric_s2
+trace_accuracy: 42 of 50 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 30 frames: cross-track to the true centreline median 7.99 mm, p95 11.27, max 12.49; above the plate top min 36.2 mm, median 39.9; crack arc [18.6, 150.9] mm
+  all frames, 42 frames: cross-track to the true centreline median 7.82 mm, p95 26.6, max 31.14; above the plate top min 36.2 mm, median 40.6; crack arc [18.6, 150.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_061_p1_fric_s2/trace_accuracy.json, data/lab20/analysis/acc_tr20_061_p1_fric_s2/trace_accuracy.png
+######## tr20_062_p1_fric_s1
+trace_accuracy: 21 of 24 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 14 frames: cross-track to the true centreline median 6.69 mm, p95 8.79, max 10.36; above the plate top min 35.6 mm, median 40.7; crack arc [19.1, 150.4] mm
+  all frames, 21 frames: cross-track to the true centreline median 6.74 mm, p95 23.71, max 30.68; above the plate top min 35.6 mm, median 42.3; crack arc [18.6, 150.4] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_062_p1_fric_s1/trace_accuracy.json, data/lab20/analysis/acc_tr20_062_p1_fric_s1/trace_accuracy.png
+######## tr20_064_p1_fric_s2
+trace_accuracy: 44 of 47 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 30 frames: cross-track to the true centreline median 5.72 mm, p95 9.54, max 9.81; above the plate top min 35.8 mm, median 40.1; crack arc [18.6, 150.4] mm
+  all frames, 44 frames: cross-track to the true centreline median 5.72 mm, p95 25.65, max 30.94; above the plate top min 35.8 mm, median 42.7; crack arc [18.6, 150.4] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_064_p1_fric_s2/trace_accuracy.json, data/lab20/analysis/acc_tr20_064_p1_fric_s2/trace_accuracy.png
+######## tr20_065_p1_fric_s2_ref
+trace_accuracy: 40 of 47 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 28 frames: cross-track to the true centreline median 5.9 mm, p95 8.5, max 9.0; above the plate top min 34.1 mm, median 40.1; crack arc [18.6, 150.4] mm
+  all frames, 40 frames: cross-track to the true centreline median 5.77 mm, p95 27.47, max 31.35; above the plate top min 34.1 mm, median 41.5; crack arc [18.6, 150.4] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_065_p1_fric_s2_ref/trace_accuracy.json, data/lab20/analysis/acc_tr20_065_p1_fric_s2_ref/trace_accuracy.png
+######## tr20_068_p1_fric_s1
+trace_accuracy: 21 of 24 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 15 frames: cross-track to the true centreline median 6.17 mm, p95 8.66, max 8.89; above the plate top min 34.0 mm, median 40.2; crack arc [18.6, 149.9] mm
+  all frames, 21 frames: cross-track to the true centreline median 6.58 mm, p95 24.04, max 31.19; above the plate top min 34.0 mm, median 41.3; crack arc [18.6, 149.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_068_p1_fric_s1/trace_accuracy.json, data/lab20/analysis/acc_tr20_068_p1_fric_s1/trace_accuracy.png
+######## tr20_071_p1_fric_s1
+trace_accuracy: 20 of 25 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 13 frames: cross-track to the true centreline median 6.73 mm, p95 9.73, max 10.41; above the plate top min 36.0 mm, median 39.7; crack arc [18.6, 149.9] mm
+  all frames, 20 frames: cross-track to the true centreline median 7.4 mm, p95 27.15, max 30.81; above the plate top min 36.0 mm, median 42.9; crack arc [18.6, 149.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> data/lab20/analysis/acc_tr20_071_p1_fric_s1/trace_accuracy.json, data/lab20/analysis/acc_tr20_071_p1_fric_s1/trace_accuracy.png
+ALL_DONE

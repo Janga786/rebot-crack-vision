@@ -1,0 +1,3480 @@
+[
+ {
+  "n": 0,
+  "case": "tr20_000_p1_fric_s2_check",
+  "block": "check",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "plate placement check (extra run)",
+  "status": "completed",
+  "runner_log": "traj_tr20_000_p1_fric_s2_check_first_20261121T171346Z.csv",
+  "max_gap_ms": 31.9,
+  "max_err_mrad": {
+   "j1": 5.5,
+   "j2": 13.6,
+   "j3": 24.5,
+   "j4": 13.5,
+   "j5": 4.2,
+   "j6": 4.1,
+   "j7": 1.0
+  },
+  "temp_max_c": 31.0,
+  "j3_rotor_c": [
+   23.0,
+   31.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 44,
+  "crack_centre_m": [
+   0.2807155824816039,
+   -0.016915698620553286,
+   0.01729307934912927
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 22.0,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.36,
+   "j2": 11.11,
+   "j3": 10.26,
+   "j4": 2.5,
+   "j5": 0.27,
+   "j6": 0.2
+  },
+  "trigger": null
+ },
+ {
+  "n": 1,
+  "case": "tr20_001_p1_fric_s2_ref",
+  "block": "ref",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "reference (start)",
+  "status": "completed",
+  "runner_log": "traj_tr20_001_p1_fric_s2_ref_first_20261121T171909Z.csv",
+  "max_gap_ms": 30.1,
+  "max_err_mrad": {
+   "j1": 5.3,
+   "j2": 12.0,
+   "j3": 24.4,
+   "j4": 16.4,
+   "j5": 4.2,
+   "j6": 3.7,
+   "j7": 1.0
+  },
+  "temp_max_c": 32.0,
+  "j3_rotor_c": [
+   25.0,
+   32.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 46,
+  "crack_centre_m": [
+   0.28379977890209496,
+   -0.01005702325991625,
+   0.021063805064979846
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 19.2,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.32,
+   "j2": 11.12,
+   "j3": 10.25,
+   "j4": 2.51,
+   "j5": 0.27,
+   "j6": 0.2
+  },
+  "trigger": null
+ },
+ {
+  "n": 2,
+  "case": "tr20_002_p3_fric_s2",
+  "block": "A",
+  "path": "p3",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_002_p3_fric_s2_20261121T172336Z.csv",
+  "max_gap_ms": 14.6,
+  "max_err_mrad": {
+   "j1": 7.1,
+   "j2": 11.8,
+   "j3": 24.5,
+   "j4": 15.9,
+   "j5": 4.3,
+   "j6": 2.7,
+   "j7": 1.0
+  },
+  "temp_max_c": 31.0,
+  "j3_rotor_c": [
+   26.0,
+   31.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.54,
+   "j2": 10.8,
+   "j3": 10.3,
+   "j4": 2.5,
+   "j5": 0.27,
+   "j6": 0.12
+  },
+  "trigger": null
+ },
+ {
+  "n": 3,
+  "case": "tr20_003_p2_fric_s2",
+  "block": "A",
+  "path": "p2",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_003_p2_fric_s2_20261121T172649Z.csv",
+  "max_gap_ms": 16.0,
+  "max_err_mrad": {
+   "j1": 7.1,
+   "j2": 11.3,
+   "j3": 24.5,
+   "j4": 16.3,
+   "j5": 3.6,
+   "j6": 2.6,
+   "j7": 1.0
+  },
+  "temp_max_c": 31.0,
+  "j3_rotor_c": [
+   26.0,
+   31.0
+  ],
+  "guard_retries": 1,
+  "notes": [
+   "guard retry (recovered): j7: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2"
+  ],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.54,
+   "j2": 10.74,
+   "j3": 10.26,
+   "j4": 2.49,
+   "j5": 0.24,
+   "j6": 0.13
+  },
+  "trigger": null
+ },
+ {
+  "n": 4,
+  "case": "tr20_004_p2_fric_s2",
+  "block": "A",
+  "path": "p2",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_004_p2_fric_s2_20261121T173009Z.csv",
+  "max_gap_ms": 15.1,
+  "max_err_mrad": {
+   "j1": 7.1,
+   "j2": 11.4,
+   "j3": 24.5,
+   "j4": 15.4,
+   "j5": 3.8,
+   "j6": 3.3,
+   "j7": 1.0
+  },
+  "temp_max_c": 32.0,
+  "j3_rotor_c": [
+   27.0,
+   32.0
+  ],
+  "guard_retries": 1,
+  "notes": [
+   "guard retry (recovered): j5: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2"
+  ],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.52,
+   "j2": 10.76,
+   "j3": 10.25,
+   "j4": 2.49,
+   "j5": 0.25,
+   "j6": 0.12
+  },
+  "trigger": null
+ },
+ {
+  "n": 5,
+  "case": "tr20_005_p3_fric_s2",
+  "block": "A",
+  "path": "p3",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_005_p3_fric_s2_20261121T173340Z.csv",
+  "max_gap_ms": 14.8,
+  "max_err_mrad": {
+   "j1": 7.2,
+   "j2": 10.9,
+   "j3": 24.6,
+   "j4": 15.6,
+   "j5": 3.7,
+   "j6": 3.0,
+   "j7": 1.0
+  },
+  "temp_max_c": 31.0,
+  "j3_rotor_c": [
+   27.0,
+   31.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.52,
+   "j2": 10.66,
+   "j3": 10.25,
+   "j4": 2.49,
+   "j5": 0.24,
+   "j6": 0.12
+  },
+  "trigger": null
+ },
+ {
+  "n": 6,
+  "case": "tr20_006_p2_fric_s2",
+  "block": "A",
+  "path": "p2",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_006_p2_fric_s2_20261121T173654Z.csv",
+  "max_gap_ms": 17.4,
+  "max_err_mrad": {
+   "j1": 7.3,
+   "j2": 10.9,
+   "j3": 24.5,
+   "j4": 15.5,
+   "j5": 3.8,
+   "j6": 2.9,
+   "j7": 1.0
+  },
+  "temp_max_c": 33.0,
+  "j3_rotor_c": [
+   27.0,
+   33.0
+  ],
+  "guard_retries": 1,
+  "notes": [
+   "guard retry (recovered): j3: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2"
+  ],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.55,
+   "j2": 10.71,
+   "j3": 10.29,
+   "j4": 2.5,
+   "j5": 0.25,
+   "j6": 0.13
+  },
+  "trigger": null
+ },
+ {
+  "n": 7,
+  "case": "tr20_007_p3_fric_s2",
+  "block": "A",
+  "path": "p3",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_007_p3_fric_s2_20261121T174026Z.csv",
+  "max_gap_ms": 13.6,
+  "max_err_mrad": {
+   "j1": 7.4,
+   "j2": 10.1,
+   "j3": 24.6,
+   "j4": 15.5,
+   "j5": 3.5,
+   "j6": 3.0,
+   "j7": 1.0
+  },
+  "temp_max_c": 32.0,
+  "j3_rotor_c": [
+   27.0,
+   32.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.57,
+   "j2": 10.59,
+   "j3": 10.28,
+   "j4": 2.48,
+   "j5": 0.24,
+   "j6": 0.11
+  },
+  "trigger": null
+ },
+ {
+  "n": 8,
+  "case": "tr20_008_p3_fric_s2",
+  "block": "A",
+  "path": "p3",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_008_p3_fric_s2_20261121T174340Z.csv",
+  "max_gap_ms": 14.7,
+  "max_err_mrad": {
+   "j1": 7.4,
+   "j2": 9.9,
+   "j3": 24.5,
+   "j4": 15.5,
+   "j5": 3.6,
+   "j6": 3.0,
+   "j7": 1.0
+  },
+  "temp_max_c": 32.0,
+  "j3_rotor_c": [
+   28.0,
+   32.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.54,
+   "j2": 10.62,
+   "j3": 10.29,
+   "j4": 2.49,
+   "j5": 0.24,
+   "j6": 0.12
+  },
+  "trigger": null
+ },
+ {
+  "n": 9,
+  "case": "tr20_009_p2_fric_s2",
+  "block": "A",
+  "path": "p2",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_009_p2_fric_s2_20261121T174653Z.csv",
+  "max_gap_ms": 15.9,
+  "max_err_mrad": {
+   "j1": 7.2,
+   "j2": 10.9,
+   "j3": 24.6,
+   "j4": 15.4,
+   "j5": 3.6,
+   "j6": 2.9,
+   "j7": 1.0
+  },
+  "temp_max_c": 33.0,
+  "j3_rotor_c": [
+   28.0,
+   33.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.54,
+   "j2": 10.67,
+   "j3": 10.26,
+   "j4": 2.49,
+   "j5": 0.25,
+   "j6": 0.12
+  },
+  "trigger": null
+ },
+ {
+  "n": 10,
+  "case": "tr20_010_p3_fric_s2",
+  "block": "A",
+  "path": "p3",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_010_p3_fric_s2_20261121T175027Z.csv",
+  "max_gap_ms": 14.4,
+  "max_err_mrad": {
+   "j1": 6.8,
+   "j2": 10.9,
+   "j3": 24.6,
+   "j4": 15.4,
+   "j5": 3.6,
+   "j6": 2.9,
+   "j7": 1.0
+  },
+  "temp_max_c": 33.0,
+  "j3_rotor_c": [
+   28.0,
+   33.0
+  ],
+  "guard_retries": 1,
+  "notes": [
+   "guard retry (recovered): j5: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2"
+  ],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.51,
+   "j2": 10.73,
+   "j3": 10.25,
+   "j4": 2.48,
+   "j5": 0.24,
+   "j6": 0.12
+  },
+  "trigger": null
+ },
+ {
+  "n": 11,
+  "case": "tr20_011_p2_fric_s2",
+  "block": "A",
+  "path": "p2",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_011_p2_fric_s2_20261121T175340Z.csv",
+  "max_gap_ms": 17.0,
+  "max_err_mrad": {
+   "j1": 7.1,
+   "j2": 10.5,
+   "j3": 24.6,
+   "j4": 15.3,
+   "j5": 3.5,
+   "j6": 3.3,
+   "j7": 1.0
+  },
+  "temp_max_c": 33.0,
+  "j3_rotor_c": [
+   28.0,
+   33.0
+  ],
+  "guard_retries": 1,
+  "notes": [
+   "guard retry (recovered): j5: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2"
+  ],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.52,
+   "j2": 10.66,
+   "j3": 10.22,
+   "j4": 2.5,
+   "j5": 0.23,
+   "j6": 0.12
+  },
+  "trigger": null
+ },
+ {
+  "n": 12,
+  "case": "tr20_012_p1_fric_s2",
+  "block": "A",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_012_p1_fric_s2_first_20261121T175724Z.csv",
+  "max_gap_ms": 31.1,
+  "max_err_mrad": {
+   "j1": 6.8,
+   "j2": 12.7,
+   "j3": 24.4,
+   "j4": 15.4,
+   "j5": 3.6,
+   "j6": 4.0,
+   "j7": 1.0
+  },
+  "temp_max_c": 36.0,
+  "j3_rotor_c": [
+   28.0,
+   36.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 48,
+  "crack_centre_m": [
+   0.28360974857213417,
+   -0.010286660571521791,
+   0.02068969626451389
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 26.0,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.48,
+   "j2": 11.17,
+   "j3": 10.26,
+   "j4": 2.59,
+   "j5": 0.24,
+   "j6": 0.2
+  },
+  "trigger": null
+ },
+ {
+  "n": 13,
+  "case": "tr20_013_p3_fric_s2",
+  "block": "A",
+  "path": "p3",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_013_p3_fric_s2_20261121T180202Z.csv",
+  "max_gap_ms": 16.8,
+  "max_err_mrad": {
+   "j1": 7.1,
+   "j2": 9.4,
+   "j3": 24.5,
+   "j4": 14.9,
+   "j5": 4.2,
+   "j6": 2.9,
+   "j7": 1.0
+  },
+  "temp_max_c": 34.0,
+  "j3_rotor_c": [
+   29.0,
+   34.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.55,
+   "j2": 10.41,
+   "j3": 10.36,
+   "j4": 2.49,
+   "j5": 0.27,
+   "j6": 0.11
+  },
+  "trigger": null
+ },
+ {
+  "n": 14,
+  "case": "tr20_014_p1_fric_s2",
+  "block": "A",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_014_p1_fric_s2_first_20261121T183129Z.csv",
+  "max_gap_ms": 30.1,
+  "max_err_mrad": {
+   "j1": 5.8,
+   "j2": 11.3,
+   "j3": 23.9,
+   "j4": 15.4,
+   "j5": 3.6,
+   "j6": 3.7,
+   "j7": 1.0
+  },
+  "temp_max_c": 35.0,
+  "j3_rotor_c": [
+   27.0,
+   35.0
+  ],
+  "guard_retries": 1,
+  "notes": [
+   "guard retry (recovered): j3: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2"
+  ],
+  "stop": [],
+  "trace_frames": 45,
+  "crack_centre_m": [
+   0.2836885180898048,
+   -0.01027982020775177,
+   0.020903878191433578
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 18.3,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.4,
+   "j2": 11.03,
+   "j3": 10.21,
+   "j4": 2.6,
+   "j5": 0.24,
+   "j6": 0.19
+  },
+  "trigger": null
+ },
+ {
+  "n": 15,
+  "case": "tr20_015_p1_fric_s2",
+  "block": "A",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_015_p1_fric_s2_first_20261121T184206Z.csv",
+  "max_gap_ms": 28.6,
+  "max_err_mrad": {
+   "j1": 4.6,
+   "j2": 10.1,
+   "j3": 23.7,
+   "j4": 15.0,
+   "j5": 4.2,
+   "j6": 4.7,
+   "j7": 1.0
+  },
+  "temp_max_c": 35.0,
+  "j3_rotor_c": [
+   28.0,
+   35.0
+  ],
+  "guard_retries": 0,
+  "notes": [
+   "chain seg_004.json refused: the check did not finish within 30 s -> trace skipped (logged)"
+  ],
+  "stop": [],
+  "trace_frames": 0,
+  "crack_centre_m": [
+   0.2845311141990133,
+   -0.008282880766008395,
+   0.02110210889442847
+  ],
+  "trace_skipped_check_timeout": true,
+  "trace_check_s": 30.0,
+  "trace_check_verdict": "refused",
+  "peak_torque_nm": {
+   "j1": 1.26,
+   "j2": 6.61,
+   "j3": 10.35,
+   "j4": 2.59,
+   "j5": 0.27,
+   "j6": 0.24
+  },
+  "trigger": null
+ },
+ {
+  "n": 16,
+  "case": "tr20_016_p3_fric_s2",
+  "block": "A",
+  "path": "p3",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_016_p3_fric_s2_20261121T184654Z.csv",
+  "max_gap_ms": 15.1,
+  "max_err_mrad": {
+   "j1": 7.6,
+   "j2": 10.4,
+   "j3": 24.3,
+   "j4": 15.0,
+   "j5": 4.2,
+   "j6": 3.0,
+   "j7": 1.0
+  },
+  "temp_max_c": 33.0,
+  "j3_rotor_c": [
+   28.0,
+   33.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.55,
+   "j2": 10.56,
+   "j3": 10.35,
+   "j4": 2.49,
+   "j5": 0.27,
+   "j6": 0.13
+  },
+  "trigger": null
+ },
+ {
+  "n": 17,
+  "case": "tr20_017_p1_fric_s2_ref",
+  "block": "ref",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "reference (after 15 block runs)",
+  "status": "completed",
+  "runner_log": "traj_tr20_017_p1_fric_s2_ref_first_20261121T185218Z.csv",
+  "max_gap_ms": 27.7,
+  "max_err_mrad": {
+   "j1": 7.5,
+   "j2": 12.6,
+   "j3": 24.2,
+   "j4": 15.3,
+   "j5": 3.1,
+   "j6": 4.1,
+   "j7": 1.0
+  },
+  "temp_max_c": 36.0,
+  "j3_rotor_c": [
+   28.0,
+   36.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 46,
+  "crack_centre_m": [
+   0.283621770590635,
+   -0.0097964965717256,
+   0.02089425358660993
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 24.1,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.55,
+   "j2": 11.18,
+   "j3": 10.24,
+   "j4": 2.59,
+   "j5": 0.24,
+   "j6": 0.2
+  },
+  "trigger": null
+ },
+ {
+  "n": 18,
+  "case": "tr20_018_p3_fric_s2",
+  "block": "A",
+  "path": "p3",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_018_p3_fric_s2_20261121T185849Z.csv",
+  "max_gap_ms": 15.6,
+  "max_err_mrad": {
+   "j1": 8.2,
+   "j2": 10.1,
+   "j3": 24.3,
+   "j4": 14.9,
+   "j5": 4.2,
+   "j6": 2.9,
+   "j7": 1.0
+  },
+  "temp_max_c": 33.0,
+  "j3_rotor_c": [
+   29.0,
+   33.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.62,
+   "j2": 10.4,
+   "j3": 10.33,
+   "j4": 2.49,
+   "j5": 0.27,
+   "j6": 0.12
+  },
+  "trigger": null
+ },
+ {
+  "n": 19,
+  "case": "tr20_019_p2_fric_s2",
+  "block": "A",
+  "path": "p2",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_019_p2_fric_s2_20261121T190201Z.csv",
+  "max_gap_ms": 15.5,
+  "max_err_mrad": {
+   "j1": 7.4,
+   "j2": 9.9,
+   "j3": 24.6,
+   "j4": 15.2,
+   "j5": 3.5,
+   "j6": 2.9,
+   "j7": 1.0
+  },
+  "temp_max_c": 34.0,
+  "j3_rotor_c": [
+   29.0,
+   34.0
+  ],
+  "guard_retries": 1,
+  "notes": [
+   "guard retry (recovered): j5: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2"
+  ],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.55,
+   "j2": 10.58,
+   "j3": 10.26,
+   "j4": 2.49,
+   "j5": 0.24,
+   "j6": 0.13
+  },
+  "trigger": null
+ },
+ {
+  "n": 20,
+  "case": "tr20_020_p2_fric_s2",
+  "block": "A",
+  "path": "p2",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_020_p2_fric_s2_20261121T190537Z.csv",
+  "max_gap_ms": 15.9,
+  "max_err_mrad": {
+   "j1": 7.5,
+   "j2": 9.5,
+   "j3": 24.4,
+   "j4": 15.1,
+   "j5": 3.5,
+   "j6": 3.0,
+   "j7": 1.0
+  },
+  "temp_max_c": 34.0,
+  "j3_rotor_c": [
+   29.0,
+   34.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.58,
+   "j2": 10.56,
+   "j3": 10.22,
+   "j4": 2.5,
+   "j5": 0.24,
+   "j6": 0.12
+  },
+  "trigger": null
+ },
+ {
+  "n": 21,
+  "case": "tr20_021_p1_fric_s2",
+  "block": "A",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_021_p1_fric_s2_first_20261121T191353Z.csv",
+  "max_gap_ms": 28.6,
+  "max_err_mrad": {
+   "j1": 7.3,
+   "j2": 12.9,
+   "j3": 23.9,
+   "j4": 15.2,
+   "j5": 3.5,
+   "j6": 4.0,
+   "j7": 1.0
+  },
+  "temp_max_c": 36.0,
+  "j3_rotor_c": [
+   28.0,
+   36.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 48,
+  "crack_centre_m": [
+   0.2837230607403476,
+   -0.010046463257754965,
+   0.020895306082454462
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 22.5,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.54,
+   "j2": 11.08,
+   "j3": 10.22,
+   "j4": 2.6,
+   "j5": 0.24,
+   "j6": 0.2
+  },
+  "trigger": null
+ },
+ {
+  "n": 22,
+  "case": "tr20_022_p1_fric_s2",
+  "block": "A",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_022_p1_fric_s2_first_20261121T191710Z.csv",
+  "max_gap_ms": 33.7,
+  "max_err_mrad": {
+   "j1": 6.6,
+   "j2": 11.3,
+   "j3": 24.2,
+   "j4": 14.9,
+   "j5": 4.2,
+   "j6": 5.2,
+   "j7": 1.0
+  },
+  "temp_max_c": 38.0,
+  "j3_rotor_c": [
+   31.0,
+   38.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 49,
+  "crack_centre_m": [
+   0.2842602245784356,
+   -0.008724652221887282,
+   0.02104420325435369
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 27.3,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.48,
+   "j2": 11.04,
+   "j3": 10.4,
+   "j4": 2.59,
+   "j5": 0.27,
+   "j6": 0.25
+  },
+  "trigger": null
+ },
+ {
+  "n": 23,
+  "case": "tr20_023_p2_fric_s2",
+  "block": "A",
+  "path": "p2",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_023_p2_fric_s2_20261121T191946Z.csv",
+  "max_gap_ms": 14.4,
+  "max_err_mrad": {
+   "j1": 7.1,
+   "j2": 9.4,
+   "j3": 24.4,
+   "j4": 14.9,
+   "j5": 4.0,
+   "j6": 2.6,
+   "j7": 1.0
+  },
+  "temp_max_c": 37.0,
+  "j3_rotor_c": [
+   33.0,
+   37.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.54,
+   "j2": 10.56,
+   "j3": 10.36,
+   "j4": 2.48,
+   "j5": 0.26,
+   "j6": 0.12
+  },
+  "trigger": null
+ },
+ {
+  "n": 24,
+  "case": "tr20_024_p2_fric_s2",
+  "block": "A",
+  "path": "p2",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_024_p2_fric_s2_20261121T192116Z.csv",
+  "max_gap_ms": 18.5,
+  "max_err_mrad": {
+   "j1": 7.0,
+   "j2": 10.6,
+   "j3": 24.6,
+   "j4": 14.5,
+   "j5": 3.7,
+   "j6": 3.3,
+   "j7": 1.0
+  },
+  "temp_max_c": 37.0,
+  "j3_rotor_c": [
+   34.0,
+   37.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.51,
+   "j2": 10.5,
+   "j3": 10.26,
+   "j4": 2.5,
+   "j5": 0.25,
+   "j6": 0.13
+  },
+  "trigger": null
+ },
+ {
+  "n": 25,
+  "case": "tr20_025_p1_fric_s2",
+  "block": "A",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_025_p1_fric_s2_first_20261121T192258Z.csv",
+  "max_gap_ms": 32.6,
+  "max_err_mrad": {
+   "j1": 7.3,
+   "j2": 13.2,
+   "j3": 24.3,
+   "j4": 14.5,
+   "j5": 3.1,
+   "j6": 4.0,
+   "j7": 1.0
+  },
+  "temp_max_c": 39.0,
+  "j3_rotor_c": [
+   34.0,
+   39.0
+  ],
+  "guard_retries": 2,
+  "notes": [
+   "guard retry (recovered): j1: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2; j5: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2"
+  ],
+  "stop": [],
+  "trace_frames": 48,
+  "crack_centre_m": [
+   0.2834785978298383,
+   -0.009220020643936476,
+   0.021042685182371484
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 24.6,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.55,
+   "j2": 11.06,
+   "j3": 10.28,
+   "j4": 2.61,
+   "j5": 0.25,
+   "j6": 0.19
+  },
+  "trigger": null
+ },
+ {
+  "n": 26,
+  "case": "tr20_026_p2_fric_s2",
+  "block": "A",
+  "path": "p2",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_026_p2_fric_s2_20261121T192533Z.csv",
+  "max_gap_ms": 17.8,
+  "max_err_mrad": {
+   "j1": 7.0,
+   "j2": 9.2,
+   "j3": 24.6,
+   "j4": 13.9,
+   "j5": 4.1,
+   "j6": 3.0,
+   "j7": 1.0
+  },
+  "temp_max_c": 38.0,
+  "j3_rotor_c": [
+   34.0,
+   38.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.51,
+   "j2": 10.47,
+   "j3": 10.39,
+   "j4": 2.49,
+   "j5": 0.26,
+   "j6": 0.14
+  },
+  "trigger": null
+ },
+ {
+  "n": 27,
+  "case": "tr20_027_p1_fric_s2",
+  "block": "A",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_027_p1_fric_s2_first_20261121T192714Z.csv",
+  "max_gap_ms": 27.3,
+  "max_err_mrad": {
+   "j1": 6.9,
+   "j2": 12.1,
+   "j3": 24.3,
+   "j4": 14.1,
+   "j5": 3.6,
+   "j6": 4.1,
+   "j7": 1.0
+  },
+  "temp_max_c": 40.0,
+  "j3_rotor_c": [
+   34.0,
+   40.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 49,
+  "crack_centre_m": [
+   0.2833810570882971,
+   -0.009812794531642011,
+   0.021042990412450918
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 25.0,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.5,
+   "j2": 11.08,
+   "j3": 10.28,
+   "j4": 2.59,
+   "j5": 0.24,
+   "j6": 0.2
+  },
+  "trigger": null
+ },
+ {
+  "n": 28,
+  "case": "tr20_028_p1_fric_s2",
+  "block": "A",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_028_p1_fric_s2_first_20261121T192959Z.csv",
+  "max_gap_ms": 30.1,
+  "max_err_mrad": {
+   "j1": 6.1,
+   "j2": 11.5,
+   "j3": 24.0,
+   "j4": 14.3,
+   "j5": 4.1,
+   "j6": 4.9,
+   "j7": 1.0
+  },
+  "temp_max_c": 41.0,
+  "j3_rotor_c": [
+   35.0,
+   41.0
+  ],
+  "guard_retries": 1,
+  "notes": [
+   "guard retry (recovered): j7: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2"
+  ],
+  "stop": [],
+  "trace_frames": 43,
+  "crack_centre_m": [
+   0.2808600750438468,
+   -0.018580058999422035,
+   0.01803585911757917
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 18.8,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.44,
+   "j2": 10.93,
+   "j3": 10.39,
+   "j4": 2.59,
+   "j5": 0.26,
+   "j6": 0.24
+  },
+  "trigger": null
+ },
+ {
+  "n": 29,
+  "case": "tr20_029_p3_fric_s2",
+  "block": "A",
+  "path": "p3",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_029_p3_fric_s2_20261121T193223Z.csv",
+  "max_gap_ms": 14.9,
+  "max_err_mrad": {
+   "j1": 7.4,
+   "j2": 9.4,
+   "j3": 24.4,
+   "j4": 14.1,
+   "j5": 4.1,
+   "j6": 2.9,
+   "j7": 1.0
+  },
+  "temp_max_c": 39.0,
+  "j3_rotor_c": [
+   36.0,
+   39.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.54,
+   "j2": 10.52,
+   "j3": 10.37,
+   "j4": 2.5,
+   "j5": 0.27,
+   "j6": 0.13
+  },
+  "trigger": null
+ },
+ {
+  "n": 30,
+  "case": "tr20_030_p1_fric_s2",
+  "block": "A",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_030_p1_fric_s2_first_20261121T193348Z.csv",
+  "max_gap_ms": 30.2,
+  "max_err_mrad": {
+   "j1": 6.1,
+   "j2": 12.4,
+   "j3": 24.3,
+   "j4": 14.8,
+   "j5": 3.4,
+   "j6": 4.0,
+   "j7": 1.0
+  },
+  "temp_max_c": 41.0,
+  "j3_rotor_c": [
+   35.0,
+   41.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 48,
+  "crack_centre_m": [
+   0.2835628221742912,
+   -0.009267400388694613,
+   0.021341670583781475
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 24.8,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.46,
+   "j2": 11.02,
+   "j3": 10.24,
+   "j4": 2.61,
+   "j5": 0.24,
+   "j6": 0.19
+  },
+  "trigger": null
+ },
+ {
+  "n": 31,
+  "case": "tr20_031_p3_fric_s2",
+  "block": "A",
+  "path": "p3",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_031_p3_fric_s2_20261121T193621Z.csv",
+  "max_gap_ms": 15.1,
+  "max_err_mrad": {
+   "j1": 8.1,
+   "j2": 9.4,
+   "j3": 24.6,
+   "j4": 13.8,
+   "j5": 3.9,
+   "j6": 3.0,
+   "j7": 1.0
+  },
+  "temp_max_c": 39.0,
+  "j3_rotor_c": [
+   36.0,
+   39.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.63,
+   "j2": 10.35,
+   "j3": 10.4,
+   "j4": 2.5,
+   "j5": 0.26,
+   "j6": 0.12
+  },
+  "trigger": null
+ },
+ {
+  "n": 32,
+  "case": "tr20_032_p1_fric_s2",
+  "block": "A",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "repeatability",
+  "status": "completed",
+  "runner_log": "traj_tr20_032_p1_fric_s2_first_20261121T193745Z.csv",
+  "max_gap_ms": 29.9,
+  "max_err_mrad": {
+   "j1": 7.2,
+   "j2": 13.0,
+   "j3": 23.8,
+   "j4": 14.6,
+   "j5": 3.2,
+   "j6": 4.1,
+   "j7": 1.0
+  },
+  "temp_max_c": 42.0,
+  "j3_rotor_c": [
+   36.0,
+   42.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 49,
+  "crack_centre_m": [
+   0.2834370054317849,
+   -0.009214244233853586,
+   0.02104122895971275
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 24.0,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.57,
+   "j2": 11.21,
+   "j3": 10.25,
+   "j4": 2.6,
+   "j5": 0.24,
+   "j6": 0.2
+  },
+  "trigger": null
+ },
+ {
+  "n": 33,
+  "case": "tr20_033_p1_fric_s2_ref",
+  "block": "ref",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "reference (after 30 block runs)",
+  "status": "completed",
+  "runner_log": "traj_tr20_033_p1_fric_s2_ref_first_20261121T194029Z.csv",
+  "max_gap_ms": 29.7,
+  "max_err_mrad": {
+   "j1": 7.2,
+   "j2": 12.8,
+   "j3": 24.0,
+   "j4": 14.4,
+   "j5": 3.8,
+   "j6": 5.9,
+   "j7": 1.0
+  },
+  "temp_max_c": 42.0,
+  "j3_rotor_c": [
+   36.0,
+   42.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 49,
+  "crack_centre_m": [
+   0.2844076952454362,
+   -0.009358715205488637,
+   0.02104615537135099
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 25.0,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.55,
+   "j2": 11.1,
+   "j3": 10.4,
+   "j4": 2.6,
+   "j5": 0.25,
+   "j6": 0.28
+  },
+  "trigger": null
+ },
+ {
+  "n": 34,
+  "case": "tr20_034_p2_obs_s2",
+  "block": "B",
+  "path": "p2",
+  "ff": "obs",
+  "slow": 2.0,
+  "purpose": "feed-forward law obs",
+  "status": "completed",
+  "runner_log": "traj_tr20_034_p2_obs_s2_20261121T194426Z.csv",
+  "max_gap_ms": 15.8,
+  "max_err_mrad": {
+   "j1": 7.4,
+   "j2": 12.7,
+   "j3": 21.2,
+   "j4": 13.9,
+   "j5": 4.1,
+   "j6": 2.7,
+   "j7": 1.0
+  },
+  "temp_max_c": 38.0,
+  "j3_rotor_c": [
+   33.0,
+   38.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.58,
+   "j2": 10.37,
+   "j3": 10.4,
+   "j4": 2.47,
+   "j5": 0.37,
+   "j6": 0.14
+  },
+  "trigger": null
+ },
+ {
+  "n": 35,
+  "case": "tr20_035_p1_obs_s2",
+  "block": "B",
+  "path": "p1",
+  "ff": "obs",
+  "slow": 2.0,
+  "purpose": "feed-forward law obs",
+  "status": "completed",
+  "runner_log": "traj_tr20_035_p1_obs_s2_first_20261121T194608Z.csv",
+  "max_gap_ms": 27.7,
+  "max_err_mrad": {
+   "j1": 9.2,
+   "j2": 12.1,
+   "j3": 21.2,
+   "j4": 15.3,
+   "j5": 3.6,
+   "j6": 3.3,
+   "j7": 1.0
+  },
+  "temp_max_c": 42.0,
+  "j3_rotor_c": [
+   35.0,
+   42.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 49,
+  "crack_centre_m": [
+   0.28356573582637834,
+   -0.008613726177168306,
+   0.02128824869628687
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 27.8,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.46,
+   "j2": 10.89,
+   "j3": 10.41,
+   "j4": 2.54,
+   "j5": 0.26,
+   "j6": 0.2
+  },
+  "trigger": null
+ },
+ {
+  "n": 36,
+  "case": "tr20_036_p1_ff0_s2",
+  "block": "B",
+  "path": "p1",
+  "ff": "ff0",
+  "slow": 2.0,
+  "purpose": "feed-forward law ff0",
+  "status": "completed",
+  "runner_log": "traj_tr20_036_p1_ff0_s2_first_20261121T194859Z.csv",
+  "max_gap_ms": 26.6,
+  "max_err_mrad": {
+   "j1": 9.6,
+   "j2": 25.7,
+   "j3": 25.0,
+   "j4": 16.0,
+   "j5": 5.4,
+   "j6": 6.5,
+   "j7": 1.0
+  },
+  "temp_max_c": 41.0,
+  "j3_rotor_c": [
+   36.0,
+   41.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 44,
+  "crack_centre_m": [
+   0.284420468951486,
+   -0.010853772826213984,
+   0.021782401066918755
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 15.0,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.46,
+   "j2": 10.35,
+   "j3": 10.54,
+   "j4": 2.5,
+   "j5": 0.23,
+   "j6": 0.28
+  },
+  "trigger": null
+ },
+ {
+  "n": 37,
+  "case": "tr20_037_p1_ff0_s2",
+  "block": "B",
+  "path": "p1",
+  "ff": "ff0",
+  "slow": 2.0,
+  "purpose": "feed-forward law ff0",
+  "status": "completed",
+  "runner_log": "traj_tr20_037_p1_ff0_s2_first_20261121T195128Z.csv",
+  "max_gap_ms": 29.0,
+  "max_err_mrad": {
+   "j1": 11.1,
+   "j2": 27.0,
+   "j3": 25.0,
+   "j4": 16.8,
+   "j5": 5.3,
+   "j6": 6.4,
+   "j7": 1.0
+  },
+  "temp_max_c": 41.0,
+  "j3_rotor_c": [
+   37.0,
+   41.0
+  ],
+  "guard_retries": 0,
+  "notes": [
+   "lag j1 11.1 mrad above 2026-11-18's largest 10.7 (below the 50.0 stop line)"
+  ],
+  "stop": [],
+  "trace_frames": 45,
+  "crack_centre_m": [
+   0.28425414006397764,
+   -0.010631350002644747,
+   0.02163024441943473
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 16.5,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.57,
+   "j2": 10.43,
+   "j3": 10.63,
+   "j4": 2.48,
+   "j5": 0.23,
+   "j6": 0.27
+  },
+  "trigger": null
+ },
+ {
+  "n": 38,
+  "case": "tr20_038_p2_obs_s2",
+  "block": "B",
+  "path": "p2",
+  "ff": "obs",
+  "slow": 2.0,
+  "purpose": "feed-forward law obs",
+  "status": "completed",
+  "runner_log": "traj_tr20_038_p2_obs_s2_20261121T195418Z.csv",
+  "max_gap_ms": 14.6,
+  "max_err_mrad": {
+   "j1": 7.5,
+   "j2": 12.9,
+   "j3": 21.9,
+   "j4": 11.8,
+   "j5": 3.9,
+   "j6": 3.0,
+   "j7": 1.0
+  },
+  "temp_max_c": 39.0,
+  "j3_rotor_c": [
+   35.0,
+   39.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.52,
+   "j2": 10.36,
+   "j3": 10.44,
+   "j4": 2.42,
+   "j5": 0.35,
+   "j6": 0.15
+  },
+  "trigger": null
+ },
+ {
+  "n": 39,
+  "case": "tr20_039_p3_obs_s2",
+  "block": "B",
+  "path": "p3",
+  "ff": "obs",
+  "slow": 2.0,
+  "purpose": "feed-forward law obs",
+  "status": "completed",
+  "runner_log": "traj_tr20_039_p3_obs_s2_20261121T195549Z.csv",
+  "max_gap_ms": 13.3,
+  "max_err_mrad": {
+   "j1": 8.5,
+   "j2": 15.3,
+   "j3": 21.2,
+   "j4": 14.9,
+   "j5": 3.4,
+   "j6": 2.6,
+   "j7": 1.0
+  },
+  "temp_max_c": 39.0,
+  "j3_rotor_c": [
+   36.0,
+   39.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.48,
+   "j2": 10.24,
+   "j3": 10.4,
+   "j4": 2.46,
+   "j5": 0.35,
+   "j6": 0.12
+  },
+  "trigger": null
+ },
+ {
+  "n": 40,
+  "case": "tr20_040_p2_ff0_s2",
+  "block": "B",
+  "path": "p2",
+  "ff": "ff0",
+  "slow": 2.0,
+  "purpose": "feed-forward law ff0",
+  "status": "completed",
+  "runner_log": "traj_tr20_040_p2_ff0_s2_20261121T195702Z.csv",
+  "max_gap_ms": 16.0,
+  "max_err_mrad": {
+   "j1": 9.9,
+   "j2": 25.3,
+   "j3": 25.0,
+   "j4": 16.1,
+   "j5": 5.0,
+   "j6": 3.7,
+   "j7": 1.0
+  },
+  "temp_max_c": 39.0,
+  "j3_rotor_c": [
+   36.0,
+   39.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.55,
+   "j2": 10.14,
+   "j3": 10.29,
+   "j4": 2.44,
+   "j5": 0.22,
+   "j6": 0.12
+  },
+  "trigger": null
+ },
+ {
+  "n": 41,
+  "case": "tr20_041_p1_obs_s2",
+  "block": "B",
+  "path": "p1",
+  "ff": "obs",
+  "slow": 2.0,
+  "purpose": "feed-forward law obs",
+  "status": "completed",
+  "runner_log": "traj_tr20_041_p1_obs_s2_first_20261121T195840Z.csv",
+  "max_gap_ms": 29.8,
+  "max_err_mrad": {
+   "j1": 9.2,
+   "j2": 11.1,
+   "j3": 22.0,
+   "j4": 14.1,
+   "j5": 3.7,
+   "j6": 2.8,
+   "j7": 1.0
+  },
+  "temp_max_c": 42.0,
+  "j3_rotor_c": [
+   36.0,
+   42.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 49,
+  "crack_centre_m": [
+   0.2834000625867489,
+   -0.009696681546063506,
+   0.021088726842154765
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 28.7,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.52,
+   "j2": 10.92,
+   "j3": 10.4,
+   "j4": 2.45,
+   "j5": 0.27,
+   "j6": 0.2
+  },
+  "trigger": null
+ },
+ {
+  "n": 42,
+  "case": "tr20_042_p3_obs_s2",
+  "block": "B",
+  "path": "p3",
+  "ff": "obs",
+  "slow": 2.0,
+  "purpose": "feed-forward law obs",
+  "status": "completed",
+  "runner_log": "traj_tr20_042_p3_obs_s2_20261121T200118Z.csv",
+  "max_gap_ms": 13.2,
+  "max_err_mrad": {
+   "j1": 8.7,
+   "j2": 14.9,
+   "j3": 21.2,
+   "j4": 15.3,
+   "j5": 3.7,
+   "j6": 2.5,
+   "j7": 1.0
+  },
+  "temp_max_c": 40.0,
+  "j3_rotor_c": [
+   37.0,
+   40.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.55,
+   "j2": 10.43,
+   "j3": 10.35,
+   "j4": 2.44,
+   "j5": 0.36,
+   "j6": 0.12
+  },
+  "trigger": null
+ },
+ {
+  "n": 43,
+  "case": "tr20_043_p2_obs_s2",
+  "block": "B",
+  "path": "p2",
+  "ff": "obs",
+  "slow": 2.0,
+  "purpose": "feed-forward law obs",
+  "status": "completed",
+  "runner_log": "traj_tr20_043_p2_obs_s2_20261121T200230Z.csv",
+  "max_gap_ms": 13.6,
+  "max_err_mrad": {
+   "j1": 7.4,
+   "j2": 12.8,
+   "j3": 21.2,
+   "j4": 14.9,
+   "j5": 3.6,
+   "j6": 3.0,
+   "j7": 1.0
+  },
+  "temp_max_c": 40.0,
+  "j3_rotor_c": [
+   36.0,
+   40.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.54,
+   "j2": 10.35,
+   "j3": 10.33,
+   "j4": 2.45,
+   "j5": 0.36,
+   "j6": 0.13
+  },
+  "trigger": null
+ },
+ {
+  "n": 44,
+  "case": "tr20_044_p3_obs_s2",
+  "block": "B",
+  "path": "p3",
+  "ff": "obs",
+  "slow": 2.0,
+  "purpose": "feed-forward law obs",
+  "status": "completed",
+  "runner_log": "traj_tr20_044_p3_obs_s2_20261121T200400Z.csv",
+  "max_gap_ms": 18.8,
+  "max_err_mrad": {
+   "j1": 7.6,
+   "j2": 12.4,
+   "j3": 21.2,
+   "j4": 14.9,
+   "j5": 3.5,
+   "j6": 3.0,
+   "j7": 1.0
+  },
+  "temp_max_c": 40.0,
+  "j3_rotor_c": [
+   37.0,
+   40.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.55,
+   "j2": 10.28,
+   "j3": 10.35,
+   "j4": 2.46,
+   "j5": 0.35,
+   "j6": 0.12
+  },
+  "trigger": null
+ },
+ {
+  "n": 45,
+  "case": "tr20_045_p3_ff0_s2",
+  "block": "B",
+  "path": "p3",
+  "ff": "ff0",
+  "slow": 2.0,
+  "purpose": "feed-forward law ff0",
+  "status": "completed",
+  "runner_log": "traj_tr20_045_p3_ff0_s2_20261121T200513Z.csv",
+  "max_gap_ms": 15.2,
+  "max_err_mrad": {
+   "j1": 9.6,
+   "j2": 26.5,
+   "j3": 25.0,
+   "j4": 16.4,
+   "j5": 5.0,
+   "j6": 3.5,
+   "j7": 1.0
+  },
+  "temp_max_c": 40.0,
+  "j3_rotor_c": [
+   37.0,
+   40.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.52,
+   "j2": 10.18,
+   "j3": 10.33,
+   "j4": 2.43,
+   "j5": 0.23,
+   "j6": 0.12
+  },
+  "trigger": null
+ },
+ {
+  "n": 46,
+  "case": "tr20_046_p1_ff0_s2",
+  "block": "B",
+  "path": "p1",
+  "ff": "ff0",
+  "slow": 2.0,
+  "purpose": "feed-forward law ff0",
+  "status": "completed",
+  "runner_log": "traj_tr20_046_p1_ff0_s2_first_20261121T200633Z.csv",
+  "max_gap_ms": 35.0,
+  "max_err_mrad": {
+   "j1": 8.1,
+   "j2": 23.9,
+   "j3": 25.0,
+   "j4": 15.5,
+   "j5": 4.9,
+   "j6": 4.8,
+   "j7": 1.0
+  },
+  "temp_max_c": 41.0,
+  "j3_rotor_c": [
+   37.0,
+   41.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 39,
+  "crack_centre_m": [
+   0.2799929321329444,
+   -0.01831474021215201,
+   0.01807048616345186
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 13.5,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.42,
+   "j2": 9.85,
+   "j3": 10.24,
+   "j4": 2.52,
+   "j5": 0.23,
+   "j6": 0.2
+  },
+  "trigger": null
+ },
+ {
+  "n": 47,
+  "case": "tr20_047_p3_ff0_s2",
+  "block": "B",
+  "path": "p3",
+  "ff": "ff0",
+  "slow": 2.0,
+  "purpose": "feed-forward law ff0",
+  "status": "completed",
+  "runner_log": "traj_tr20_047_p3_ff0_s2_20261121T200845Z.csv",
+  "max_gap_ms": 13.5,
+  "max_err_mrad": {
+   "j1": 9.9,
+   "j2": 26.6,
+   "j3": 25.0,
+   "j4": 16.4,
+   "j5": 4.8,
+   "j6": 3.8,
+   "j7": 1.0
+  },
+  "temp_max_c": 41.0,
+  "j3_rotor_c": [
+   38.0,
+   41.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.54,
+   "j2": 10.2,
+   "j3": 10.37,
+   "j4": 2.45,
+   "j5": 0.21,
+   "j6": 0.13
+  },
+  "trigger": null
+ },
+ {
+  "n": 48,
+  "case": "tr20_048_p1_obs_s2",
+  "block": "B",
+  "path": "p1",
+  "ff": "obs",
+  "slow": 2.0,
+  "purpose": "feed-forward law obs",
+  "status": "completed",
+  "runner_log": "traj_tr20_048_p1_obs_s2_first_20261121T201006Z.csv",
+  "max_gap_ms": 28.7,
+  "max_err_mrad": {
+   "j1": 9.5,
+   "j2": 11.2,
+   "j3": 22.4,
+   "j4": 14.1,
+   "j5": 3.2,
+   "j6": 2.8,
+   "j7": 1.0
+  },
+  "temp_max_c": 43.0,
+  "j3_rotor_c": [
+   37.0,
+   43.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 49,
+  "crack_centre_m": [
+   0.28351503132758976,
+   -0.009378316464514928,
+   0.020634762613825963
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 28.5,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.61,
+   "j2": 11.04,
+   "j3": 10.46,
+   "j4": 2.54,
+   "j5": 0.25,
+   "j6": 0.24
+  },
+  "trigger": null
+ },
+ {
+  "n": 49,
+  "case": "tr20_049_p1_fric_s2_ref",
+  "block": "ref",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "reference (after 45 block runs)",
+  "status": "completed",
+  "runner_log": "traj_tr20_049_p1_fric_s2_ref_first_20261121T201254Z.csv",
+  "max_gap_ms": 30.8,
+  "max_err_mrad": {
+   "j1": 6.8,
+   "j2": 12.3,
+   "j3": 24.0,
+   "j4": 14.4,
+   "j5": 3.0,
+   "j6": 4.9,
+   "j7": 1.0
+  },
+  "temp_max_c": 43.0,
+  "j3_rotor_c": [
+   38.0,
+   43.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 49,
+  "crack_centre_m": [
+   0.28416754514011827,
+   -0.008683999004899124,
+   0.021292939417948603
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 23.6,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.51,
+   "j2": 11.15,
+   "j3": 10.39,
+   "j4": 2.51,
+   "j5": 0.24,
+   "j6": 0.24
+  },
+  "trigger": null
+ },
+ {
+  "n": 50,
+  "case": "tr20_050_p2_ff0_s2",
+  "block": "B",
+  "path": "p2",
+  "ff": "ff0",
+  "slow": 2.0,
+  "purpose": "feed-forward law ff0",
+  "status": "completed",
+  "runner_log": "traj_tr20_050_p2_ff0_s2_20261121T201526Z.csv",
+  "max_gap_ms": 15.1,
+  "max_err_mrad": {
+   "j1": 9.9,
+   "j2": 25.3,
+   "j3": 25.0,
+   "j4": 15.9,
+   "j5": 5.3,
+   "j6": 4.1,
+   "j7": 1.0
+  },
+  "temp_max_c": 41.0,
+  "j3_rotor_c": [
+   38.0,
+   41.0
+  ],
+  "guard_retries": 1,
+  "notes": [
+   "guard retry (recovered): j6: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2"
+  ],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.51,
+   "j2": 10.18,
+   "j3": 10.47,
+   "j4": 2.47,
+   "j5": 0.23,
+   "j6": 0.14
+  },
+  "trigger": null
+ },
+ {
+  "n": 51,
+  "case": "tr20_051_p2_ff0_s2",
+  "block": "B",
+  "path": "p2",
+  "ff": "ff0",
+  "slow": 2.0,
+  "purpose": "feed-forward law ff0",
+  "status": "completed",
+  "runner_log": "traj_tr20_051_p2_ff0_s2_20261121T201653Z.csv",
+  "max_gap_ms": 15.0,
+  "max_err_mrad": {
+   "j1": 9.6,
+   "j2": 24.9,
+   "j3": 25.0,
+   "j4": 16.3,
+   "j5": 5.0,
+   "j6": 3.8,
+   "j7": 1.0
+  },
+  "temp_max_c": 41.0,
+  "j3_rotor_c": [
+   38.0,
+   41.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.51,
+   "j2": 10.1,
+   "j3": 10.43,
+   "j4": 2.45,
+   "j5": 0.2,
+   "j6": 0.13
+  },
+  "trigger": null
+ },
+ {
+  "n": 52,
+  "case": "tr20_052_p3_ff0_s2",
+  "block": "B",
+  "path": "p3",
+  "ff": "ff0",
+  "slow": 2.0,
+  "purpose": "feed-forward law ff0",
+  "status": "completed",
+  "runner_log": "traj_tr20_052_p3_ff0_s2_20261121T201821Z.csv",
+  "max_gap_ms": 14.4,
+  "max_err_mrad": {
+   "j1": 9.1,
+   "j2": 25.6,
+   "j3": 25.0,
+   "j4": 16.0,
+   "j5": 4.6,
+   "j6": 3.8,
+   "j7": 1.0
+  },
+  "temp_max_c": 41.0,
+  "j3_rotor_c": [
+   38.0,
+   41.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.5,
+   "j2": 10.13,
+   "j3": 10.51,
+   "j4": 2.44,
+   "j5": 0.2,
+   "j6": 0.13
+  },
+  "trigger": null
+ },
+ {
+  "n": 53,
+  "case": "tr20_053_p1_fric_s3",
+  "block": "C",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 3.0,
+  "purpose": "speed slow 3",
+  "status": "completed",
+  "runner_log": "traj_tr20_053_p1_fric_s3_first_20261121T201941Z.csv",
+  "max_gap_ms": 31.1,
+  "max_err_mrad": {
+   "j1": 6.3,
+   "j2": 10.2,
+   "j3": 24.2,
+   "j4": 11.8,
+   "j5": 3.4,
+   "j6": 5.2,
+   "j7": 1.0
+  },
+  "temp_max_c": 44.0,
+  "j3_rotor_c": [
+   37.0,
+   44.0
+  ],
+  "guard_retries": 0,
+  "notes": [
+   "chain seg_004.json refused: the check did not finish within 30 s -> trace skipped (logged)"
+  ],
+  "stop": [],
+  "trace_frames": 0,
+  "crack_centre_m": [
+   0.28427154970687885,
+   -0.009001943165956403,
+   0.021292896123457278
+  ],
+  "trace_skipped_check_timeout": true,
+  "trace_check_s": 30.0,
+  "trace_check_verdict": "refused",
+  "peak_torque_nm": {
+   "j1": 1.47,
+   "j2": 6.63,
+   "j3": 10.58,
+   "j4": 2.5,
+   "j5": 0.23,
+   "j6": 0.26
+  },
+  "trigger": null
+ },
+ {
+  "n": 54,
+  "case": "tr20_054_p2_fric_s2",
+  "block": "C",
+  "path": "p2",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "speed slow 2",
+  "status": "completed",
+  "runner_log": "traj_tr20_054_p2_fric_s2_20261121T202209Z.csv",
+  "max_gap_ms": 14.7,
+  "max_err_mrad": {
+   "j1": 7.7,
+   "j2": 9.5,
+   "j3": 24.6,
+   "j4": 12.6,
+   "j5": 3.5,
+   "j6": 4.0,
+   "j7": 1.0
+  },
+  "temp_max_c": 41.0,
+  "j3_rotor_c": [
+   37.0,
+   41.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.58,
+   "j2": 10.36,
+   "j3": 10.37,
+   "j4": 2.56,
+   "j5": 0.24,
+   "j6": 0.14
+  },
+  "trigger": null
+ },
+ {
+  "n": 55,
+  "case": "tr20_055_p2_fric_s1",
+  "block": "C",
+  "path": "p2",
+  "ff": "fric",
+  "slow": 1.0,
+  "purpose": "speed slow 1",
+  "status": "completed",
+  "runner_log": "traj_tr20_055_p2_fric_s1_20261121T202718Z.csv",
+  "max_gap_ms": 16.6,
+  "max_err_mrad": {
+   "j1": 5.5,
+   "j2": 9.4,
+   "j3": 24.3,
+   "j4": 13.6,
+   "j5": 2.5,
+   "j6": 4.3,
+   "j7": 1.0
+  },
+  "temp_max_c": 37.0,
+  "j3_rotor_c": [
+   33.0,
+   37.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.36,
+   "j2": 10.46,
+   "j3": 10.28,
+   "j4": 2.6,
+   "j5": 0.2,
+   "j6": 0.15
+  },
+  "trigger": null
+ },
+ {
+  "n": 56,
+  "case": "tr20_056_p2_fric_s3",
+  "block": "C",
+  "path": "p2",
+  "ff": "fric",
+  "slow": 3.0,
+  "purpose": "speed slow 3",
+  "status": "completed",
+  "runner_log": "traj_tr20_056_p2_fric_s3_20261121T202810Z.csv",
+  "max_gap_ms": 16.7,
+  "max_err_mrad": {
+   "j1": 6.9,
+   "j2": 9.3,
+   "j3": 24.6,
+   "j4": 12.3,
+   "j5": 2.4,
+   "j6": 4.7,
+   "j7": 1.0
+  },
+  "temp_max_c": 40.0,
+  "j3_rotor_c": [
+   34.0,
+   40.0
+  ],
+  "guard_retries": 1,
+  "notes": [
+   "guard retry (recovered): j3: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2"
+  ],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.48,
+   "j2": 10.47,
+   "j3": 10.54,
+   "j4": 2.49,
+   "j5": 0.2,
+   "j6": 0.15
+  },
+  "trigger": null
+ },
+ {
+  "n": 57,
+  "case": "tr20_057_p2_fric_s3",
+  "block": "C",
+  "path": "p2",
+  "ff": "fric",
+  "slow": 3.0,
+  "purpose": "speed slow 3",
+  "status": "completed",
+  "runner_log": "traj_tr20_057_p2_fric_s3_20261121T203022Z.csv",
+  "max_gap_ms": 17.4,
+  "max_err_mrad": {
+   "j1": 7.4,
+   "j2": 9.4,
+   "j3": 24.6,
+   "j4": 16.6,
+   "j5": 2.1,
+   "j6": 7.0,
+   "j7": 1.0
+  },
+  "temp_max_c": 40.0,
+  "j3_rotor_c": [
+   36.0,
+   40.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.54,
+   "j2": 10.48,
+   "j3": 10.59,
+   "j4": 2.55,
+   "j5": 0.18,
+   "j6": 0.17
+  },
+  "trigger": null
+ },
+ {
+  "n": 58,
+  "case": "tr20_058_p1_fric_s2",
+  "block": "C",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "speed slow 2",
+  "status": "completed",
+  "runner_log": "traj_tr20_058_p1_fric_s2_first_20261121T203247Z.csv",
+  "max_gap_ms": 29.2,
+  "max_err_mrad": {
+   "j1": 5.6,
+   "j2": 11.3,
+   "j3": 24.6,
+   "j4": 15.9,
+   "j5": 3.0,
+   "j6": 8.6,
+   "j7": 1.0
+  },
+  "temp_max_c": 42.0,
+  "j3_rotor_c": [
+   36.0,
+   42.0
+  ],
+  "guard_retries": 1,
+  "notes": [
+   "guard retry (recovered): j1: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2"
+  ],
+  "stop": [],
+  "trace_frames": 46,
+  "crack_centre_m": [
+   0.28511902935174926,
+   -0.009438417039286835,
+   0.021302834274330162
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 17.7,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.48,
+   "j2": 11.03,
+   "j3": 11.11,
+   "j4": 2.56,
+   "j5": 0.25,
+   "j6": 0.39
+  },
+  "trigger": null
+ },
+ {
+  "n": 59,
+  "case": "tr20_059_p2_fric_s2",
+  "block": "C",
+  "path": "p2",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "speed slow 2",
+  "status": "completed",
+  "runner_log": "traj_tr20_059_p2_fric_s2_20261121T203513Z.csv",
+  "max_gap_ms": 15.8,
+  "max_err_mrad": {
+   "j1": 7.1,
+   "j2": 9.4,
+   "j3": 24.6,
+   "j4": 13.1,
+   "j5": 3.5,
+   "j6": 4.9,
+   "j7": 1.0
+  },
+  "temp_max_c": 40.0,
+  "j3_rotor_c": [
+   36.0,
+   40.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.51,
+   "j2": 10.35,
+   "j3": 10.92,
+   "j4": 2.57,
+   "j5": 0.23,
+   "j6": 0.19
+  },
+  "trigger": null
+ },
+ {
+  "n": 60,
+  "case": "tr20_060_p2_fric_s3",
+  "block": "C",
+  "path": "p2",
+  "ff": "fric",
+  "slow": 3.0,
+  "purpose": "speed slow 3",
+  "status": "completed",
+  "runner_log": "traj_tr20_060_p2_fric_s3_20261121T203649Z.csv",
+  "max_gap_ms": 17.8,
+  "max_err_mrad": {
+   "j1": 7.0,
+   "j2": 9.3,
+   "j3": 24.6,
+   "j4": 12.8,
+   "j5": 2.5,
+   "j6": 5.0,
+   "j7": 1.0
+  },
+  "temp_max_c": 41.0,
+  "j3_rotor_c": [
+   36.0,
+   41.0
+  ],
+  "guard_retries": 1,
+  "notes": [
+   "guard retry (recovered): j6: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2"
+  ],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.5,
+   "j2": 10.33,
+   "j3": 10.65,
+   "j4": 2.49,
+   "j5": 0.2,
+   "j6": 0.15
+  },
+  "trigger": null
+ },
+ {
+  "n": 61,
+  "case": "tr20_061_p1_fric_s2",
+  "block": "C",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "speed slow 2",
+  "status": "completed",
+  "runner_log": "traj_tr20_061_p1_fric_s2_first_20261121T203912Z.csv",
+  "max_gap_ms": 27.8,
+  "max_err_mrad": {
+   "j1": 7.1,
+   "j2": 12.0,
+   "j3": 24.6,
+   "j4": 13.0,
+   "j5": 2.7,
+   "j6": 6.1,
+   "j7": 1.0
+  },
+  "temp_max_c": 42.0,
+  "j3_rotor_c": [
+   37.0,
+   42.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 50,
+  "crack_centre_m": [
+   0.28482763478628986,
+   -0.009140743091282544,
+   0.02110022511266646
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 29.9,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.54,
+   "j2": 11.08,
+   "j3": 10.48,
+   "j4": 2.48,
+   "j5": 0.23,
+   "j6": 0.29
+  },
+  "trigger": null
+ },
+ {
+  "n": 62,
+  "case": "tr20_062_p1_fric_s1",
+  "block": "C",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 1.0,
+  "purpose": "speed slow 1",
+  "status": "completed",
+  "runner_log": "traj_tr20_062_p1_fric_s1_first_20261121T204201Z.csv",
+  "max_gap_ms": 24.4,
+  "max_err_mrad": {
+   "j1": 4.6,
+   "j2": 10.6,
+   "j3": 24.3,
+   "j4": 14.1,
+   "j5": 3.5,
+   "j6": 6.5,
+   "j7": 1.0
+  },
+  "temp_max_c": 42.0,
+  "j3_rotor_c": [
+   38.0,
+   42.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 24,
+  "crack_centre_m": [
+   0.28491473917215576,
+   -0.009586325733467162,
+   0.021400518885520428
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 12.4,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.35,
+   "j2": 10.67,
+   "j3": 10.37,
+   "j4": 2.62,
+   "j5": 0.25,
+   "j6": 0.3
+  },
+  "trigger": null
+ },
+ {
+  "n": 63,
+  "case": "tr20_063_p2_fric_s1",
+  "block": "C",
+  "path": "p2",
+  "ff": "fric",
+  "slow": 1.0,
+  "purpose": "speed slow 1",
+  "status": "completed",
+  "runner_log": "traj_tr20_063_p2_fric_s1_20261121T204330Z.csv",
+  "max_gap_ms": 15.4,
+  "max_err_mrad": {
+   "j1": 5.5,
+   "j2": 9.5,
+   "j3": 24.6,
+   "j4": 13.3,
+   "j5": 3.7,
+   "j6": 4.4,
+   "j7": 1.0
+  },
+  "temp_max_c": 40.0,
+  "j3_rotor_c": [
+   38.0,
+   40.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.36,
+   "j2": 10.29,
+   "j3": 10.29,
+   "j4": 2.59,
+   "j5": 0.24,
+   "j6": 0.16
+  },
+  "trigger": null
+ },
+ {
+  "n": 64,
+  "case": "tr20_064_p1_fric_s2",
+  "block": "C",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "speed slow 2",
+  "status": "completed",
+  "runner_log": "traj_tr20_064_p1_fric_s2_first_20261121T204432Z.csv",
+  "max_gap_ms": 26.1,
+  "max_err_mrad": {
+   "j1": 6.8,
+   "j2": 11.8,
+   "j3": 24.6,
+   "j4": 12.6,
+   "j5": 2.9,
+   "j6": 6.4,
+   "j7": 1.0
+  },
+  "temp_max_c": 42.0,
+  "j3_rotor_c": [
+   37.0,
+   42.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 47,
+  "crack_centre_m": [
+   0.28475981269017736,
+   -0.009770128332874124,
+   0.021350751662804812
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 23.2,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.51,
+   "j2": 10.84,
+   "j3": 10.5,
+   "j4": 2.52,
+   "j5": 0.23,
+   "j6": 0.3
+  },
+  "trigger": null
+ },
+ {
+  "n": 65,
+  "case": "tr20_065_p1_fric_s2_ref",
+  "block": "ref",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "reference (after 60 block runs)",
+  "status": "completed",
+  "runner_log": "traj_tr20_065_p1_fric_s2_ref_first_20261121T204715Z.csv",
+  "max_gap_ms": 26.7,
+  "max_err_mrad": {
+   "j1": 6.7,
+   "j2": 12.6,
+   "j3": 24.6,
+   "j4": 13.4,
+   "j5": 3.5,
+   "j6": 6.4,
+   "j7": 1.0
+  },
+  "temp_max_c": 43.0,
+  "j3_rotor_c": [
+   37.0,
+   43.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 47,
+  "crack_centre_m": [
+   0.28470654962807806,
+   -0.008870706383129586,
+   0.021500014880370677
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 20.7,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.51,
+   "j2": 11.15,
+   "j3": 10.44,
+   "j4": 2.55,
+   "j5": 0.24,
+   "j6": 0.3
+  },
+  "trigger": null
+ },
+ {
+  "n": 66,
+  "case": "tr20_066_p2_fric_s1",
+  "block": "C",
+  "path": "p2",
+  "ff": "fric",
+  "slow": 1.0,
+  "purpose": "speed slow 1",
+  "status": "completed",
+  "runner_log": "traj_tr20_066_p2_fric_s1_20261121T204944Z.csv",
+  "max_gap_ms": 17.5,
+  "max_err_mrad": {
+   "j1": 4.6,
+   "j2": 9.5,
+   "j3": 24.6,
+   "j4": 13.4,
+   "j5": 3.6,
+   "j6": 4.7,
+   "j7": 1.0
+  },
+  "temp_max_c": 40.0,
+  "j3_rotor_c": [
+   39.0,
+   40.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.29,
+   "j2": 10.33,
+   "j3": 10.29,
+   "j4": 2.59,
+   "j5": 0.24,
+   "j6": 0.15
+  },
+  "trigger": null
+ },
+ {
+  "n": 67,
+  "case": "tr20_067_p1_fric_s3",
+  "block": "C",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 3.0,
+  "purpose": "speed slow 3",
+  "status": "skipped",
+  "why": "tr20_067_p1_fric_s3: P1 at slow 3: the runner's 30 s segment check cannot finish a slow-3 trace (run 53 tr20_053_p1_fric_s3 refused, 'the check did not finish within 30 s'); the operator's rule for refusals: log it, skip it. Decided 2026-11-21 after run 53"
+ },
+ {
+  "n": 68,
+  "case": "tr20_068_p1_fric_s1",
+  "block": "C",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 1.0,
+  "purpose": "speed slow 1",
+  "status": "completed",
+  "runner_log": "traj_tr20_068_p1_fric_s1_first_20261121T205046Z.csv",
+  "max_gap_ms": 29.3,
+  "max_err_mrad": {
+   "j1": 5.2,
+   "j2": 13.5,
+   "j3": 24.2,
+   "j4": 14.5,
+   "j5": 3.6,
+   "j6": 6.1,
+   "j7": 1.0
+  },
+  "temp_max_c": 41.0,
+  "j3_rotor_c": [
+   38.0,
+   41.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": 24,
+  "crack_centre_m": [
+   0.2849093666034139,
+   -0.008275254303656394,
+   0.021500658816334284
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 12.0,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.35,
+   "j2": 11.0,
+   "j3": 10.32,
+   "j4": 2.62,
+   "j5": 0.24,
+   "j6": 0.29
+  },
+  "trigger": null
+ },
+ {
+  "n": 69,
+  "case": "tr20_069_p2_fric_s2",
+  "block": "C",
+  "path": "p2",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "speed slow 2",
+  "status": "completed",
+  "runner_log": "traj_tr20_069_p2_fric_s2_20261121T205216Z.csv",
+  "max_gap_ms": 16.1,
+  "max_err_mrad": {
+   "j1": 7.2,
+   "j2": 9.9,
+   "j3": 24.6,
+   "j4": 12.7,
+   "j5": 3.6,
+   "j6": 4.5,
+   "j7": 1.0
+  },
+  "temp_max_c": 41.0,
+  "j3_rotor_c": [
+   37.0,
+   41.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.51,
+   "j2": 10.33,
+   "j3": 10.61,
+   "j4": 2.56,
+   "j5": 0.24,
+   "j6": 0.15
+  },
+  "trigger": null
+ },
+ {
+  "n": 70,
+  "case": "tr20_070_p1_fric_s3",
+  "block": "C",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 3.0,
+  "purpose": "speed slow 3",
+  "status": "skipped",
+  "why": "tr20_070_p1_fric_s3: P1 at slow 3: the runner's 30 s segment check cannot finish a slow-3 trace (run 53 tr20_053_p1_fric_s3 refused, 'the check did not finish within 30 s'); the operator's rule for refusals: log it, skip it. Decided 2026-11-21 after run 53"
+ },
+ {
+  "n": 71,
+  "case": "tr20_071_p1_fric_s1",
+  "block": "C",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 1.0,
+  "purpose": "speed slow 1",
+  "status": "completed",
+  "runner_log": "traj_tr20_071_p1_fric_s1_first_20261121T205358Z.csv",
+  "max_gap_ms": 27.0,
+  "max_err_mrad": {
+   "j1": 5.0,
+   "j2": 12.9,
+   "j3": 24.0,
+   "j4": 14.2,
+   "j5": 3.2,
+   "j6": 6.2,
+   "j7": 1.0
+  },
+  "temp_max_c": 41.0,
+  "j3_rotor_c": [
+   38.0,
+   41.0
+  ],
+  "guard_retries": 1,
+  "notes": [
+   "guard retry (recovered): j5: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2"
+  ],
+  "stop": [],
+  "trace_frames": 25,
+  "crack_centre_m": [
+   0.28466152939842415,
+   -0.01000327212807264,
+   0.021501190382806484
+  ],
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": 15.6,
+  "trace_check_verdict": "accepted",
+  "peak_torque_nm": {
+   "j1": 1.37,
+   "j2": 10.89,
+   "j3": 10.39,
+   "j4": 2.62,
+   "j5": 0.25,
+   "j6": 0.29
+  },
+  "trigger": null
+ },
+ {
+  "n": 72,
+  "case": "tr20_072_d_sweep_M_j123_fric_s2",
+  "block": "D",
+  "path": "d_sweep_M_j123",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "identification",
+  "status": "completed",
+  "runner_log": "traj_tr20_072_d_sweep_M_j123_fric_s2_20261121T205602Z.csv",
+  "max_gap_ms": 20.0,
+  "max_err_mrad": {
+   "j1": 7.1,
+   "j2": 21.1,
+   "j3": 24.6,
+   "j4": 13.6,
+   "j5": 3.6,
+   "j6": 4.4,
+   "j7": 1.0
+  },
+  "temp_max_c": 46.0,
+  "j3_rotor_c": [
+   34.0,
+   46.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.51,
+   "j2": 7.73,
+   "j3": 10.85,
+   "j4": 2.47,
+   "j5": 0.25,
+   "j6": 0.15
+  },
+  "trigger": null
+ },
+ {
+  "n": 73,
+  "case": "tr20_073_d_sweep_L_j456_fric_s2",
+  "block": "D",
+  "path": "d_sweep_L_j456",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "identification",
+  "status": "completed",
+  "runner_log": "traj_tr20_073_d_sweep_L_j456_fric_s2_20261121T210220Z.csv",
+  "max_gap_ms": 17.1,
+  "max_err_mrad": {
+   "j1": 5.5,
+   "j2": 7.0,
+   "j3": 24.1,
+   "j4": 13.9,
+   "j5": 4.9,
+   "j6": 6.9,
+   "j7": 1.0
+  },
+  "temp_max_c": 51.0,
+  "j3_rotor_c": [
+   35.0,
+   51.0
+  ],
+  "guard_retries": 1,
+  "notes": [
+   "guard retry (recovered): j3: register 10 read failed (get_register_u32 failed: register 10 not received within 200ms); retry 1/2"
+  ],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.37,
+   "j2": 2.47,
+   "j3": 10.4,
+   "j4": 2.57,
+   "j5": 0.33,
+   "j6": 0.31
+  },
+  "trigger": null
+ },
+ {
+  "n": 74,
+  "case": "tr20_074_d_sweep_H_j456_fric_s2",
+  "block": "D",
+  "path": "d_sweep_H_j456",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "identification",
+  "status": "skipped",
+  "why": "tr20_074_d_sweep_H_j456_fric_s2: Block D v2 (inside the 2026-11-18 reach) has no separate high-load pose: its H files are point for point the M files (d_sweep_M_j456 runs as 82); skipped as a duplicate, decided 2026-11-20"
+ },
+ {
+  "n": 75,
+  "case": "tr20_075_d_excite_fric_s2",
+  "block": "D",
+  "path": "d_excite",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "identification",
+  "status": "completed",
+  "runner_log": "traj_tr20_075_d_excite_fric_s2_20261121T210944Z.csv",
+  "max_gap_ms": 17.2,
+  "max_err_mrad": {
+   "j1": 5.8,
+   "j2": 15.3,
+   "j3": 24.1,
+   "j4": 14.0,
+   "j5": 2.5,
+   "j6": 5.9,
+   "j7": 1.0
+  },
+  "temp_max_c": 43.0,
+  "j3_rotor_c": [
+   35.0,
+   43.0
+  ],
+  "guard_retries": 0,
+  "notes": [],
+  "stop": [],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.44,
+   "j2": 6.87,
+   "j3": 10.47,
+   "j4": 2.46,
+   "j5": 0.21,
+   "j6": 0.19
+  },
+  "trigger": null
+ },
+ {
+  "n": 76,
+  "case": "tr20_076_d_survey_fric_s2",
+  "block": "D",
+  "path": "d_survey",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "identification",
+  "status": "aborted_parked",
+  "runner_log": "traj_tr20_076_d_survey_fric_s2_20261121T211449Z.csv",
+  "max_gap_ms": 16.7,
+  "max_err_mrad": {
+   "j1": 5.2,
+   "j2": 26.0,
+   "j3": 78.4,
+   "j4": 100.5,
+   "j5": 2.9,
+   "j6": 26.1,
+   "j7": 1.0
+  },
+  "temp_max_c": 45.0,
+  "j3_rotor_c": [
+   35.0,
+   45.0
+  ],
+  "guard_retries": 0,
+  "notes": [
+   "lag j6 26.1 mrad above 2026-11-18's largest 15.1 (below the 50.0 stop line)"
+  ],
+  "stop": [
+   "outcome 'aborted_parked', trigger {'id': 'tracking', 'detail': 'j4 |ref-pos| 0.100 > 0.1'}, refusal None",
+   "trigger {'id': 'tracking', 'detail': 'j4 |ref-pos| 0.100 > 0.1'}",
+   "lag: j3 max |ref - measured| 78.4 mrad > 50.0 mrad (runner abort 100)",
+   "lag: j4 max |ref - measured| 100.5 mrad > 50.0 mrad (runner abort 100)"
+  ],
+  "trace_frames": null,
+  "crack_centre_m": null,
+  "trace_skipped_check_timeout": false,
+  "trace_check_s": null,
+  "trace_check_verdict": null,
+  "peak_torque_nm": {
+   "j1": 1.32,
+   "j2": 4.44,
+   "j3": 14.8,
+   "j4": 5.97,
+   "j5": 0.26,
+   "j6": 1.02
+  },
+  "trigger": {
+   "id": "tracking",
+   "detail": "j4 |ref-pos| 0.100 > 0.1"
+  }
+ },
+ {
+  "n": 77,
+  "case": "tr20_077_d_sweep_H_j123_fric_s2",
+  "block": "D",
+  "path": "d_sweep_H_j123",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "identification",
+  "status": "skipped",
+  "why": "tr20_077_d_sweep_H_j123_fric_s2: Block D v2 has no separate high-load pose: its H files are point for point the M files (d_sweep_M_j123 runs as 72 and 78); skipped as a duplicate, decided 2026-11-20"
+ },
+ {
+  "n": 78,
+  "case": "tr20_078_d_sweep_M_j123_fric_s2",
+  "block": "D",
+  "path": "d_sweep_M_j123",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "identification",
+  "status": "not run"
+ },
+ {
+  "n": 79,
+  "case": "tr20_079_d_sweep_L_j123_fric_s2",
+  "block": "D",
+  "path": "d_sweep_L_j123",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "identification",
+  "status": "not run"
+ },
+ {
+  "n": 80,
+  "case": "tr20_080_d_excite_fric_s2",
+  "block": "D",
+  "path": "d_excite",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "identification",
+  "status": "not run"
+ },
+ {
+  "n": 81,
+  "case": "tr20_081_p1_fric_s2_ref",
+  "block": "ref",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "reference (after 75 block runs)",
+  "status": "not run"
+ },
+ {
+  "n": 82,
+  "case": "tr20_082_d_sweep_M_j456_fric_s2",
+  "block": "D",
+  "path": "d_sweep_M_j456",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "identification",
+  "status": "not run"
+ },
+ {
+  "n": 83,
+  "case": "tr20_083_pe_fric_s2",
+  "block": "E",
+  "path": "pe",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "holds 2/5/10 s + restarts",
+  "status": "not run"
+ },
+ {
+  "n": 84,
+  "case": "tr20_084_pe_fric_s2",
+  "block": "E",
+  "path": "pe",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "holds 2/5/10 s + restarts",
+  "status": "not run"
+ },
+ {
+  "n": 85,
+  "case": "tr20_085_pe_fric_s2",
+  "block": "E",
+  "path": "pe",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "holds 2/5/10 s + restarts",
+  "status": "not run"
+ },
+ {
+  "n": 86,
+  "case": "tr20_086_p1_fric_s2_ref",
+  "block": "ref",
+  "path": "p1",
+  "ff": "fric",
+  "slow": 2.0,
+  "purpose": "reference (end)",
+  "status": "not run"
+ }
+]

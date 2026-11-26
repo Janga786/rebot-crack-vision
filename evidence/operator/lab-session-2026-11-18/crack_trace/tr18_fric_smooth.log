@@ -1,0 +1,26 @@
+2026-11-18 21:48:02,713 INFO    smooth_run: camera connected (1 attempt(s)), USB 3.2
+/home/boosterk1/miniconda3/envs/crackvision/lib/python3.11/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+Trainer 'nnUNetTrainerSaveEvery10' not found in nnunetv2.training.nnUNetTrainer.
+Searching in external trainer paths from environment variable 'nnUNet_extTrainer'...
+Searching in: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+Searching for class nnUNetTrainerSaveEvery10 in folder /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer with current module None
+  Inspecting module: nnUNetTrainerSaveEvery10
+Found class nnUNetTrainerSaveEvery10 in nnUNetTrainerSaveEvery10
+Using trainer 'nnUNetTrainerSaveEvery10' from: /home/boosterk1/Projects/rebot_crack_vision/logs/ext_trainer
+[   9.5 s] ready: camera + crack model up; waiting for the go at the fold
+[  38.6 s] sweep stop 1/3: crack seen  length_mm=169, p=0.92, centre_m=[0.2765, -0.0245, 0.0198], edge=False
+[  52.7 s] sweep stop 2/3: crack seen  length_mm=150, p=0.93, centre_m=[0.2821, -0.0042, 0.0215], edge=False
+[  66.5 s] sweep stop 3/3: crack seen  length_mm=181, p=0.9, centre_m=[0.2825, 0.0127, 0.0233], edge=True
+[  66.5 s] whole crack from 3 view(s)  length_mm=168, centre_m=[0.279, -0.012, 0.021]
+[  66.9 s] moving in: camera 20 cm above the crack  seconds=3.6
+    crack filter: 1 of 3 component(s) accepted (3 in the raw mask); depth used
+      #2 L 151 mm W 4.0 mm p 0.94 ridge 1.00 asym 0.07 tort 1.12 wcv 0.40 z 20 cm groove 4.5 mm
+      #3 L 39 mm W 2.1 mm p 0.84 ridge 0.61 tort 1.10 wcv 0.49 z 21 cm RAISED rejected: raised
+      #1 L 28 mm W 11.8 mm p 0.83 ridge 1.00 asym 1.54 tort 1.10 wcv 0.23 z 49 cm RAISED rejected: depth_step,too_wide_mm,raised
+[  84.9 s] scan: crack confirmed close up  accepted=1
+[  86.8 s] trace tracker on (shadow, axes c)  basis=none
+[  86.8 s] tracing the crack  length_mm=130, hover_cm=4.5, tilt_deg=0.0, seconds=16.3, hover_floor_3sigma_cm=5.5, hover_sigma_k=2.0, hover_floor_cm=3.7
+[ 134.6 s] trace frames recorded  frames=42
+[ 134.7 s] trace tracker  frames=41, on_trace=23, measured=37, written=0, latency_ms_median=424.3, bias_last=[1.9721, -2.25072]
+[ 135.2 s] home: the arm returns to the fold and switches off  why=trace done

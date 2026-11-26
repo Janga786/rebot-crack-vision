@@ -1,0 +1,49 @@
+{
+ "schema": "crackvision.joint_trajectory/1",
+ "created_utc": "2026-11-18T21:45:16Z",
+ "producer": "crackvision.smooth_run",
+ "purpose": "test",
+ "planning_frame": "base_link",
+ "joint_names": [
+  "joint1",
+  "joint2",
+  "joint3",
+  "joint4",
+  "joint5",
+  "joint6"
+ ],
+ "notes": "smooth run tr18_ff0b: fold -> search stop 0 (camera 0.25 m above the table, looking down); the rest is chained",
+ "points": [
+  {
+   "t_s": 0.0,
+   "positions": [
+    -0.368527,
+    -1.20414,
+    -0.809346,
+    0.631034,
+    0.051625,
+    0.062948
+   ]
+  },
+  {
+   "t_s": 0.5,
+   "positions": [
+    -0.368527,
+    -1.20414,
+    -0.809346,
+    0.631034,
+    0.051625,
+    0.062948
+   ]
+  }
+ ],
+ "limits_file": {
+  "path": "config/robot/b601_dm_limits.yaml",
+  "sha256": null
+ },
+ "end_effector_config_sha256": null,
+ "scene_config_sha256": null,
+ "source": {
+  "paths3d": null
+ }
+}

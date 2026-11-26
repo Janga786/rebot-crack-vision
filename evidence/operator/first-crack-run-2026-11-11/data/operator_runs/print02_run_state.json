@@ -1,0 +1,86 @@
+{
+  "schema": "crackvision.operator_run/1",
+  "case_id": "print02",
+  "created_utc": "2026-11-11T20:10:00Z",
+  "updated_utc": "2026-11-11T20:10:01Z",
+  "stages": {
+    "capture": {
+      "status": "pending",
+      "updated_utc": null,
+      "outputs": [],
+      "depends_on": [],
+      "notes": ""
+    },
+    "segment": {
+      "status": "done",
+      "updated_utc": "2026-11-11T20:10:00Z",
+      "outputs": [
+        {
+          "path": "/home/boosterk1/Projects/rebot_crack_vision/data/predictions/print02.png",
+          "sha256": "9d4c2a75f874e6320ae8bf20b5f3a633a1097b55003449cbc1e79dc4c416b891"
+        }
+      ],
+      "depends_on": [
+        "capture"
+      ],
+      "notes": "live_predictor + crack_filter (accepted components only)"
+    },
+    "paths": {
+      "status": "done",
+      "updated_utc": "2026-11-11T20:10:01Z",
+      "outputs": [
+        {
+          "path": "/home/boosterk1/Projects/rebot_crack_vision/data/skeletons/print02_skeleton.png",
+          "sha256": "9787e5772e1dcd40bf2447131c29c53782dc1453c010e115d57da046191ebbaf"
+        },
+        {
+          "path": "/home/boosterk1/Projects/rebot_crack_vision/data/skeletons/print02_skeleton_overlay.png",
+          "sha256": "806345336e1fe7fc4589e07abc2559b9d4c70d976a38eb68d7cdc3f6abaae998"
+        },
+        {
+          "path": "/home/boosterk1/Projects/rebot_crack_vision/data/skeletons/print02_skeleton_stats.json",
+          "sha256": "972f948a3b84922e54de2dfa5d57b977b3a3798d43833501c7cbb57f95bdac2b"
+        },
+        {
+          "path": "/home/boosterk1/Projects/rebot_crack_vision/data/paths/print02_paths.json",
+          "sha256": "735dcbff01cbe0924ee12c0b0fd28174764d6167608b85d2d101167b435c17ac"
+        },
+        {
+          "path": "/home/boosterk1/Projects/rebot_crack_vision/data/paths/print02_paths_overlay.png",
+          "sha256": "54a59d10a8df959a2bf07fb07b3c6acbbd4dada2eeb7d547505dc2239974f3f2"
+        }
+      ],
+      "depends_on": [
+        "segment"
+      ],
+      "notes": ""
+    },
+    "plan": {
+      "status": "pending",
+      "updated_utc": null,
+      "outputs": [],
+      "depends_on": [
+        "paths"
+      ],
+      "notes": ""
+    },
+    "preview": {
+      "status": "pending",
+      "updated_utc": null,
+      "outputs": [],
+      "depends_on": [
+        "plan"
+      ],
+      "notes": ""
+    },
+    "execute": {
+      "status": "pending",
+      "updated_utc": null,
+      "outputs": [],
+      "depends_on": [
+        "preview"
+      ],
+      "notes": ""
+    }
+  }
+}

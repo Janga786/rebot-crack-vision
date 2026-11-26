@@ -1,0 +1,13 @@
+{
+  "case_id": "print02",
+  "schema_version": 1,
+  "image_height": 480,
+  "image_width": 848,
+  "mask_pixels": 3061,
+  "mask_fraction": 0.007520145440251572,
+  "components_before": 1,
+  "components_after": 1,
+  "min_component_size": 0,
+  "skeleton_pixels": 220,
+  "skeleton_fraction": 0.0005404874213836478
+}

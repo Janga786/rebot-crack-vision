@@ -1,0 +1,88 @@
+######## tr18_ff0b
+== the arm
+run log for 'tr18_ff0b': /home/boosterk1/rebot_setup/runs/traj_tr18_ff0b_first_20261118T214525Z.csv
+traj_tr18_ff0b_first_20261118T214525Z.csv: outcome completed, 132.6 s, slow x2.0, gravity model ON, gains {'j2': [100.0, 4.0], 'j3': [80.0, 4.0]}
+  control loop: median 5.0 ms, p99 18.2, max 32.2 ms (seg -5, chain_hold); 11 gaps over 25 ms (stall abort 50)
+  J2 worst |ref - measured| 30.4 mrad (abort 100)
+  seg  -5 chain_hold                104.1 s  max |err| j1   7.6 j2  15.2 j3  18.9 j4  10.1   holding j1  -4.4 j2  +4.4 j3 +13.5 j4  -1.3
+  seg  -4 wait_go                     3.0 s  max |err| j1   0.1 j2   2.9 j3  23.1 j4   4.8   holding j1  +0.1 j2  +2.9 j3 +23.1 j4  +4.8
+  seg  -3 to_zero                     3.0 s  max |err| j1   0.1 j2   2.9 j3  23.1 j4  15.9
+  seg  -1 settle                      1.0 s  max |err| j1   0.1 j2   1.2 j3   6.5 j4  11.9
+  seg   0 path                      124.6 s  max |err| j1  10.0 j2  30.4 j3  25.0 j4  21.1
+  seg   1 final_hold,path           117.3 s  max |err| j1  10.0 j2   8.4 j3  25.0 j4  10.1   holding j1 +10.0 j2  +4.0 j3 +25.0 j4  +4.4
+  torque peaks N m: j1 1.43, j2 10.93, j3 10.87, j4 2.46, j5 0.26, j6 0.37
+  ** loop gap 32 ms: over 60 % of the 50 ms stall abort **
+== trace accuracy (camera only)
+trace_accuracy: 43 of 46 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 28 frames: cross-track to the true centreline median 4.35 mm, p95 8.4, max 9.81; above the plate top min 35.1 mm, median 39.3; crack arc [18.6, 149.9] mm
+  all frames, 43 frames: cross-track to the true centreline median 4.32 mm, p95 29.1, max 32.26; above the plate top min 35.1 mm, median 46.3; crack arc [18.6, 149.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_ff0b/trace_accuracy.json, /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_ff0b/trace_accuracy.png
+######## tr18_fric
+== the arm
+run log for 'tr18_fric': /home/boosterk1/rebot_setup/runs/traj_tr18_fric_first_20261118T214809Z.csv
+traj_tr18_fric_first_20261118T214809Z.csv: outcome completed, 126.9 s, slow x2.0, gravity model ON, gains {'j2': [100.0, 4.0], 'j3': [80.0, 4.0]}
+  control loop: median 5.0 ms, p99 17.1, max 30.8 ms (seg -5, chain_hold); 5 gaps over 25 ms (stall abort 50)
+  J2 worst |ref - measured| 13.0 mrad (abort 100)
+  seg  -5 chain_hold                 98.2 s  max |err| j1   2.4 j2   4.8 j3  36.2 j4  32.2   holding j1  +0.4 j2  -0.7 j3  +3.2 j4  -0.5
+  seg  -4 wait_go                     3.6 s  max |err| j1   0.1 j2   2.9 j3  21.2 j4   7.4   holding j1  +0.1 j2  +2.9 j3 +21.2 j4  +7.1
+  seg  -3 to_zero                     3.0 s  max |err| j1   0.1 j2   2.9 j3  21.3 j4  13.6
+  seg  -1 settle                      1.0 s  max |err| j1   0.1 j2   1.1 j3   6.5 j4  11.9
+  seg   0 path                      118.2 s  max |err| j1   6.6 j2  13.0 j3  46.3 j4  33.3
+  seg   1 final_hold,path           110.9 s  max |err| j1   4.3 j2   3.6 j3  39.7 j4  32.2   holding j1  +4.3 j2  +3.6 j3 +24.6 j4  +5.9
+  torque peaks N m: j1 1.58, j2 10.8, j3 12.77, j4 2.57, j5 0.23, j6 0.65
+  ** loop gap 31 ms: over 60 % of the 50 ms stall abort **
+== trace accuracy (camera only)
+trace_accuracy: 41 of 42 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 27 frames: cross-track to the true centreline median 1.5 mm, p95 3.93, max 4.51; above the plate top min 35.4 mm, median 39.8; crack arc [19.1, 149.9] mm
+  all frames, 41 frames: cross-track to the true centreline median 2.1 mm, p95 30.45, max 32.13; above the plate top min 35.4 mm, median 44.0; crack arc [19.1, 149.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_fric/trace_accuracy.json, /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_fric/trace_accuracy.png
+######## tr18_obs
+== the arm
+run log for 'tr18_obs': /home/boosterk1/rebot_setup/runs/traj_tr18_obs_first_20261118T215421Z.csv
+traj_tr18_obs_first_20261118T215421Z.csv: outcome completed, 145.8 s, slow x2.0, gravity model ON, gains {'j2': [100.0, 4.0], 'j3': [80.0, 4.0]}
+  control loop: median 5.0 ms, p99 16.9, max 31.8 ms (seg -5, chain_hold); 4 gaps over 25 ms (stall abort 50)
+  J2 worst |ref - measured| 13.8 mrad (abort 100)
+  seg  -5 chain_hold                118.0 s  max |err| j1   1.8 j2   4.6 j3   7.0 j4   2.1   holding j1  +0.1 j2  -1.3 j3  -3.4 j4  +0.8
+  seg  -4 wait_go                     1.6 s  max |err| j1   0.0 j2   3.6 j3  21.2 j4   7.4   holding j1  +0.0 j2  +3.6 j3 +21.2 j4  +7.4
+  seg  -3 to_zero                     3.0 s  max |err| j1   0.0 j2   3.6 j3  21.2 j4  13.7
+  seg  -1 settle                      1.0 s  max |err| j1   0.0 j2   1.9 j3   6.9 j4  11.8
+  seg   0 path                      139.2 s  max |err| j1   5.3 j2  13.8 j3  21.3 j4  13.6
+  seg   1 final_hold,path           131.8 s  max |err| j1   0.4 j2   4.6 j3  20.8 j4   4.8   holding j1  +0.0 j2  +2.1 j3 +20.8 j4  +4.8
+  torque peaks N m: j1 1.47, j2 11.17, j3 10.39, j4 2.45, j5 0.29, j6 0.2
+  ** loop gap 32 ms: over 60 % of the 50 ms stall abort **
+== trace accuracy (camera only)
+trace_accuracy: 45 of 52 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 28 frames: cross-track to the true centreline median 7.19 mm, p95 9.4, max 9.99; above the plate top min 34.6 mm, median 38.4; crack arc [18.6, 149.9] mm
+  all frames, 45 frames: cross-track to the true centreline median 7.65 mm, p95 26.07, max 33.25; above the plate top min 34.6 mm, median 40.6; crack arc [18.6, 150.4] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_obs/trace_accuracy.json, /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_obs/trace_accuracy.png
+######## tr18_tilt30
+== the arm
+arm_run_summary: 'tr18_tilt30' fits 2 different runs in /home/boosterk1/rebot_setup/runs: traj_tr18_tilt30_first, traj_tr18_tilt30_laws_first; give the full run name or the file's path
+== trace accuracy (camera only)
+trace_accuracy: 23 of 33 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 15 frames: cross-track to the true centreline median 4.37 mm, p95 5.45, max 5.48; above the plate top min 43.8 mm, median 46.5; crack arc [52.4, 143.5] mm
+  all frames, 23 frames: cross-track to the true centreline median 4.97 mm, p95 28.74, max 30.21; above the plate top min 43.8 mm, median 47.6; crack arc [35.5, 149.9] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_tilt30/trace_accuracy.json, /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_tilt30/trace_accuracy.png
+######## tr18_tilt30_laws
+== the arm
+run log for 'tr18_tilt30_laws': /home/boosterk1/rebot_setup/runs/traj_tr18_tilt30_laws_first_20261118T220006Z.csv
+traj_tr18_tilt30_laws_first_20261118T220006Z.csv: outcome completed, 111.2 s, slow x2.0, gravity model ON, gains {'j2': [100.0, 4.0], 'j3': [80.0, 4.0]}
+  control loop: median 5.0 ms, p99 17.9, max 27.4 ms (seg -5, chain_hold); 6 gaps over 25 ms (stall abort 50)
+  J2 worst |ref - measured| 9.8 mrad (abort 100)
+  seg  -5 chain_hold                 87.5 s  max |err| j1   2.6 j2   2.9 j3   6.6 j4   2.4   holding j1  -0.2 j2  -0.3 j3  -0.6 j4  -0.2
+  seg  -4 wait_go                     1.9 s  max |err| j1   0.0 j2   2.1 j3  21.2 j4   7.4   holding j1  -0.0 j2  +2.1 j3 +21.2 j4  +7.4
+  seg  -3 to_zero                     3.0 s  max |err| j1   0.0 j2   2.1 j3  21.2 j4  15.0
+  seg  -1 settle                      1.0 s  max |err| j1   0.0 j2   1.1 j3   6.9 j4  13.4
+  seg   0 path                      104.3 s  max |err| j1   7.2 j2   9.8 j3  21.2 j4  13.7
+  seg   1 final_hold,path            97.0 s  max |err| j1   0.8 j2   2.7 j3  19.3 j4   7.8   holding j1  -0.4 j2  +1.7 j3 +19.3 j4  +7.8
+  torque peaks N m: j1 1.42, j2 6.64, j3 10.4, j4 2.53, j5 0.29, j6 0.21
+== trace accuracy (camera only)
+trace_accuracy: 22 of 32 trace frames registered (fingertip: end_effector.handeye_20261115.yaml tool.observed_in_camera_optical_m)
+  at hover (the trace itself), 15 frames: cross-track to the true centreline median 0.98 mm, p95 2.75, max 4.43; above the plate top min 43.4 mm, median 45.6; crack arc [48.7, 149.0] mm
+  all frames, 22 frames: cross-track to the true centreline median 1.12 mm, p95 30.62, max 33.24; above the plate top min 43.4 mm, median 46.3; crack arc [36.4, 149.5] mm
+  (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
+  -> /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_tilt30_laws/trace_accuracy.json, /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_tilt30_laws/trace_accuracy.png

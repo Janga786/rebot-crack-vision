@@ -1,0 +1,20 @@
+traj_print02_trace_20261111T2011 crack-ws rows 518
+   min tip z: planned (CAD ee, ref) 136.6 mm | fitted ee at ref 117.7 mm | fitted ee at measured 104.0 mm (t=24.8)  [plate top ~ +14.6 mm]
+   gripper_link z min: ref 136.6 mm, measured 118.4 mm (guard floor now 70 mm)
+   tip displacement measured-vs-ref (fitted ee): median 10.1, max 16.4 mm; vertical (meas-ref) min -15.6 mm
+traj_spec03_first_20261111T21163 crack-ws rows 1043
+   min tip z: planned (CAD ee, ref) 58.4 mm | fitted ee at ref 43.1 mm | fitted ee at measured 25.0 mm (t=66.2)  [plate top ~ +14.6 mm]
+   gripper_link z min: ref 58.4 mm, measured 36.8 mm (guard floor now 70 mm)
+   tip displacement measured-vs-ref (fitted ee): median 12.9, max 21.8 mm; vertical (meas-ref) min -18.7 mm
+traj_spec04_first_20261111T21252 crack-ws rows 1023
+   min tip z: planned (CAD ee, ref) 57.6 mm | fitted ee at ref 42.1 mm | fitted ee at measured 24.8 mm (t=75.1)  [plate top ~ +14.6 mm]
+   gripper_link z min: ref 57.6 mm, measured 37.3 mm (guard floor now 70 mm)
+   tip displacement measured-vs-ref (fitted ee): median 13.3, max 20.8 mm; vertical (meas-ref) min -17.8 mm
+traj_spec02_first_20261111T21081 crack-ws rows 319
+   min tip z: planned (CAD ee, ref) 48.2 mm | fitted ee at ref 34.1 mm | fitted ee at measured 21.2 mm (t=32.4)  [plate top ~ +14.6 mm]
+   gripper_link z min: ref 48.2 mm, measured 33.8 mm (guard floor now 70 mm)
+   tip displacement measured-vs-ref (fitted ee): median 10.3, max 18.7 mm; vertical (meas-ref) min -15.8 mm
+traj_search_20261111T200638Z crack-ws rows 1503
+   min tip z: planned (CAD ee, ref) 157.8 mm | fitted ee at ref 137.0 mm | fitted ee at measured 117.2 mm (t=63.1)  [plate top ~ +14.6 mm]
+   gripper_link z min: ref 157.8 mm, measured 126.6 mm (guard floor now 70 mm)
+   tip displacement measured-vs-ref (fitted ee): median 14.7, max 27.8 mm; vertical (meas-ref) min -27.7 mm

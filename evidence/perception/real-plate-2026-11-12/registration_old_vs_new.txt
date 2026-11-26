@@ -1,0 +1,24 @@
+scan_print02     pattern  FAIL 60 dark blobs found, but no four of them match the plate's fiducial pattern within 4.0 mm: are all four holes 
+scan_print02     outline  OK outline+fiducials    reproj  0.88px plane 0.4675224737344715 cam_h  24.3cm warn 0 []
+scan_spec02      pattern  FAIL 60 dark blobs found, but no four of them match the plate's fiducial pattern within 4.0 mm: are all four holes 
+scan_spec02      outline  OK outline+fiducials    reproj  1.03px plane 0.1743550797916896 cam_h  13.5cm warn 0 []
+scan_spec03      pattern  FAIL 60 dark blobs found, but no four of them match the plate's fiducial pattern within 4.0 mm: are all four holes 
+scan_spec03      outline  OK outline+fiducials    reproj  0.91px plane 0.2575060726619079 cam_h  18.6cm warn 0 []
+scan_spec04      pattern  FAIL 60 dark blobs found, but no four of them match the plate's fiducial pattern within 4.0 mm: are all four holes 
+scan_spec04      outline  OK outline+fiducials    reproj  1.01px plane 0.2634785661831937 cam_h  18.6cm warn 0 []
+stop_spec01_0    pattern  FAIL the four blobs fit the plate's fiducial pattern only to 1.16 mm (limit 1.0 mm): one of them is probably not a 
+stop_spec01_0    outline  OK outline+fiducials    reproj  0.80px plane 0.4553157682538844 cam_h  23.5cm warn 0 []
+stop_spec02_0    pattern  OK pnp+plane            reproj  0.82px plane 0.4520116665984211 cam_h  23.5cm warn 0 []
+stop_spec02_0    outline  OK outline+fiducials    reproj  0.95px plane 0.45161631140937486 cam_h  23.5cm warn 0 []
+stop_spec03_0    pattern  OK pnp+plane            reproj  0.72px plane 0.48558583740123024 cam_h  23.6cm warn 0 []
+stop_spec03_0    outline  OK outline+fiducials    reproj  0.78px plane 0.48682763637790777 cam_h  23.6cm warn 0 []
+stop_spec03_1    pattern  OK pnp+plane            reproj  1.08px plane 0.3992818031611354 cam_h  23.5cm warn 0 []
+stop_spec03_1    outline  OK outline+fiducials    reproj  1.08px plane 0.39883710444724446 cam_h  23.5cm warn 0 []
+stop_spec03_2    pattern  FAIL 60 dark blobs found, but no four of them match the plate's fiducial pattern within 4.0 mm: are all four holes 
+stop_spec03_2    outline  OK outline+fiducials    reproj  1.23px plane 0.40113372154488963 cam_h  23.7cm warn 0 []
+stop_spec04_0    pattern  FAIL 60 dark blobs found, but no four of them match the plate's fiducial pattern within 4.0 mm: are all four holes 
+stop_spec04_0    outline  OK outline+fiducials    reproj  0.79px plane 0.490036836403925 cam_h  23.5cm warn 0 []
+stop_spec04_1    pattern  FAIL 60 dark blobs found, but no four of them match the plate's fiducial pattern within 4.0 mm: are all four holes 
+stop_spec04_1    outline  OK outline+fiducials    reproj  1.08px plane 0.3960766728491049 cam_h  23.4cm warn 0 []
+stop_spec04_2    pattern  FAIL 60 dark blobs found, but no four of them match the plate's fiducial pattern within 4.0 mm: are all four holes 
+stop_spec04_2    outline  OK outline+fiducials    reproj  1.23px plane 0.45368946893314194 cam_h  23.8cm warn 0 []

@@ -1,0 +1,21 @@
+{
+ "file": "/home/boosterk1/rebot_setup/runs/chain_plate_a_20261115T010104Z/seg_001.json",
+ "problems": [],
+ "sha256": "7fbc77cbca987971e1779985c51082ebd399c6d8d93a68ebc564b48da2fa47ae",
+ "n_points": 47,
+ "purpose": "test",
+ "join_rad": 0.0,
+ "guard": {
+  "n_ticks": 1111,
+  "min_keepout_m": 0.06334926796601859,
+  "warnings": [],
+  "return_min_keepout_m": 0.04074105378771002
+ },
+ "duration_s": 4.555,
+ "kinds": [
+  [
+   "trajectory",
+   4.555
+  ]
+ ]
+}

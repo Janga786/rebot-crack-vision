@@ -1,0 +1,224 @@
+{
+ "schema": "crackvision.first_run_preflight/1",
+ "created_utc": "2026-11-15T01:21:44Z",
+ "stamp": "20261115T012019Z",
+ "verdict": "GO",
+ "fails": [],
+ "warns": [
+  "D405 capture"
+ ],
+ "root": "/home/boosterk1/Projects/rebot_crack_vision",
+ "runner": "/home/boosterk1/rebot_setup",
+ "camera_checked": true,
+ "rehearsed": true,
+ "checks": [
+  {
+   "name": "env",
+   "status": "PASS",
+   "reason": "17 checks pass (python 3.11.16, torch 2.14.0+cu126, NVIDIA GeForce RTX 3090)",
+   "fix": "",
+   "data": {}
+  },
+  {
+   "name": "model",
+   "status": "PASS",
+   "reason": "255.7 MB checkpoint + plans/dataset",
+   "fix": "",
+   "data": {}
+  },
+  {
+   "name": "guard approval",
+   "status": "PASS",
+   "reason": "approved by Janga786 at 2026-11-15T01:17:55+00:00",
+   "fix": "",
+   "data": {
+    "approval": {
+     "config_sha256": "38b8c501c779d345b8683227d5f3e4399500b16adbbe8372178ee58abf4436ae",
+     "urdf_sha256": "697012de95acb99bda4a257d327c955a174a5b528dbefd2e9a9aafc1851e5c5b",
+     "approved_by": "Janga786",
+     "approved_at": "2026-11-15T01:17:55+00:00",
+     "note": "2026-11-15 approved by the operator in chat ('Lets do option A now ... half the distance ... would be safe', then 'go' after the diff was shown): gripper_link floor z_min 0.07 -> 0.045 m to trace ~3 cm over the plate (spec06 at 0.07: fingertip measured 58-61 mm over the plate top); previous approval cf0298c5"
+    }
+   }
+  },
+  {
+   "name": "guard hooks",
+   "status": "PASS",
+   "reason": "rebot OK, lerobot OK (motorbridge patched, config loads)",
+   "fix": "",
+   "data": {
+    "hook_status": {
+     "rebot": "OK",
+     "lerobot": "OK"
+    }
+   }
+  },
+  {
+   "name": "runner files",
+   "status": "PASS",
+   "reason": "demo_move.py 2026-11-11.2; sha256 run-trajectory.sh 699a2d69f798, demo_move.py 03962b3ad494 (all in the JSON)",
+   "fix": "",
+   "data": {
+    "sha256": {
+     "run-trajectory.sh": "699a2d69f7985f5a5e81aa3115e335231c5797c865b2f50245dd1f1198039d9a",
+     "demo_move.py": "03962b3ad494c0f0d23ba40ce6b7ceaef141489fa1bc1232747634cc70f213f6",
+     "first_move_j1.py": "5f66524a832e1c751ec57d58a9095c9cea8fbe81e7a5921b358295f377d48498",
+     "gravity.py": "8400f5b45283738e82b105b5fcf6491fe03a32a12d3bec4ed94910049ec6801f",
+     "fakebus.py": "43e54371e0c3e719edb091c072655ce9fc84226fd0541e27bc5db0ddd6773e42"
+    },
+    "demo_move_version": "2026-11-11.2",
+    "runner_dir": "/home/boosterk1/rebot_setup"
+   }
+  },
+  {
+   "name": "arm idle",
+   "status": "PASS",
+   "reason": "no runner, demo, LeRobot or motor tool running; USB2CAN connected (/dev/ttyACM0; not opened here)",
+   "fix": "",
+   "data": {
+    "tty_acm": [
+     "/dev/ttyACM0"
+    ]
+   }
+  },
+  {
+   "name": "stale files",
+   "status": "PASS",
+   "reason": "removed arm_state.json",
+   "fix": "",
+   "data": {
+    "removed": [
+     "/home/boosterk1/rebot_setup/runs/arm_state.json"
+    ]
+   }
+  },
+  {
+   "name": "disk",
+   "status": "PASS",
+   "reason": "77 GB free",
+   "fix": "",
+   "data": {
+    "free_gb": 77.3
+   }
+  },
+  {
+   "name": "camera free",
+   "status": "PASS",
+   "reason": "no other process has the D405 open (7 device nodes checked)",
+   "fix": "",
+   "data": {}
+  },
+  {
+   "name": "D405",
+   "status": "PASS",
+   "reason": "serial <D405-serial-redacted>, USB 3.2, firmware 5.15.1.55 (5.17 not needed for this run)",
+   "fix": "",
+   "data": {
+    "device": {
+     "name": "RealSense D405",
+     "serial": "<D405-serial-redacted>",
+     "firmware": "5.15.1.55",
+     "recommended_firmware": "unknown",
+     "product_line": "D400",
+     "product_id": "0B5B",
+     "usb_type": "3.2"
+    },
+    "lsusb": true
+   }
+  },
+  {
+   "name": "D405 capture",
+   "status": "WARN",
+   "reason": "30 frames 848x480@30, 30.0 fps, validate_recording WARN; scene at 110 cm: WARN invalid_depth_fraction: mean=23.9% max=26.1% (worst frame_index=21)",
+   "fix": "see the validator's hints: ./env.sh python scripts/validate_recording.py /home/boosterk1/Projects/rebot_crack_vision/data/recordings/preflight_20261115T012019Z",
+   "data": {
+    "frames": 30,
+    "seconds": 0.97,
+    "fps": 29.99,
+    "resolution": "848x480@30",
+    "validation": "WARN",
+    "validation_problems": [
+     "WARN invalid_depth_fraction: mean=23.9% max=26.1% (worst frame_index=21)"
+    ],
+    "median_depth_m": 1.098,
+    "valid_depth_fraction": 0.761,
+    "recording": "/home/boosterk1/Projects/rebot_crack_vision/data/recordings/preflight_20261115T012019Z"
+   }
+  },
+  {
+   "name": "search.json",
+   "status": "PASS",
+   "reason": "regenerated; rehearsed x1 and x2: completed, no guard fault, keep-out >= 41 mm",
+   "fix": "",
+   "data": {
+    "sha256": "f13b077ba92b83220ff286d269c3b6f6d54cb25d2bf4cb7cd0106748c18327c1",
+    "rehearsals": {
+     "x1": {
+      "rc": 0,
+      "outcome": "completed",
+      "completed": true,
+      "keepout_mm": 41,
+      "max_gap_ms": 14.0,
+      "summary": "/home/boosterk1/rebot_setup/runs_sim/traj_search_20261115T012031Z_SIM.json",
+      "refusals": []
+     },
+     "x2": {
+      "rc": 0,
+      "outcome": "completed",
+      "completed": true,
+      "keepout_mm": 41,
+      "max_gap_ms": 14.0,
+      "summary": "/home/boosterk1/rebot_setup/runs_sim/traj_search_20261115T012047Z_SIM.json",
+      "refusals": []
+     }
+    }
+   }
+  },
+  {
+   "name": "scan.json",
+   "status": "PASS",
+   "reason": "regenerated; rehearsed x1 and x2: completed, no guard fault, keep-out >= 41 mm",
+   "fix": "",
+   "data": {
+    "sha256": "ac35db36bc68ac2ed01c8cc5a291c16df8962e5950ae520beaee89a256bc9d46",
+    "rehearsals": {
+     "x1": {
+      "rc": 0,
+      "outcome": "completed",
+      "completed": true,
+      "keepout_mm": 41,
+      "max_gap_ms": 14.0,
+      "summary": "/home/boosterk1/rebot_setup/runs_sim/traj_scan_20261115T012118Z_SIM.json",
+      "refusals": []
+     },
+     "x2": {
+      "rc": 0,
+      "outcome": "completed",
+      "completed": true,
+      "keepout_mm": 41,
+      "max_gap_ms": 14.0,
+      "summary": "/home/boosterk1/rebot_setup/runs_sim/traj_scan_20261115T012127Z_SIM.json",
+      "refusals": []
+     }
+    }
+   }
+  },
+  {
+   "name": "print PDF",
+   "status": "PASS",
+   "reason": "data/crack_targets/crack_prints.pdf (2.3 MB); print #1 (the single crack) = page 1, fit to page, matte",
+   "fix": "",
+   "data": {
+    "path": "/home/boosterk1/Projects/rebot_crack_vision/data/crack_targets/crack_prints.pdf",
+    "sha256": "14654d8cedafe6928428db49600647a5fe27d0370817034adb5771ed128ac630"
+   }
+  },
+  {
+   "name": "crack gate",
+   "status": "PASS",
+   "reason": "crack_filter.crack_trace: true (mean p >= 0.8, length >= 10.0 mm, width <= 10.0 mm, [0.07, 0.5] m)",
+   "fix": "",
+   "data": {}
+  }
+ ]
+}

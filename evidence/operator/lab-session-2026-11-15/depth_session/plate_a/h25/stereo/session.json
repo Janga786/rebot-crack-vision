@@ -1,0 +1,89 @@
+{
+ "schema": "crackvision.stereo_capture/1",
+ "utc": "2026-11-15T01:02:12Z",
+ "device": {
+  "name": "RealSense D405",
+  "serial": "<D405-serial-redacted>",
+  "firmware": "5.15.1.55",
+  "usb": "3.2"
+ },
+ "width": 848,
+ "height": 480,
+ "fps": 30,
+ "intrinsics": {
+  "width": 848,
+  "height": 480,
+  "fx": 437.537841796875,
+  "fy": 437.537841796875,
+  "ppx": 419.4880676269531,
+  "ppy": 242.87135314941406,
+  "model": "brown_conrady",
+  "coeffs": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "baseline_m": 0.017885075882077217,
+ "depth_scale": 9.999999747378752e-05,
+ "options_before": {
+  "enable_auto_exposure": 1.0,
+  "exposure": 33000.0,
+  "gain": 16.0,
+  "depth_units": 9.999999747378752e-05,
+  "visual_preset": 0.0,
+  "hdr_enabled": 0.0
+ },
+ "options_restored": {
+  "exposure": 33000.0,
+  "enable_auto_exposure": 1.0
+ },
+ "options_after": {
+  "enable_auto_exposure": 1.0,
+  "exposure": 33000.0,
+  "gain": 16.0,
+  "depth_units": 9.999999747378752e-05,
+  "visual_preset": 0.0,
+  "hdr_enabled": 0.0
+ },
+ "post_restore_frame_ok": true,
+ "restore_errors": {},
+ "sets": [
+  {
+   "name": "auto",
+   "frames": 15,
+   "exposure_us": 31979.0,
+   "exposure_from": "frame metadata",
+   "gain": 16.0,
+   "auto_exposure": true,
+   "left_median_grey": 25.0,
+   "left_saturated_fraction": 0.0
+  },
+  {
+   "name": "exp_x4",
+   "frames": 15,
+   "exposure_us": 127916.0,
+   "exposure_from": "frame metadata",
+   "gain": 16.0,
+   "auto_exposure": false,
+   "left_median_grey": 36.0,
+   "left_saturated_fraction": 0.0,
+   "factor": 4.0,
+   "exposure_requested_us": 127916.0
+  },
+  {
+   "name": "exp_x8",
+   "frames": 15,
+   "exposure_us": 165000.0,
+   "exposure_from": "frame metadata",
+   "gain": 16.0,
+   "auto_exposure": false,
+   "left_median_grey": 42.0,
+   "left_saturated_fraction": 0.0,
+   "factor": 8.0,
+   "exposure_requested_us": 165000.0
+  }
+ ]
+}

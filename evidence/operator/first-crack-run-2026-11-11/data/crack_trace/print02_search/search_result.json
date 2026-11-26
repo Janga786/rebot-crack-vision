@@ -1,0 +1,285 @@
+{
+  "schema": "crackvision.crack_search/1",
+  "case": "print02",
+  "stops_planned": 6,
+  "stops_done": 6,
+  "found": true,
+  "partial": false,
+  "skipped": [],
+  "camera_dropouts": [],
+  "results": [
+    {
+      "stop": 0,
+      "camera_m": [
+        0.26,
+        -0.15,
+        0.25
+      ],
+      "crack_px": 2967,
+      "located": {
+        "crack_px": 2967,
+        "centroid_px": [
+          233.0,
+          223.5
+        ],
+        "depth_m": 0.2434,
+        "target_base_m": [
+          0.31,
+          -0.0603,
+          -0.0179
+        ],
+        "touches_border": false,
+        "extent_base_m": 0.113,
+        "component": 1,
+        "score": 121.34,
+        "length_mm": 131.6,
+        "width_mm": 7.03,
+        "mean_p": 0.922
+      },
+      "crack_filter": {
+        "argmax_px": 2991,
+        "argmax_components": 1,
+        "candidate_px": 2967,
+        "candidate_components": 1,
+        "accepted_components": 1,
+        "accepted_px": 2967,
+        "depth": "used",
+        "gray": "used",
+        "vote": true,
+        "gates_skipped": [],
+        "best_id": 1
+      }
+    },
+    {
+      "stop": 1,
+      "camera_m": [
+        0.26,
+        0.0,
+        0.25
+      ],
+      "crack_px": 2816,
+      "located": {
+        "crack_px": 2816,
+        "centroid_px": [
+          438.5,
+          114.6
+        ],
+        "depth_m": 0.2347,
+        "target_base_m": [
+          0.3289,
+          -0.0158,
+          0.0048
+        ],
+        "touches_border": false,
+        "extent_base_m": 0.118,
+        "component": 1,
+        "score": 137.43,
+        "length_mm": 148.9,
+        "width_mm": 5.48,
+        "mean_p": 0.923
+      },
+      "crack_filter": {
+        "argmax_px": 4741,
+        "argmax_components": 3,
+        "candidate_px": 4474,
+        "candidate_components": 2,
+        "accepted_components": 1,
+        "accepted_px": 2816,
+        "depth": "used",
+        "gray": "used",
+        "vote": true,
+        "gates_skipped": [],
+        "best_id": 1
+      }
+    },
+    {
+      "stop": 2,
+      "camera_m": [
+        0.26,
+        0.15,
+        0.25
+      ],
+      "crack_px": 2511,
+      "located": {
+        "crack_px": 2511,
+        "centroid_px": [
+          649.7,
+          240.7
+        ],
+        "depth_m": 0.2445,
+        "target_base_m": [
+          0.3248,
+          0.0353,
+          -0.0084
+        ],
+        "touches_border": false,
+        "extent_base_m": 0.1,
+        "component": 1,
+        "score": 110.02,
+        "length_mm": 123.9,
+        "width_mm": 6.37,
+        "mean_p": 0.888
+      },
+      "crack_filter": {
+        "argmax_px": 2526,
+        "argmax_components": 1,
+        "candidate_px": 2511,
+        "candidate_components": 1,
+        "accepted_components": 1,
+        "accepted_px": 2511,
+        "depth": "used",
+        "gray": "used",
+        "vote": true,
+        "gates_skipped": [],
+        "best_id": 1
+      }
+    },
+    {
+      "stop": 3,
+      "camera_m": [
+        0.36,
+        0.15,
+        0.25
+      ],
+      "crack_px": 140,
+      "located": {
+        "crack_px": 140,
+        "centroid_px": [
+          797.1,
+          6.9
+        ],
+        "depth_m": 0.209,
+        "target_base_m": [
+          0.5272,
+          0.0271,
+          0.0178
+        ],
+        "touches_border": true,
+        "extent_base_m": 0.015,
+        "component": 1,
+        "score": 11.13,
+        "length_mm": 12.7,
+        "width_mm": 2.53,
+        "mean_p": 0.876
+      },
+      "crack_filter": {
+        "argmax_px": 3086,
+        "argmax_components": 3,
+        "candidate_px": 2817,
+        "candidate_components": 2,
+        "accepted_components": 1,
+        "accepted_px": 140,
+        "depth": "used",
+        "gray": "used",
+        "vote": true,
+        "gates_skipped": [],
+        "best_id": 1
+      }
+    },
+    {
+      "stop": 4,
+      "camera_m": [
+        0.36,
+        0.0,
+        0.25
+      ],
+      "crack_px": 3246,
+      "located": {
+        "crack_px": 3246,
+        "centroid_px": [
+          441.3,
+          283.1
+        ],
+        "depth_m": 0.2472,
+        "target_base_m": [
+          0.3287,
+          -0.0104,
+          -0.0222
+        ],
+        "touches_border": false,
+        "extent_base_m": 0.116,
+        "component": 1,
+        "score": 128.52,
+        "length_mm": 140.0,
+        "width_mm": 7.46,
+        "mean_p": 0.918
+      },
+      "crack_filter": {
+        "argmax_px": 5476,
+        "argmax_components": 5,
+        "candidate_px": 5396,
+        "candidate_components": 3,
+        "accepted_components": 1,
+        "accepted_px": 3246,
+        "depth": "used",
+        "gray": "used",
+        "vote": true,
+        "gates_skipped": [],
+        "best_id": 1
+      }
+    },
+    {
+      "stop": 5,
+      "camera_m": [
+        0.36,
+        -0.15,
+        0.25
+      ],
+      "crack_px": 2964,
+      "located": {
+        "crack_px": 2964,
+        "centroid_px": [
+          308.7,
+          349.8
+        ],
+        "depth_m": 0.2728,
+        "target_base_m": [
+          0.3214,
+          -0.0515,
+          -0.0385
+        ],
+        "touches_border": false,
+        "extent_base_m": 0.129,
+        "component": 1,
+        "score": 134.28,
+        "length_mm": 147.4,
+        "width_mm": 7.87,
+        "mean_p": 0.911
+      },
+      "crack_filter": {
+        "argmax_px": 4922,
+        "argmax_components": 7,
+        "candidate_px": 2964,
+        "candidate_components": 1,
+        "accepted_components": 1,
+        "accepted_px": 2964,
+        "depth": "used",
+        "gray": "used",
+        "vote": true,
+        "gates_skipped": [],
+        "best_id": 1
+      }
+    }
+  ],
+  "best_stop": 1,
+  "target_base_m": [
+    0.3289,
+    -0.0158,
+    0.0048
+  ],
+  "normal_base": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "crack_px": 2816,
+  "extent_base_m": 0.118,
+  "touches_border": false,
+  "crack_filter": true,
+  "component": 1,
+  "score": 137.43,
+  "length_mm": 148.9,
+  "width_mm": 5.48,
+  "mean_p": 0.923,
+  "note": "target = centroid of the best accepted crack component (crack_filter), lifted with the surface depth around it and the measured pose; stops ranked by that component's score; the surface is assumed horizontal (table)"
+}
