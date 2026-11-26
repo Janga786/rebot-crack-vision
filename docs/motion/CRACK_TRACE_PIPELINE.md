@@ -1,5 +1,7 @@
 # CRACK_TRACE_PIPELINE.md — show trajectories, and the camera-to-trace pipeline (2026-10-23)
 
+> **Status note, 2026-11-26.** This document was written on 2026-10-23, before the pipeline ran on the arm. It has since run on the powered arm: first complete search, scan and trace on 2026-11-11, and repeated on 2026-11-15, 11-18 and 11-21 (`evidence/operator/`). Statements below such as "nothing here has run on the powered arm yet" describe that earlier date.
+
 Two things are built on the guarded runner that already moves the arm (`~/rebot_setup/run-trajectory.sh` →
 `demo_move.py`, arm_guard in front of every motor command, [FIRST_GUARDED_RUN.md](FIRST_GUARDED_RUN.md)):
 
@@ -130,6 +132,11 @@ reasoning: [CRACK_SELECTION_RESEARCH.md](../perception/CRACK_SELECTION_RESEARCH.
 | dark ridge | >= 50 % of skeleton pixels on a black-hat response >= 8 grey levels | grey image |
 | stable | pixel in >= 2 of the 3 sharpest burst frames | burst |
 | joint / seam | tortuosity <= 1.08, width CV <= 0.30, width >= 2 px: **flagged, not rejected** (`joint_reject: false`) | - |
+| printed text (2026-11-05) | straight (sideways spread <= 0.42 of its thickness) and its darkness interrupted >= 0.40 times per row height along its own axis: rejected `text_like` (`text_veto: true`) | grey image |
+| groove (2026-11-05) | interior against the ring plane, threshold 3 x the measured depth noise (>= 1 mm): `verified` / `flat` / `raised` / `unverified`. **Off by default** (`groove_filter: false`: a crack printed on paper has no groove); on, `flat` and `raised` are rejected, unverified ones only flagged `depth_unverified` | depth |
+
+The last two rows and their measurements: [OVERNIGHT_2026-11-05.md](../OVERNIGHT_2026-11-05.md) §5 (the 2026-10-30
+search picked the printed caption under the crack photo; with the text row it is rejected at all four stops).
 
 A gate without its input (no depth map) is skipped and named in the table's `gates_skipped`; with a depth map, a
 component without valid surface depth around it is rejected. The table (`data/camera/CASE/CASE_components.json`,

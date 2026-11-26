@@ -731,6 +731,8 @@ only (values `{0,1}`); the `segment` run-state entry is marked done with that fi
 changes). `crack_filter.find_case_table(root, case)` looks in `data/camera/{case}/`, then
 `data/skeletons/`.
 
+**2026-11-05 additions** (text and groove gates): §20.1.
+
 **crack_trace additions.** `search-capture` writes `stop_NN_components.json` per stop; each
 `results[].located` gains `component`, `score`, `length_mm`, `width_mm`, `mean_p`, `results[]` gains
 `crack_filter` (the summary); `search_result.json` gains `crack_filter` (bool) and, when true, the best
@@ -3588,5 +3590,97 @@ ros2_ws/install/setup.bash` (§11.10's invocation convention), never under `./en
 `trajectory_check` back under `./env.sh`) — OPS-01's sequencer invokes each sub-step with whichever
 environment that sub-step's own contract (cited in §19.1) already requires, never a third, OPS-01-
 specific environment.
+
+---
+
+## 20. Perception additions of 2026-11-05 (text veto, groove test, band-plane lift, specimen evaluation)
+
+Added on branch `perception-overnight-2026-11-05`; measurements and reasoning in
+[`docs/OVERNIGHT_2026-11-05.md`](OVERNIGHT_2026-11-05.md). Nothing in §3.15, §9 or §10 changes meaning; everything
+below is an addition, and each default is stated.
+
+### 20.1 `crackvision.crack_components/1`: new row fields, reasons, flags, parameters
+
+`components[]` rows gain two keys (always present, `null` when their input is missing):
+
+- `text_profile` (needs the grey image): `{straightness, dips_per_h, dip_depth, contrast, height_px, length_px}`
+  from `crackvision.text_veto.axis_profile`: the component's sideways spread in units of its thickness (0.29 = a
+  straight bar), the number of returns toward the background per row height of length along its own axis, how far
+  the typical return goes (0-1), the ink-to-background contrast in grey levels (background = 75th percentile of a
+  ring 2 px to 2 + max(4, thickness) px outside the component), its mean thickness and length. With
+  `text_veto.regions: true` also `row_overlap` (share of the component inside detected text rows).
+- `groove` (needs depth and a ring plane): `{verdict, median_mm, p75_mm, p90_mm, p10_mm, valid_fraction,
+  threshold_mm, dark_width_px}`. Offsets are the component's valid-depth pixels behind the ring plane (+ = farther
+  than the surface). `threshold_mm = max(groove_sigma × depth_noise_k_mm_per_m2 × z², groove_min_mm)`.
+  `verdict`: `verified` (median ≥ threshold, or p75 ≥ threshold and p90 ≥ 2 × threshold), `raised` (median ≤
+  −threshold, or p25 ≤ −threshold and p10 ≤ −2 × threshold), `flat` (neither, and the dark line is at least
+  `groove_min_dark_width_px` wide), `unverified_narrow` (neither, narrower), `unverified_no_depth` (fewer than
+  `groove_min_valid_fraction` of the interior pixels have depth). `dark_width_px` = pixels of the component darker
+  than the midpoint between its 15th-percentile grey level and the ring's 75th, divided by the skeleton length.
+
+`reject_reasons` vocabulary gains `text_like` (with `text_veto: true`, the default: `straightness ≤
+profile_max_straightness`, `dips_per_h ≥ profile_min_dips_per_h`, `dip_depth ≥ profile_min_dip_depth`, `length_px ≥
+profile_min_len_px`; or `row_overlap ≥ veto_overlap`), and, only with `groove_filter: true` (default false):
+`no_groove` (verdict `flat`), `raised`, and with `groove_require_verified: true` also `groove_unverified`.
+`flags` gains `depth_unverified` (verdict `unverified_*`, whether or not the filter is on).
+`summary.gates_skipped` gains `text` (no grey image) and `groove` (no depth).
+
+`params` gains `text_veto`, `groove_filter`, `groove_require_verified`, `groove_sigma`, `groove_min_mm`,
+`groove_min_dark_width_px`, `groove_min_valid_fraction`, `depth_noise_k_mm_per_m2` and `text` (the
+`text_veto.TextParams`, from config section `text_veto:`). `config/project.yaml` `crack_filter:` carries the same
+keys.
+
+### 20.2 `crackvision.paths3d/1`: `path3d.lift_method`
+
+Config `path3d.lift_method`: `annulus` (default: `lift3d.lift_polyline`, §10.3, the document is byte-identical to
+before) or `band_plane` (`crackvision.crack_path3d.lift_polyline_band`). With `band_plane` the per-point fields keep
+their names and meaning with these sources: `p_optical_m` / `p_base_m` = the centerline pixel's ray (the centerline
+smoothed along itself, `crack_path3d.smooth_px`) intersected with a local plane; the plane is a RANSAC fit to the
+valid depth pixels in a band beside the crack (`margin_mm` outside the mask, `band_mm` wide, no mask pixel), one
+plane per `window_mm` of arc length, blended linearly between neighbouring windows; `n_base` = that plane's normal,
+toward the camera; `normal_rms_m` = the plane's inlier rms; `fraction_valid` = 1 or 0; `reason` =
+`no_surface_band` where no window near the point has a plane. Gap interpolation, segments and waypoints (§10.3,
+§10.5) are unchanged. `parameters` gains `lift_method` and `band_plane` (only when not `annulus`).
+
+### 20.3 End-effector file selection
+
+`crackvision.kinematics.end_effector_path()`: `$CRACKVISION_END_EFFECTOR`, else `calibration.end_effector` in
+`config/project.yaml` (repo-relative or absolute), else `config/robot/end_effector.yaml`. A selected file that does
+not exist raises. `load_end_effector()` with no argument, `arm_ik.body_boxes`, `path3d`'s
+`sources.end_effector.sha256_now` and the capture record's `end_effector.path` follow it.
+`crackvision.handeye` writes `config/robot/end_effector.handeye_<UTCdate>.yaml` and never selects it.
+
+### 20.4 Files written by the new tools
+
+| Schema | Written by | Where |
+|---|---|---|
+| `crackvision.specimen/1` | `specimens/generate.py` (read by `crackvision.specimen`) | `specimens/<name>/crack.json` |
+| `crackvision.synthetic_frame/1`, `crackvision.synthetic_set/1` | `crackvision.synth_d405.save_frame`, `tools/make_synthetic_set.py` | `data/synthetic_d405/<set>/<frame>.json` (+ `_color.png`, `_depth.png`, `_gt_mask.png`, `_labels.png`, `_depth_true.npy`), `manifest.json` |
+| `crackvision.specimen_eval/2` | `crackvision.specimen_eval.evaluate_frame` | `data/specimen_eval/<set>__<tag>/<frame>_eval.json` (+ `_eval.png`), `summary.csv` |
+| `crackvision.specimen_benchmark/1`, `crackvision.specimen_benchmark_baseline/1` | `tools/specimen_benchmark.py` | `.../summary.json`; `tests/fixtures/synthetic_benchmark_{full,quick}.json` |
+| `crackvision.multiframe_benchmark/1` | `tools/multiframe_benchmark.py` | `data/multiframe_eval/<set>__<tag>.json` |
+| `crackvision.depth_noise/1` | `tools/measure_depth_noise.py` | `evidence/perception/overnight-2026-11-05/depth_noise.json` |
+| `crackvision.specimen_trace/1`, `crackvision.specimen_trace_plan/1` | `tools/make_specimen_trace.py` | `config/motion/specimen_trace.yaml`, `data/specimen_trace/specimen_<name>_trace{,_plan}.json` |
+| capture runs | `scripts/capture_live.py` ([docs/camera/CAPTURE_LIVE.md](camera/CAPTURE_LIVE.md)) | `data/captures/<session>/run_NNN/` (a `crackvision.recording` session + `events.jsonl`, `frames/*.json` with `arm_state`) |
+| `crackvision.handeye_*` | `scripts/handeye.sh` ([docs/calibration/HANDEYE_KIT.md](calibration/HANDEYE_KIT.md)) | `config/calibration/`, `data/handeye/<session>/` |
+
+Pose convention of the specimen tools: `p_cam = R @ p_plate + t`, metres, plate frame as in `crack.json`
+(mm; origin at the bottom-left corner of the nominal top face, +x long edge, +y short edge, +z out of the top).
+
+## 21. Depth and outline additions of 2026-11-09
+
+Report: [DEPTH_ACCURACY_2026-11-09.md](DEPTH_ACCURACY_2026-11-09.md). All opt-in; with the config as shipped the
+140-frame benchmark's numbers are those of 2026-11-05 and the stored regression baseline passes.
+
+| What | Where | Contract |
+|---|---|---|
+| `inference.refine_scales` (unset = off) | `live_predictor.refine_scales_from_config`, `crack_filter.refine_accepted` | The gate runs on the usual map. `FilterResult.accepted_mask` is then replaced by the multi-scale outline of the accepted components; `components`, `labels`, `candidate` are unchanged; `summary["refined"]` = `{accepted_px_before, accepted_px_after, components_kept_as_they_were}`. Read by `tools/specimen_benchmark.py` only. |
+| `inference.scales`, `inference.scale_merge` (unset = `[1.0]`, `mean`) | `LivePredictor.predict_probs` | Every caller's probability map becomes the multi-scale one. Not recommended (report §4). |
+| `crack_filter.analyse(..., depth_frames=n)` | `crack_filter` | `depth_u16` is an n-frame fused depth: the groove threshold uses `sqrt(1/n + depth_fixed_pattern_fraction^2)` of the single-frame sigma. Default 1 = as before. |
+| `depth_fusion:` | `crackvision.depth_fusion` | `fuse_burst(stack_u16, scale, fb) -> FusedDepth{depth_m, valid, count, sigma_m}`; `fuse_height_map(frames, extent_mm) -> HeightMap{mean_mm, low_mm, sigma_mm, count, views}` with frames `{depth_m, valid, sigma_m?, intr, R, t}`, pose `p_cam = R @ p_plane + t` (m), heights along the plane's +z in mm (groove negative), row 0 = lowest y; `snap_to_plane(frame)`. `fb_px_m(fx) = fx * 0.018302 m`. |
+| `depth_groove:` | `crackvision.depth_groove` | `detect_grooves(HeightMap) -> GrooveDetection{depth_mm, mask, threshold_mm, noise_mm, components}`; `profile_along`. |
+| | `crackvision.groove_visibility` | `floor_view`, `min_measurable_width_mm`, `best_view` (millimetres in, pose in metres out). |
+| `crackvision.depth_fusion_study/1`, `crackvision.depth_benchmark/1`, `crackvision.refine_study/1`, `crackvision.groove_fusion_study/1` | `tools/depth_fusion_study.py`, `depth_benchmark.py`, `refine_study.py`, `groove_fusion_study.py` | `evidence/perception/depth-2026-11-09/*.json` (+ `.md`); rendered views cached in `data/synthetic_d405/<specimen>_depth_w<window>/` (ignored) |
+| `synth_d405.render(..., burst=n)` | `crackvision.synth_d405` | `Rendered.burst_depth_u16`: n - 1 further depth frames of the same view. |
 
 ---
