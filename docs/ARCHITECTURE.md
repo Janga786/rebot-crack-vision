@@ -3,10 +3,10 @@
 **Project:** Crack segmentation perception front-end for a reBot-DevArm B601-DM bridge/concrete
 inspection capstone.
 **Status:** ARCHITECTURE FROZEN — no implementation performed. Planned 2026-09-16.
-**Audience:** anyone implementing a `task_cards/` card.
+**Audience:** anyone working on the pipeline.
 
-Read this file completely before executing any task card. If you believe the architecture is wrong,
-say so in your completion report — **do not silently redesign**.
+Read this file completely before changing the pipeline. If you believe the architecture is wrong,
+say so — **do not silently redesign**.
 
 ---
 
@@ -236,12 +236,7 @@ Read verbatim from `nnunetv2/imageio/natural_image_reader_writer.py`:
 │   ├── RISKS.md
 │   ├── VALIDATION_PLAN.md
 │   ├── D405_TEST_PLAN.md
-│   ├── COMPLETION_LOG.md                append-only; every card appends its report
 │   └── adr/                             architecture decision records 001–010
-│
-├── task_cards/                   [git]
-│   ├── TASK_INDEX.md                    dependency table + status board
-│   └── TC-0NN-*.md
 │
 ├── src/crackvision/              [git]  the library; every module is also a `python -m` CLI
 │   ├── __init__.py
@@ -303,7 +298,7 @@ Read verbatim from `nnunetv2/imageio/natural_image_reader_writer.py`:
 | Class | Examples | Tracked? |
 |---|---|---|
 | Source & config | `src/`, `scripts/`, `tools/`, `tests/`, `config/`, `requirements/`, `*.sh`, `pyproject.toml` | ✅ yes |
-| Planning docs | `docs/`, `task_cards/`, `README.md` | ✅ yes |
+| Planning docs | `docs/`, `README.md` | ✅ yes |
 | Directory placeholders | `data/**/.gitkeep`, `logs/.gitkeep` | ✅ yes |
 | Model weights | `models/`, `nnunet/` | ❌ **no** — 268 MB, and **git-lfs is not installed** |
 | Any imagery | `data/**` (except `.gitkeep`) | ❌ no |
@@ -337,8 +332,7 @@ except `config.py`, `naming.py` and `logging_setup.py`, which are shared leaf ut
 | 8 | One-command workflow | `run_test.sh` | TC-011 | — | orchestrates 3→6, prints summary |
 | 9 | Eval-set metadata tooling | `tools/dataset_manifest.py` | TC-015 | `data/d405/metadata/` | `data/d405/eval_manifest.csv` |
 
-**Rule:** a card owns its files exclusively. Two cards never write the same file. See
-`TASK_INDEX.md` §File ownership.
+**Rule:** a card owns its files exclusively. Two cards never write the same file.
 
 ---
 
@@ -493,8 +487,6 @@ and exposes `--skip-existing` to suppress that. Generated files are never silent
   can detect an upstream change or a truncated download.
 - `requirements/requirements-core.txt` is **pinned** (`==`) after TC-002 succeeds, produced from
   `pip freeze`, so the env is reconstructible.
-- `docs/COMPLETION_LOG.md` is append-only; every task card's completion report lands there, giving a
-  linear build history even if git history is squashed.
 
 ## 13. Testing
 
@@ -542,7 +534,6 @@ trajectories • ROS 2 nodes • fine-tuning or retraining • multi-fold ensemb
 
 ## 17. Phase 2 scope
 
-Goal G-001 (`plan/goals.json`) puts the full pipeline in scope. `docs/adr/011-phase2-full-pipeline-scope.md`
+Goal G-001 puts the full pipeline in scope. `docs/adr/011-phase2-full-pipeline-scope.md`
 decides the order the phase-1 deferrals lift in (ordered paths → geometry/calibration → motion
-planning → gated commissioning) and what stays deferred. See that ADR and `plan/` for the current
-card set and dependencies.
+planning → gated commissioning) and what stays deferred. See that ADR for the details.

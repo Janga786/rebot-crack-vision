@@ -245,4 +245,4 @@ Using trainer 'nnUNetTrainerSaveEvery10' from: /home/boosterk1/Projects/rebot_cr
   tr18_tilt30_laws 0029: on_trace=False reg=True full_frame c_true=1.646 c_meas=3.438 h_true=52.281 h_meas=175.714 cj=0.632 hj=-0.452 
   tr18_tilt30_laws 0030: on_trace=False reg=True roi_fallback c_true=0.991 c_meas=None h_true=70.047 h_meas=None cj=-0.525 hj=-0.151 no lifted crack in the frame
   tr18_tilt30_laws 0031: on_trace=False reg=True roi_fallback c_true=0.669 c_meas=None h_true=84.001 h_meas=None cj=-0.697 hj=-0.385 no lifted crack in the frame
--> /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/eval_all
+-> /tmp/scratch/lab18_after/eval_all

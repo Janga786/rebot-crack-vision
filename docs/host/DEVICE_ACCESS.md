@@ -19,7 +19,7 @@ installing this one rule file.
 
 ### Why narrowed
 
-A privileged reviewer (Opus, xhigh effort) denied an earlier attempt
+A privileged review denied an earlier attempt
 (PRIV-1790720360-HOST-03) that staged the verbatim upstream file: it sets
 `MODE 0666` (world read/write) on ~50 Intel USB ids — including DFU/recovery
 ids this project never touches — and runs root `chmod -R 0777` `RUN` hooks
@@ -70,7 +70,7 @@ cmp host/udev/99-crackvision-d405.rules /etc/udev/rules.d/99-crackvision-d405.ru
 stat -c '%a %U %G' /etc/udev/rules.d/99-crackvision-d405.rules   # expect: 644 root root
 ```
 
-Note: inside the claude-auto bubblewrap sandbox (unprivileged user
+Note: inside the bubblewrap sandbox (unprivileged user
 namespace) `stat` reports root-owned files as `nobody nogroup` and `id` does
 not list `plugdev`, because host uid/gid 0 and supplementary groups are not
 mapped into the namespace. Run the owner/mode check from a normal host shell;
@@ -178,7 +178,7 @@ cmp host/udev/99-rebot-arm.rules /etc/udev/rules.d/99-rebot-arm.rules
 
 Owner/mode of the installed rule file, and the device node permissions
 after a replug, must be checked from a normal host shell, not from inside
-the claude-auto sandbox: the sandbox's unprivileged user namespace reports
+the bubblewrap sandbox: the sandbox's unprivileged user namespace reports
 root-owned files as `nobody nogroup`, so an owner/mode check run there can
 never show the real host state.
 

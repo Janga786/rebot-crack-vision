@@ -24,18 +24,17 @@ nvme0n1     ext4     1.0   K1_Storage       80a8057a-8426-4681-a3d8-2e56b8f9717c
   host context ("K1"), not by `rebot_crack_vision`. **Its contents are unknown and were not
   inspected or modified.**
 - Root filesystem (`/`, on `nvme1n1p2`): 468G total, 362G used, 83G available, 82% full
-  (re-checked 2026-10-09; usage has grown from 75%→82% since the initial facts above as LLM
+  (re-checked 2026-10-09; usage has grown from 75%→82% since the initial facts above as model
   weights and other project data accumulated).
 - Current repo-local data footprint: `data/` = 14M, `models/` = 266M (both still tiny).
-- LLM weights footprint: `~/models/llm` = 15G (per the LLM-03 card, which set a 40G free-space
-  floor on `/` and verified 52G free at the time; current free space, 83G, remains above that
-  floor).
+- Free-space floor: 40G on `/` (52G free when it was set; current free space, 83G, remains above
+  that floor).
 
 ## Options considered
 
 1. **Do not mount.** Leave `K1_Storage` untouched (since it may belong to another project —
    mounting or reformatting it here would risk another project's data). Keep
-   datasets/rosbags/LLM weights on the root disk.
+   datasets/rosbags/model weights on the root disk.
 2. **Mount read-only, inspect ownership first.** Operator mounts it manually (outside this
    sandbox) at a scratch path with `-o ro` to confirm whether it belongs to another active
    project before deciding further.
@@ -50,9 +49,9 @@ nvme0n1     ext4     1.0   K1_Storage       80a8057a-8426-4681-a3d8-2e56b8f9717c
 Option **1** was chosen. **Leave `K1_Storage` (`nvme0n1`, ext4, label `K1_Storage`) COMPLETELY
 UNTOUCHED.** Do not mount it, modify it, add it to `/etc/fstab`, or use it for datasets, model
 weights, or caches. No interaction with it beyond the read-only identification already performed
-above. All project data, rosbags, LLM weights (`~/models/llm`), and caches stay on the existing
+above. All project data, rosbags, model weights, and caches stay on the existing
 root filesystem (`/`, on `nvme1n1p2`).
 
 Consequence: capacity planning for this project uses the root filesystem's free space (83G as of
-2026-10-09) against the LLM-03 40G floor, not `K1_Storage`. No privileged action (mount, fstab
+2026-10-09) against the 40G free-space floor, not `K1_Storage`. No privileged action (mount, fstab
 edit, format) was taken or is pending for `K1_Storage`.

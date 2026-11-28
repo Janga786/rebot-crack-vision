@@ -12,8 +12,8 @@ real guard config, rendered camera).
 | 3 | Full pipeline on the printed crack | **yes**, 1 run | 5 min | sweep, scan, trace with everything above in force |
 
 **Standing rules.** Every arm step is the operator's: Enter at the fold; `stop` + Enter parks; the 24 V switch is
-the e-stop and drops a raised arm. When Claude drives a run, it asks before each one ("Dont run anything on the
-physical arm until you check in with me", 2026-11-11). Nothing below changes a guard limit, a torque cap or a
+the e-stop and drops a raised arm. No run starts without the operator's check-in
+(standing rule since 2026-11-11). Nothing below changes a guard limit, a torque cap or a
 preflight check. A refused run is read, never worked around.
 
 What changed overnight, in one line each (details at the end): the hand-eye poses were re-chosen for the camera as

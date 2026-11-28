@@ -1,6 +1,6 @@
 # Progress — week of Mon Oct 12 – Sun Oct 18, 2026
 
-**51 task(s) completed and independently audited this week** · project total **139/170** accepted
+**51 task(s) completed and independently audited this week** · project total **134/162** accepted
 
 ## Completed this week
 
@@ -108,7 +108,6 @@
 | Work package | Accepted | Total |
 |---|---|---|
 | Host platform & reproducibility (L-HOST) | 10 | 10 |
-| Local coding model (L-LLM) | 5 | 8 |
 | D405 capture (L-CAM) | 7 | 9 |
 | Perception (L-PERC) | 13 | 16 |
 | Geometry & calibration (L-GEOM) | 24 | 32 |
@@ -124,8 +123,7 @@
 
 (1) Root isn't needed. The target is /home/boosterk1/miniconda3/envs
 …[2288 chars clipped]
-- LLM-06.1: dependency — The backlog currently has zero cards that are simultaneously unaccepted/ready, non-hardware, motion!=true, routing.conse
 …[181 chars clipped]
 - MOT-09: hardware — operator must declare: arm_powered_estop_verified, workspace_clear
 - MOT-10.4: hardware — operator must declare: workcell_measured
-- OPS-01.5: operator_procedure — operator runs this procedure (commissioning mode), then: claude-auto evidence add OPS-01.5 <file>; claude-auto hw-done OPS-01.5
+- OPS-01.5: operator_procedure — operator runs this procedure (commissioning mode), then files the evidence under evidence/operator/OPS-01.5/

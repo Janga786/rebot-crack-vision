@@ -206,12 +206,12 @@ Ask the operator. If they choose (b), record the decision as an ADR-016 amendmen
 - The "show" demo turned J1 to −3.76 rad, past ±2.8.
 - The gripper's full-open angle is unknown (the widest seen is −1.776 rad).
 
-**How.** Follow MOT-09's E1 ([`plan/cards/MOT-09.md`](plan/cards/MOT-09.md)): a **readback-only** survey.
+**How.** Follow MOT-09's E1: a **readback-only** survey.
 1. All motors DISABLED, the operator moving each joint by hand while the arm is supported. No powered motion.
 2. Record the min/max angle per joint and any physical contact found inside the URDF range (cable harness,
    self-contact, base plate), plus the gripper's closed/open angles. Readback goes through the guard; reads are
    pass-through, so nothing is refused.
-3. File the CSV under `evidence/operator/MOT-09/joint_range_*.csv` (`claude-auto evidence add MOT-09 <file>`).
+3. File the CSV under `evidence/operator/MOT-09/joint_range_*.csv`.
 4. If a contact sits inside a URDF range, MOT-09 opens a separate limits card for `b601_dm_limits.yaml`, which must
    never be edited inside MOT-09 itself. Whatever that card decides:
    - narrow `arm_guard.toml` to the measured range minus a margin (and never widen it beyond the URDF without
@@ -295,11 +295,8 @@ Next:
    surface: the D405 has no projector. Stop the arm before `snap`.
 2. **Firmware.** The camera runs 5.15.1.55, which predates 5.17.0.9 (the D405 auto-exposure fixes). Updating to
    5.17.0.10 is the operator's decision (D405_SETUP.md §5), never a tool's. Colour looked fine in room light.
-3. **File CAM-01 in the orchestrator:**
-   - `claude-auto evidence add CAM-01 evidence/camera/d405_discovery.json`
-   - `claude-auto hw declare d405_connected`
-
-   The doc it wants (`docs/camera/D405_FIRST_CONNECTION.md`) exists.
+3. **Close CAM-01:** file `evidence/camera/d405_discovery.json` and mark the D405 as connected. The doc it
+   wants (`docs/camera/D405_FIRST_CONNECTION.md`) exists.
 4. CAM-04: `record` at two or more distances in 10–40 cm over a test surface. Then the PERC-05 dataset and the
    PERC-06/08 zero-shot fitness decision.
 5. On the arm: route the cable with slack at J4–J6.
@@ -327,8 +324,6 @@ Next:
 - **Guard overhead** is about 0.55 ms per 7-motor cycle, almost all of it the keep-out FK run on every arm-joint
   command. That is fine at 200 Hz. If the vendor SDK's 500 Hz loop ever runs under the guard, compute the FK once
   per cycle instead.
-- **The claude-auto orchestrator** (`claude-auto status`) is paused (`operator_stop`). This work was done outside it,
-  so no plan card records it. If it should be tracked there, add a card that points at this file.
 
 ## Quick commands
 

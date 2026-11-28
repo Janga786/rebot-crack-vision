@@ -1,4 +1,4 @@
-exec(open('/tmp/claude-1000/-home-boosterk1/6de7efff-a635-4062-9723-be62a8da4f21/scratchpad/he01diag/diag.py').read().split('m0 = np.zeros')[0])
+exec(open('/tmp/scratch/he01diag/diag.py').read().split('m0 = np.zeros')[0])
 bl = sorted(set(batch.values())); bi = {p: bl.index(batch[p]) for p in batch}
 def resid_b(p, sign=np.ones(6)):
     X = T6(p[:6]); out=[]

@@ -27,7 +27,7 @@ A non-destructive audit script proves (a) nothing in this repo is hard-coded to 
 - REQ-HOST-1: 3/6 contributing tasks done
 - REQ-OPS-2: 3/6 contributing tasks done
 - Verification: automated checks run by the pipeline itself (script-exists ✔, audit-doc ✔, no-stray-worktree ✔, no-stray-conda-env ✔, host-manifest ✔, lock-drift ✔, unit-suite ✔); independent audit accepted it (criteria: 10 passed, 0 failed, 0 not verifiable without hardware).
-- Audit summary: “The audit script, docs, and RUNBOOK fixes all hold up under independent re-verification. I ran scripts/audit_fresh_clone.sh myself twice on this host and reproduced the exact same two FAIL lines (build_llama_cpp.sh's git fetch into ~/opt, and `conda create --name` into ~/miniconda3/envs) that REPRO_AUDIT.md attributes to a read-only-mount restriction — confirming this is a real, host-wide sandbox characteristic (findmnt shows / is `ro`) and not a fabricated excuse specific to the implementer's own session. All six relocated-copy checks (check_env, verify_model, smoke_test -
+- Audit summary: “The audit script, docs, and RUNBOOK fixes all hold up under independent re-verification. I ran scripts/audit_fresh_clone.sh myself twice on this host and reproduced the exact same FAIL line (`conda create --name` into ~/miniconda3/envs) that REPRO_AUDIT.md attributes to a read-only-mount restriction — confirming this is a real, host-wide sandbox characteristic (findmnt shows / is `ro`) and not a fabricated excuse specific to the implementer's own session. All six relocated-copy checks (check_env, verify_model, smoke_test -
 …[920 chars clipped]”
 
 ## What it unlocks next

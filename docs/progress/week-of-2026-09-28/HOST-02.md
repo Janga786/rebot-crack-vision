@@ -30,4 +30,3 @@ The perception environment can be recreated exactly from committed lock files, a
 
 ## What it unlocks next
 
-- Closer: HOST-06 — Host reproducibility audit (fresh clone) (still needs LLM-02, LLM-02)

@@ -71,4 +71,4 @@ replay vs live log (max |diff|):
   P_post[c]        n= 18 max 0.13174 (frame 0011)  median 7e-05
   mismatches: {"on_trace": ["0010"], "measured_only_in_one": ["0004"]}
 latency: {"processing_ms": {"n": 32, "median": 344.4, "p95": 981.5, "max": 1051.0}, "inference_ms": {"n": 32, "median": 182.1, "p95": 745.7, "max": 763.3}, "latency_ms": {"n": 32, "median": 344.4, "p95": 981.5, "max": 1051.0}}
--> /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/replay_tr18_tilt30_laws/tr18_tilt30_laws_replay.json
+-> /tmp/scratch/lab18_after/replay_tr18_tilt30_laws/tr18_tilt30_laws_replay.json

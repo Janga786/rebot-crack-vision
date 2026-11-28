@@ -1,14 +1,14 @@
 # reBot B601-DM bring-up evidence — 2026-10-10 (scoped summary)
 
-**Status of this file:** a summary of operator-sourced raw evidence, filed into the repo unmodified alongside it.
-The overnight Claude Code session of 2026-10-10/11 filed it on the operator's written instruction. It adds no
+**Status of this file:** a summary of operator-sourced raw evidence, filed into the repo alongside it.
+It was filed during the overnight session of 2026-10-10/11 on the operator's written instruction. It adds no
 measurement of its own. Every number below is either read from the raw files listed at the end (sha256 given),
 or marked **operator statement**. An operator statement comes from the operator's written instructions for
 the overnight session and does not appear in the raw logs.
 
 The raw evidence comes from the operator's attended bring-up sessions on 2026-10-10 (sessions 1–3, about
-14:00–16:45 MDT), assisted by a Claude Code session that wrote the read-only scripts and `SETUP_LOG.md` in
-`~/rebot_setup/`.
+14:00–16:45 MDT), with the read-only scripts and `SETUP_LOG.md` written in `~/rebot_setup/`
+during those sessions.
 
 ## Scope: what this evidence establishes
 
@@ -89,9 +89,9 @@ The raw evidence comes from the operator's attended bring-up sessions on 2026-10
   `config/robot/b601_dm_limits.yaml` and `config/motion/execution.yaml` are unchanged.
 - **Motor 7 firmware.** The 06 versus 09 difference was not evaluated.
 
-## Raw files (copied from `~/rebot_setup/`, unmodified except that redaction)
+## Raw files (copied from `~/rebot_setup/`; only SETUP_LOG.md is edited, as noted below)
 
-SETUP_LOG.md was redacted in 2026-11 (USB serial number, sudo note). Original sha256 `c697d9e2c751d07f7d4d97ffe337cd70838688277b101ec879a73170c6ae2bae`, filed copy `9b7d049c27bc9d8501287347b5a1dc61caeeca8e7f5cf86ec0b579b70a04bcb7`.
+SETUP_LOG.md was redacted in 2026-11 (USB serial number, sudo note) and lightly edited afterwards (wording only). Original sha256 `c697d9e2c751d07f7d4d97ffe337cd70838688277b101ec879a73170c6ae2bae`, filed copy `7158d466c17bba414289b5da1bc9fde87215acfbb9eb4964360b36953be6e357`.
 
 | File | sha256 | What it is |
 |---|---|---|

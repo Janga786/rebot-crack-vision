@@ -2,8 +2,7 @@
 
 ## What was done
 
-- **Adopted an audit-gated engineering workflow** (`claude-auto`). Every task runs as a fresh, sandboxed Claude Code
-  session. The pipeline itself runs each task's automated checks, and a task counts as done only after an independent
+- **Adopted an audit-gated engineering workflow.** The pipeline itself runs each task's automated checks, and a task counts as done only after an independent
   audit of the exact commit. Audits that find problems create repair tasks. Steps that move the robot are never
   automated: they are operator procedures whose recorded evidence is audited afterwards.
 - **Planned the complete pipeline**: D405 capture → OpenCrack segmentation → ordered crack paths → calibrated 3D robot
@@ -33,7 +32,7 @@ motion. That work has to keep moving between weekly check-ins, with progress tha
 ## What it unlocks next
 
 - First tasks in order: ARCH-01 (scope decision record), TC-012 (RealSense software validation), TC-010 (skeletonization),
-  MOT-01 (robot model + joint limits), HOST-01 (host version manifest), LLM-01 (local coding-model shortlist),
+  MOT-01 (robot model + joint limits), HOST-01 (host version manifest),
   HOST-02 (environment lock), HOST-05 (storage decision).
 - Needed from the operator: connect the D405, decide how to use the unmounted 1.9 TB drive, and confirm how the camera will be
   mounted on the arm.

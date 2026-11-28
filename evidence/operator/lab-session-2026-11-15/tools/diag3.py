@@ -1,4 +1,4 @@
-exec(open('/tmp/claude-1000/-home-boosterk1/6de7efff-a635-4062-9723-be62a8da4f21/scratchpad/he01diag/diag.py').read().split('m0 = np.zeros')[0])
+exec(open('/tmp/scratch/he01diag/diag.py').read().split('m0 = np.zeros')[0])
 p0 = np.r_[x6(X0), x6(Tb0)]
 s = least_squares(resid, p0, args=(np.zeros(6,bool),))
 X=T6(s.x[:6]); Tb=T6(s.x[6:12])

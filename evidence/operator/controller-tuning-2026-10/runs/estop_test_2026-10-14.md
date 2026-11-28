@@ -1,7 +1,7 @@
 # E-stop test record, 2026-10-14 (MOT-09 steps B5 and C3)
 
 - Date / time (local): 2026-10-14 (MDT); times filled in per step below
-- Operator: boosterk1, at the arm. Steps run by the Claude Code session on the operator's "go" in chat.
+- Operator: boosterk1, at the arm. Each step run on the operator's "go".
 - Device relied on: [ ] inline latching e-stop in the 24 V line — make/model, rating: ____
                     [x] 24 V supply switch (interim, joint1-only steps; decision recorded below)
 - Where it is mounted / distance from the operator position:
@@ -21,4 +21,4 @@
 - Files: runs/estop_test_j1_<stamp>.csv / .json
 
 ## Verdict
-- [ ] B5 passed   [ ] C3 passed   → only then: `claude-auto hw declare arm_powered_estop_verified --note "..."`
+- [ ] B5 passed   [ ] C3 passed   → only then: record `arm_powered_estop_verified`

@@ -31,5 +31,4 @@ An automated check proves the host still matches a recorded, pinned software man
 
 ## What it unlocks next
 
-- **Ready to start:** LLM-02 — Build pinned llama.cpp (CUDA, sm_86) in user space
-- Closer: HOST-06 — Host reproducibility audit (fresh clone) (still needs HOST-02, LLM-02, TC-016, HOST-02, LLM-02)
+- Closer: HOST-06 — Host reproducibility audit (fresh clone) (still needs HOST-02, TC-016)

@@ -1,5 +1,5 @@
 import json,sys,numpy as np
-S='/tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after'
+S='/tmp/scratch/lab18_after'
 P=json.load(open(S+'/plate_in_base.json'))
 for c in sys.argv[1:]:
     E={r['frame']:r for r in json.load(open(f'{S}/eval_all/{c}_frames.json'))['rows']}

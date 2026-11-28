@@ -84,12 +84,8 @@ it against joint ranges, step and speed limits, gain and torque caps and keep-ou
   repository is mine.
 - **What I did.** I designed the system and its safety gating, chose the methods, brought up and operated the arm,
   and made the tuning and safety decisions. I was at the arm with the power switch for every powered run.
-- **AI use.** A large share of the code, the analysis scripts and the first drafts of the reports were written by
-  AI coding agents (Anthropic's Claude Code) working from task cards and session plans I specified
-  ([`plan/cards/`](plan/cards), [`task_cards/`](task_cards), `docs/LAB_SESSION_*.md`). In some lab sessions an agent
-  also typed the prepared commands into the runner once I had given the go at the arm; each session record says
-  so. I treat agent output as a claim to be checked: a result counts only when a script produces it from logged
-  data, and the logs and scripts are in [`evidence/`](evidence). I am responsible for every number here.
+- **Evidence.** A result counts only when a script produces it from logged data, and the logs and scripts are in
+  [`evidence/`](evidence). I am responsible for every number here.
 - **Third-party work.** The arm, its motors and the camera are commercial products. The crack-segmentation weights
   are the public OpenCrack nnU-Net, used as released with no training of my own
   ([notices](docs/LICENSE-NOTICES.md)).

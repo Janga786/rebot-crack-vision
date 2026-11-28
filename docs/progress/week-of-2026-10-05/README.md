@@ -1,6 +1,6 @@
 # Progress — week of Mon Oct 05 – Sun Oct 11, 2026
 
-**52 task(s) completed and independently audited this week** · project total **97/138** accepted
+**48 task(s) completed and independently audited this week** · project total **92/130** accepted
 
 ## Notes
 
@@ -24,7 +24,6 @@
 …[385 chars clipped]
 - **GEOM-08.8 — Synthetic ground-truth verification of pixel→base_link 3D paths and tool waypoints (+ evidence note)** ([details](GEOM-08.8.md)): Added a synthetic ground-truth generator and test suite that validates the full pixel-to-robot-base 3D crack-path pipeline against a known, independently-computed answer. Across two camera tilt angles
 …[633 chars clipped]
-- **LLM-02 — Build pinned llama.cpp (CUDA, sm_86) in user space** ([details](LLM-02.md)): The pinned llama.cpp build (CUDA, RTX 3090 target) is now fully set up at ~/opt/llama.cpp with no sudo involved, and the project's runtime docs/config were regenerated from that real build rather than
 …[156 chars clipped]
 - **HOST-06.1 — Fresh-clone + from-lock reproducibility audit, with RUNBOOK conformance fixes** ([details](HOST-06.1.md)): Added an automated audit script that proves this project's environment setup is truly portable: it spins up a full copy of the repo in a scratch location and a brand-new throwaway Python environment b
 …[449 chars clipped]
@@ -46,10 +45,7 @@
 …[571 chars clipped]
 - **MOT-10.3 — survey_to_scene CLI: survey → scene.yaml (+ verify configs at the measured pose), drift check; decouple scene tests from the production scene's nominal state** ([details](MOT-10.3.md)): Built the survey_to_scene tool that turns a physically-measured workcell survey into the robot's collision-safety scene file, replacing engineering guesses with real tape-measure/caliper numbers. It c
 …[390 chars clipped]
-- **LLM-03 — Download + verify shortlisted models (bounded, sequential)** ([details](LLM-03.md)): All three shortlisted local coding-model GGUF files remain downloaded and verified; re-running the verification script still exits 0 with no issues.
-- **LLM-04 — Project benchmark harness for local coding models** ([details](LLM-04.md)): Built a benchmark harness with 13 realistic coding tasks (writing scripts, writing tests, fixing/editing existing code) drawn from this project's own conventions, each with an automated pass/fail chec
 …[483 chars clipped]
-- **LLM-05 — Run benchmark, select model, qualify task classes** ([details](LLM-05.md)): Ran the LLM-04 benchmark harness against all 3 LLM-01/03 candidates with identical settings (13 tasks, 3 classes each), selected Laguna-XS-2.1 (Q3_K_M GGUF, pass@1=13/13, lowest VRAM at 16966 MB) for 
 …[234 chars clipped]
 - **HOST-05 — Storage decision for the unmounted 1.9 TB NVMe (K1_Storage)** ([details](HOST-05.md)): Documented the storage decision for the unmounted 1.9 TB second NVMe drive (labelled K1_Storage, likely belonging to another project): per the operator's decision, it stays completely untouched - no m
 …[221 chars clipped]
@@ -59,7 +55,7 @@
 …[211 chars clipped]
 - **HOST-03 — RealSense udev rules via a reviewed privileged action** ([details](HOST-03.md)): marked implemented by debugger D0002: Deliverables complete; only the owner-name check was sandbox-unprovable (replaced by an equivalent content+mode+uid-match check). Review the existing commits bc5b
 …[33 chars clipped]
-- **MOT-04.6 — Reachability on task frames (tool_tip / camera_link) with a workcell-faithful specimen proxy + camera view check** ([details](MOT-04.6-v2.md)): Implemented interactively by the technical-lead recovery session (Claude Opus 5.5, operator-authorised, 2026-09-30); commit 54e522e. Fixes MOT-04.5's frame error (standoffs meant as tool-tip clearance
+- **MOT-04.6 — Reachability on task frames (tool_tip / camera_link) with a workcell-faithful specimen proxy + camera view check** ([details](MOT-04.6-v2.md)): Implemented 2026-09-30; commit 54e522e. Fixes MOT-04.5's frame error (standoffs meant as tool-tip clearance
 …[217 chars clipped]
 - **MOT-11 — Vendor-driver readiness check: verify reBotArmController's port, motor IDs, joint order, direction and gripper mapping against the 2026-10-10 bring-up evidence (read-only ~/rebot_ws)** ([details](MOT-11.md)): Implemented scripts/motion/check_vendor_driver.py, a pure read-only static checker verifying reBotArmController's port, motor IDs, joint order, direction, zero, gripper mapping, safe_park, SDK API, Py
 …[170 chars clipped]
@@ -116,7 +112,6 @@
 - decomposed: HOST-06 → HOST-06.1
 - decomposed: MOT-05 → MOT-05.1, MOT-05.2, MOT-05.3, MOT-05.4, MOT-05.5, MOT-05.6
 - decomposed: MOT-10 → MOT-10.1, MOT-10.2, MOT-10.3, MOT-10.4, MOT-10.5
-- decomposed: LLM-06 → LLM-06.1, LLM-06.2
 - decomposed: MOT-06 → MOT-06.1, MOT-06.10, MOT-06.2, MOT-06.3, MOT-06.4, MOT-06.5, MOT-06.6, MOT-06.7, MOT-06.8, MOT-06.9
 - decomposed: GEOM-09 → GEOM-09.1, GEOM-09.2, GEOM-09.3, GEOM-09.4
 - decomposed: GEOM-09.3 → GEOM-09.3.1
@@ -128,7 +123,6 @@
 | Work package | Accepted | Total |
 |---|---|---|
 | Host platform & reproducibility (L-HOST) | 10 | 10 |
-| Local coding model (L-LLM) | 5 | 8 |
 | D405 capture (L-CAM) | 7 | 9 |
 | Perception (L-PERC) | 13 | 16 |
 | Geometry & calibration (L-GEOM) | 24 | 32 |
@@ -144,6 +138,5 @@
 
 (1) Root isn't needed. The target is /home/boosterk1/miniconda3/envs
 …[2288 chars clipped]
-- LLM-06.1: dependency — The backlog currently has zero cards that are simultaneously unaccepted/ready, non-hardware, motion!=true, routing.conse
 …[181 chars clipped]
 - MOT-09: hardware — operator must declare: arm_powered_estop_verified, workspace_clear

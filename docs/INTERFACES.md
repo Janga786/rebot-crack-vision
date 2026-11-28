@@ -459,7 +459,7 @@ unimportable. Always writes `logs/check_realsense_latest.json`.
 5. **Colour** → 8-bit RGB PNG. Convert BGR→RGB once, explicitly, and say so in a comment.
 6. **Depth** → 16-bit single-channel PNG of the **raw `uint16` z16 buffer**. Never colorise, never
    scale to 8-bit, never JPEG. Write it with `PIL.Image.fromarray(arr, mode="I;16")` or
-   `cv2.imwrite` — whichever the agent verifies round-trips byte-identically, and it must add a unit
+   `cv2.imwrite` — whichever is verified to round-trip byte-identically, backed by a unit
    test proving `imread(write(arr)) == arr` for a random `uint16` array.
    A colorised preview, if wanted, is a *separate* `_depthviz.png`.
 7. Per-frame metadata JSON:
@@ -833,9 +833,8 @@ over the YAML.**
 
 ## 5. File ownership
 
-Exactly one card creates any given file. No card edits another card's file except where the table in
-`task_cards/TASK_INDEX.md` §File ownership explicitly permits an append (e.g.
-`docs/COMPLETION_LOG.md`, which every card appends to, and `README.md`, which TC-016 finalises).
+Exactly one card creates any given file. No card edits another card's file except where an append is
+explicitly permitted (e.g. `README.md`, which TC-016 finalises).
 
 ---
 

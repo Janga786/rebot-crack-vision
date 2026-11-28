@@ -17,7 +17,7 @@ trace_accuracy: 43 of 46 trace frames registered (fingertip: end_effector.handey
   at hover (the trace itself), 28 frames: cross-track to the true centreline median 4.35 mm, p95 8.4, max 9.81; above the plate top min 35.1 mm, median 39.3; crack arc [18.6, 149.9] mm
   all frames, 43 frames: cross-track to the true centreline median 4.32 mm, p95 29.1, max 32.26; above the plate top min 35.1 mm, median 46.3; crack arc [18.6, 149.9] mm
   (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
-  -> /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_ff0b/trace_accuracy.json, /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_ff0b/trace_accuracy.png
+  -> /tmp/scratch/lab18_after/acc_tr18_ff0b/trace_accuracy.json, /tmp/scratch/lab18_after/acc_tr18_ff0b/trace_accuracy.png
 ######## tr18_fric
 == the arm
 run log for 'tr18_fric': /home/boosterk1/rebot_setup/runs/traj_tr18_fric_first_20261118T214809Z.csv
@@ -37,7 +37,7 @@ trace_accuracy: 41 of 42 trace frames registered (fingertip: end_effector.handey
   at hover (the trace itself), 27 frames: cross-track to the true centreline median 1.5 mm, p95 3.93, max 4.51; above the plate top min 35.4 mm, median 39.8; crack arc [19.1, 149.9] mm
   all frames, 41 frames: cross-track to the true centreline median 2.1 mm, p95 30.45, max 32.13; above the plate top min 35.4 mm, median 44.0; crack arc [19.1, 149.9] mm
   (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
-  -> /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_fric/trace_accuracy.json, /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_fric/trace_accuracy.png
+  -> /tmp/scratch/lab18_after/acc_tr18_fric/trace_accuracy.json, /tmp/scratch/lab18_after/acc_tr18_fric/trace_accuracy.png
 ######## tr18_obs
 == the arm
 run log for 'tr18_obs': /home/boosterk1/rebot_setup/runs/traj_tr18_obs_first_20261118T215421Z.csv
@@ -57,7 +57,7 @@ trace_accuracy: 45 of 52 trace frames registered (fingertip: end_effector.handey
   at hover (the trace itself), 28 frames: cross-track to the true centreline median 7.19 mm, p95 9.4, max 9.99; above the plate top min 34.6 mm, median 38.4; crack arc [18.6, 149.9] mm
   all frames, 45 frames: cross-track to the true centreline median 7.65 mm, p95 26.07, max 33.25; above the plate top min 34.6 mm, median 40.6; crack arc [18.6, 150.4] mm
   (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
-  -> /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_obs/trace_accuracy.json, /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_obs/trace_accuracy.png
+  -> /tmp/scratch/lab18_after/acc_tr18_obs/trace_accuracy.json, /tmp/scratch/lab18_after/acc_tr18_obs/trace_accuracy.png
 ######## tr18_tilt30
 == the arm
 arm_run_summary: 'tr18_tilt30' fits 2 different runs in /home/boosterk1/rebot_setup/runs: traj_tr18_tilt30_first, traj_tr18_tilt30_laws_first; give the full run name or the file's path
@@ -66,7 +66,7 @@ trace_accuracy: 23 of 33 trace frames registered (fingertip: end_effector.handey
   at hover (the trace itself), 15 frames: cross-track to the true centreline median 4.37 mm, p95 5.45, max 5.48; above the plate top min 43.8 mm, median 46.5; crack arc [52.4, 143.5] mm
   all frames, 23 frames: cross-track to the true centreline median 4.97 mm, p95 28.74, max 30.21; above the plate top min 43.8 mm, median 47.6; crack arc [35.5, 149.9] mm
   (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
-  -> /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_tilt30/trace_accuracy.json, /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_tilt30/trace_accuracy.png
+  -> /tmp/scratch/lab18_after/acc_tr18_tilt30/trace_accuracy.json, /tmp/scratch/lab18_after/acc_tr18_tilt30/trace_accuracy.png
 ######## tr18_tilt30_laws
 == the arm
 run log for 'tr18_tilt30_laws': /home/boosterk1/rebot_setup/runs/traj_tr18_tilt30_laws_first_20261118T220006Z.csv
@@ -85,4 +85,4 @@ trace_accuracy: 22 of 32 trace frames registered (fingertip: end_effector.handey
   at hover (the trace itself), 15 frames: cross-track to the true centreline median 0.98 mm, p95 2.75, max 4.43; above the plate top min 43.4 mm, median 45.6; crack arc [48.7, 149.0] mm
   all frames, 22 frames: cross-track to the true centreline median 1.12 mm, p95 30.62, max 33.24; above the plate top min 43.4 mm, median 46.3; crack arc [36.4, 149.5] mm
   (the fingertip = the camera-side edge of the closed finger; its far side can be up to ~10 mm lower)
-  -> /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_tilt30_laws/trace_accuracy.json, /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/acc_tr18_tilt30_laws/trace_accuracy.png
+  -> /tmp/scratch/lab18_after/acc_tr18_tilt30_laws/trace_accuracy.json, /tmp/scratch/lab18_after/acc_tr18_tilt30_laws/trace_accuracy.png

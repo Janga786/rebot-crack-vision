@@ -40,7 +40,6 @@ Exit codes follow `docs/INTERFACES.md` §0.2: `0` on match, `1` on drift or an i
 | `ros.packages.*` | `dpkg-query -W` for `ros-humble-{desktop,moveit,ros2-control,realsense2-camera,librealsense2}` | hard fail |
 | `gz_sim` | `gz sim --version` | hard fail |
 | `crackvision.{python,torch,nnunetv2,pyrealsense2,numpy}` | `./env.sh python -c '...importlib.metadata...'` | hard fail |
-| `claude_cli` | `claude --version` | **warn-only** — the CLI self-updates |
 | `bwrap` | `bwrap --version` | hard fail |
 
 Fields present on only one side (manifest or live) are also drift, unless the field is warn-only.

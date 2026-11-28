@@ -1,6 +1,6 @@
 # Progress — week of Mon Sep 28 – Sun Oct 04, 2026
 
-**34 task(s) completed and independently audited this week** · project total **41/92** accepted
+**33 task(s) completed and independently audited this week** · project total **40/86** accepted
 
 ## Notes
 
@@ -20,7 +20,6 @@
 …[395 chars clipped]
 - **HOST-01 — Host version manifest + drift/isolation checker** ([details](HOST-01.md)): Added an automated host-health check that snapshots the machine's OS, driver, CUDA, ROS package, Gazebo, and crackvision-environment versions into a pinned manifest and re-verifies them on demand, cat
 …[289 chars clipped]
-- **LLM-01 — Local coding model shortlist from primary sources (no downloads)** ([details](LLM-01.md)): For the local coding-model shortlist, I sourced exact GGUF files, sizes, cryptographic hashes and licenses directly from Hugging Face for three candidates that fit the 24 GB GPU with 32K+ token contex
 …[386 chars clipped]
 - **TC-013 — D405 capture utility (hardware-optional)** ([details](TC-013.md)): The D405 camera capture tool (crackvision.realsense_capture) now works end-to-end in synthetic mode with no camera attached: it writes aligned color/depth PNGs plus full intrinsics/extrinsics metadata
 …[493 chars clipped]
@@ -60,9 +59,9 @@
 …[416 chars clipped]
 - **PERC-09 — Path accuracy metrics on synthetic ground truth** ([details](PERC-09.md)): Added a synthetic crack generator with known ground-truth centerlines (straight, curved, branched, and noisy variants) and a test suite that measures the crack-path-extraction pipeline's accuracy agai
 …[232 chars clipped]
-- **GEOM-10 — End-of-arm model: tool_tip + wrist D405 (nominal CAD prior) in the planning model** ([details](GEOM-10.md)): Implemented interactively by the technical-lead recovery session (Claude Opus 5.5, operator-authorised, 2026-09-30); commit baed324. Operator facts: D405 eye-in-hand on Seeed stock D405_305_Mount (~15
+- **GEOM-10 — End-of-arm model: tool_tip + wrist D405 (nominal CAD prior) in the planning model** ([details](GEOM-10.md)): Implemented 2026-09-30; commit baed324. Operator facts: D405 eye-in-hand on Seeed stock D405_305_Mount (~15
 …[135 chars clipped]
-- **MOT-04.6 — Reachability on task frames (tool_tip / camera_link) with a workcell-faithful specimen proxy + camera view check** ([details](MOT-04.6.md)): Implemented interactively by the technical-lead recovery session (Claude Opus 5.5, operator-authorised, 2026-09-30); commit 54e522e. Fixes MOT-04.5's frame error (standoffs meant as tool-tip clearance
+- **MOT-04.6 — Reachability on task frames (tool_tip / camera_link) with a workcell-faithful specimen proxy + camera view check** ([details](MOT-04.6.md)): Implemented 2026-09-30; commit 54e522e. Fixes MOT-04.5's frame error (standoffs meant as tool-tip clearance
 …[217 chars clipped]
 - **GEOM-11 — TCP/pivot calibration uses the tool_tip prior (ADR-014), not the grasp-centre gripper_tcp** ([details](GEOM-11.md)): Fixed a calibration bug where the TCP/boresight check was comparing measured tool-tip calibrations against the wrong reference point (the gripper's internal grasp-centre, 44mm off from the actual tool
 …[439 chars clipped]
@@ -91,7 +90,6 @@
 | Work package | Accepted | Total |
 |---|---|---|
 | Host platform & reproducibility (L-HOST) | 5 | 9 |
-| Local coding model (L-LLM) | 1 | 6 |
 | D405 capture (L-CAM) | 4 | 9 |
 | Perception (L-PERC) | 13 | 16 |
 | Geometry & calibration (L-GEOM) | 8 | 24 |

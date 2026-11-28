@@ -4,7 +4,7 @@
 
 ## What was done
 
-Implemented interactively by the technical-lead recovery session (Claude Opus 5.5, operator-authorised, 2026-09-30); commit 54e522e. Fixes MOT-04.5's frame error (standoffs meant as tool-tip clearances were applied to gripper_tcp) and the slab-under-base artefact without weakening any collision check. Coarse probe (scratch): 599/910 reachable, feasible 0.20 m placement at (0.29, 0), 200/200 half-step verification.
+Implemented 2026-09-30; commit 54e522e. Fixes MOT-04.5's frame error (standoffs meant as tool-tip clearances were applied to gripper_tcp) and the slab-under-base artefact without weakening any collision check. Coarse probe (scratch): 599/910 reachable, feasible 0.20 m placement at (0.29, 0), 200/200 half-step verification.
 
 _This step was a physical procedure performed by the operator; the evidence files below were recorded during it and then independently audited._
 

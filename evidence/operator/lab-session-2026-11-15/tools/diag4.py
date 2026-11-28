@@ -1,4 +1,4 @@
-exec(open('/tmp/claude-1000/-home-boosterk1/6de7efff-a635-4062-9723-be62a8da4f21/scratchpad/he01diag/diag.py').read().split('m0 = np.zeros')[0])
+exec(open('/tmp/scratch/he01diag/diag.py').read().split('m0 = np.zeros')[0])
 def resid_k(p, kmask, omask):
     X=T6(p[:6]); Tb=T6(p[6:12]); nk=int(kmask.sum())
     k=np.ones(6); k[kmask]=1+p[12:12+nk]; o=np.zeros(6); o[omask]=p[12+nk:]

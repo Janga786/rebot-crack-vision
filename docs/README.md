@@ -60,14 +60,13 @@ planning, time parameterization, reachability, robot model, ROS 2 workspace, ven
 
 **Planning and contracts.** [`ARCHITECTURE.md`](ARCHITECTURE.md), [`INTERFACES.md`](INTERFACES.md) (I/O contracts every
 command satisfies), [`RISKS.md`](RISKS.md), [`VALIDATION_PLAN.md`](VALIDATION_PLAN.md), [`adr/`](adr) (decision
-records 001 to 021), the task cards under [`../plan/cards/`](../plan/cards) and [`../task_cards/`](../task_cards).
+records 001 to 021).
 
 **Reproducibility.** [`RUNBOOK.md`](RUNBOOK.md), [`ENVIRONMENT_SNAPSHOT.md`](ENVIRONMENT_SNAPSHOT.md),
 [`host/REPRO_AUDIT.md`](host/REPRO_AUDIT.md), [`host/HOST_MANIFEST.md`](host/HOST_MANIFEST.md),
 [`LICENSE-NOTICES.md`](LICENSE-NOTICES.md).
 
-**History.** [`COMPLETION_LOG.md`](COMPLETION_LOG.md) and [`REVIEW_LOG.md`](REVIEW_LOG.md) (append-only, per task
-card), [`progress/`](progress) (weekly write-ups from the first phase).
+**History.** [`progress/`](progress) (weekly write-ups from the first phase).
 
 ## Command reference
 

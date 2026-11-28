@@ -223,7 +223,7 @@ weights are not stored twice — see TC-004.
 | Item | Value |
 |---|---|
 | `~/Projects` | exists; contains only `k1_research` |
-| `~/Projects/rebot_crack_vision` | **did not exist** before this session; this planning session created only `docs/` and `task_cards/` |
+| `~/Projects/rebot_crack_vision` | **did not exist** before this session; this planning session created only `docs/` and the task cards |
 | `~/Projects` is a git repo | no |
 | `git` | 2.34.1 |
 | `git-lfs` | **NOT installed** |

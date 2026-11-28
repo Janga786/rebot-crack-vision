@@ -8,7 +8,7 @@ together end to end, and it pins the {0,1}-valued-prediction convention with a t
 This is an EXECUTION test, not an accuracy test (adr/001, docs/VALIDATION_PLAN.md L2). It asserts
 shape, dtype and value-set invariants only — never IoU, Dice, recall, or that any crack pixel was
 found. All output lives under data/smoke_test/ and is never written into data/predictions/ or any
-other pipeline directory (docs/INTERFACES.md §3.8, task_cards/TC-006-gpu-smoke-test.md).
+other pipeline directory (docs/INTERFACES.md §3.8).
 """
 
 from __future__ import annotations

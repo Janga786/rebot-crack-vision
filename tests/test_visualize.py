@@ -2,8 +2,7 @@
 
 No GPU, no camera, no network: every fixture here is a synthetic original + a hand-built
 prediction PNG, written directly under the `tmp_project` fixture's tree, per
-docs/INTERFACES.md §3.3 and task_cards/TC-009-visualization.md. `prepare_inputs`/`inference` are
-never invoked here.
+docs/INTERFACES.md §3.3. `prepare_inputs`/`inference` are never invoked here.
 """
 
 from __future__ import annotations

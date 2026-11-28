@@ -5,7 +5,7 @@
 # time and type stop + Enter, and the 24 V switch stays the e-stop.
 set -uo pipefail
 NAME=${1:?name}; CMD=${2:?command}; DIR=${3:-$HOME/Projects/rebot_crack_vision}
-LOG=${LOGDIR:-/tmp/claude-1000/-home-boosterk1/6de7efff-a635-4062-9723-be62a8da4f21/scratchpad}/${NAME}_$(date -u +%H%M%S).log
+LOG=${LOGDIR:-/tmp/scratch}/${NAME}_$(date -u +%H%M%S).log
 : > "$LOG"
 tmux has-session -t "$NAME" 2>/dev/null && { echo "DRIVER: tmux session $NAME already exists"; exit 3; }
 tmux new-session -d -s "$NAME" -x 200 -y 50 -c "$DIR"

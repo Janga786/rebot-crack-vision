@@ -30,7 +30,6 @@ def _sample_versions() -> dict:
         "ros": {"distro": "humble", "packages": {"ros-humble-desktop": "0.10.0-1jammy"}},
         "gz_sim": "Gazebo Sim, version 8.12.0",
         "crackvision": {"python": "3.11.16", "torch": "2.14.0+cu126", "nnunetv2": "2.8.1"},
-        "claude_cli": "2.1.283 (Claude Code)",
         "bwrap": "bubblewrap 0.6.1",
     }
 
@@ -63,17 +62,15 @@ def test_compare_manifest_detects_hard_drift():
     assert mismatches["crackvision.torch"].live == "2.15.0+cu126"
 
 
-def test_compare_manifest_kernel_and_claude_cli_are_warn_only():
+def test_compare_manifest_kernel_is_warn_only():
     recorded = _sample_versions()
     live = _sample_versions()
     live["kernel"] = "6.9.0-1-generic"
-    live["claude_cli"] = "2.2.0 (Claude Code)"
 
     diffs = check_host.compare_manifest(_manifest(recorded), live)
     mismatches = {d.field: d for d in diffs if not d.matches}
 
     assert mismatches["kernel"].warn_only is True
-    assert mismatches["claude_cli"].warn_only is True
 
 
 def test_compare_manifest_nested_dict_field_drift():

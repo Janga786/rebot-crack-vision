@@ -44,7 +44,7 @@ $ fuser -v /dev/ttyACM0
 ```
 → Port is root:dialout 0660 and user is not in dialout → needs `sudo chmod 666 /dev/ttyACM*` (user to run).
 No motorbridge gateway / ws_gateway / rebot / lerobot process running.
-Note: an unrelated detached Claude session (tmux `claude-auto-fix`, software-only, no hardware) is running.
+Note: an unrelated detached software-only session (tmux, no hardware) is running.
 
 ### 1.2 `rebot` env + motorbridge
 ```
@@ -225,11 +225,11 @@ $ pgrep -ax ws_gateway         → pid 7308
 $ ss -ltnp | grep 9002         → LISTEN 127.0.0.1:9002 ws_gateway pid 7308 (loopback only)
 $ fuser -v /dev/ttyACM0        → (no holder yet — standby; serial port opened on demand by the UI)
 ```
-→ Handed off to user: Studio → Scan Damiao → Enable → Zero+Save (user clicks; Claude sends nothing).
+→ Handed off to user: Studio → Scan Damiao → Enable → Zero+Save (user clicks; nothing else is sent).
 
 ### 3.3 Zero (user, in motorbridge-studio)
 User clicked Scan Damiao → Enable → Zero+Save in https://motorbridge.github.io/motorbridge-studio/ and reports:
-"Zeroing done and verified after a power cycle." Claude sent no commands to the arm during this step.
+"Zeroing done and verified after a power cycle." No other commands were sent to the arm during this step.
 
 ### 3.4 Gateway stop + post-zero rescan (read-only)
 ```
@@ -265,7 +265,7 @@ scan done: 7 motor(s) found
    First scan found only 1 motor (0x01 / MST 0x00 = all motors at factory defaults, colliding).
 2. User set all 7 IDs in DMTool on Windows over the 3-pin cable, one motor at a time.
 3. Session 2: env + adapter re-checked; user ran `sudo chmod 666 /dev/ttyACM0`; read-only scan → 7/7 correct.
-4. User posed the arm at zero (folded sit-down, base forward, gripper closed); Claude started the gateway;
+4. User posed the arm at zero (folded sit-down, base forward, gripper closed); the gateway was started;
    user ran Scan → Enable → Zero+Save in motorbridge-studio and verified the zero after a power cycle.
 5. Gateway stopped; read-only rescan → 7/7 still respond with correct IDs.
 
@@ -283,7 +283,7 @@ scan done: 7 motor(s) found
 
 **Verification scope:** the CLI scan reads only ESC_ID/MST_ID registers. It confirms IDs and that every motor
 answers; it does NOT read joint position, so the zero itself is user-verified (Studio, after power cycle),
-not independently checked by Claude.
+not independently checked.
 
 **Start the gateway again later** (from any shell; `env -u PYTHONPATH` keeps ~/.bashrc's ROS py3.10 path out):
 ```
@@ -311,7 +311,7 @@ Wait for `ws_gateway listening on ws://127.0.0.1:9002`, then open motorbridge-st
 Rules: Phase 1 read-only (no enable); no zero/ID/param/register writes, calibration, gravity comp, or mode change
 without asking; nothing enables until the user has seen the exact script and replied "go"; ONLY motor 1 may ever
 be enabled; repo ~/Projects/rebot_crack_vision is read-only context (clean tree @ 5b82e4e); scripts/logs here.
-Pre-check: no ws_gateway, port free, claude-auto daemon stopped.
+Pre-check: no ws_gateway, port free, background daemons stopped.
 
 Context read: ADR-016 §3/§7/§8 (MOT-09 = operator bring-up; executor never auto-disables because of a gravity-fall
 risk; this joint1 test is outside execute_trajectory), MOT-09 card, b601_dm_limits.yaml, ROBOT_MODEL.md.

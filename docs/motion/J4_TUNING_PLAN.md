@@ -66,7 +66,7 @@ dominant term: path rms 7.4 → ~2.5-3 mrad predicted); (b) the gravity model (r
 - Guard caps for J4: kp <= 50, kd <= 5, |tau_ff| <= 2.5. Torque abort 6.5 Nm (guard). With kd 4 the runner's own
   torque abort bound grows by kd x vel_abort = 4 x 1.6 = 6.4 Nm; the guard's 6.5 Nm stays the binding limit.
 
-## 4. Build (workstation, Opus agent)
+## 4. Build (workstation)
 
 1. **Analysis tool**: `tools/analyze_run_gains.py --friction-fit` (or a new `tools/analyze_j4.py`): per joint and
    per segment the regression above (constant, sgn, viscous, inertia; implied Coulomb = runner ff + sgn coefficient),

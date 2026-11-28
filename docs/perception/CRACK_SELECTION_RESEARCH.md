@@ -85,7 +85,7 @@ The pipeline checks none of 1, 2, 4, 5, 6, 7 and records 3 without acting on it.
 
 ## How to verify
 
-- Re-run the probe (`/tmp/.../scratchpad/probe/probe.py` today; make it `tools/probe_components.py`) on the six
+- Re-run the probe (a scratch `probe.py` today; make it `tools/probe_components.py`) on the six
   prints, the four control prints and real D405 frames of each at 15/25/40 cm, and report per-component
   precision: how many accepted components lie on an annotated crack.
 - Acceptance for the gate: 0 accepted components on the desk recording and on the no-crack controls; the main crack

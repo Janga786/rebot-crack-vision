@@ -4,7 +4,7 @@
 
 ## What was done
 
-Implemented interactively by the technical-lead recovery session (Claude Opus 5.5, operator-authorised, 2026-09-30); commit 54e522e. Fixes MOT-04.5's frame error (standoffs meant as tool-tip clearances were applied to gripper_tcp) and the slab-under-base artefact without weakening any collision check. Coarse probe (scratch): 599/910 reachable, feasible 0.20 m placement at (0.29, 0), 200/200 half-step verification.
+Implemented 2026-09-30; commit 54e522e. Fixes MOT-04.5's frame error (standoffs meant as tool-tip clearances were applied to gripper_tcp) and the slab-under-base artefact without weakening any collision check. Coarse probe (scratch): 599/910 reachable, feasible 0.20 m placement at (0.29, 0), 200/200 half-step verification.
 
 After the first audit, a repair round (MOT-04.6.R1) fixed the reported issues: The motion package's unit test suite runs again without a sourced ROS workspace: a shared pytest conftest now puts the in-tree description and motion packages on the import path. Verified: 308 unit tests pass, and the reachability sweep smoke tests and the placement CLI smoke test all exit 0.
 

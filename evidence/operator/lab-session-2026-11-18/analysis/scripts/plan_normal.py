@@ -11,4 +11,4 @@ for c in ['tr18_ff0b','tr18_fric','tr18_obs','tr18_tilt30','tr18_tilt30_laws','s
           f" -> hover point sideways at {s['hover_m']*1000:.0f} mm: {s['hover_m']*1000*np.sin(np.radians(tilt_side)):+.2f} mm; plane_normal recorded: {'plane_normal' in s}")
 print('--- relative to the plate normal from the scan registration (FK at scan pose):')
 from scipy.spatial.transform import Rotation as Rot
-P=json.load(open('/tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/plate_in_base.json'))
+P=json.load(open('/tmp/scratch/lab18_after/plate_in_base.json'))

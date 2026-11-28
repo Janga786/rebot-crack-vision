@@ -4,7 +4,7 @@
 
 ## What was done
 
-Documented the storage decision for the unmounted 1.9 TB second NVMe drive (labelled K1_Storage, likely belonging to another project): per the operator's decision, it stays completely untouched - no mounting, no fstab changes. All project data (rosbags, LLM model weights, caches) continues to live on the main root drive, which currently has 83 GB free, comfortably above the 40 GB minimum floor set for the LLM weights.
+Documented the storage decision for the unmounted 1.9 TB second NVMe drive (labelled K1_Storage, likely belonging to another project): per the operator's decision, it stays completely untouched - no mounting, no fstab changes. All project data (rosbags, model weights, caches) continues to live on the main root drive, which currently has 83 GB free, comfortably above the 40 GB minimum free-space floor.
 
 Files changed:
 - [docs/host/STORAGE.md](https://github.com/Janga786/rebot-crack-vision/blob/0aa27c19b14e990b30380eb2da120710152becbf/docs/host/STORAGE.md) (+79 / −21)
@@ -13,7 +13,7 @@ Commits: [`5f503f5`](https://github.com/Janga786/rebot-crack-vision/commit/5f503
 
 ## Why it was done
 
-An operator-approved decision on where datasets, rosbags and LLM weights live, applied safely.
+An operator-approved decision on where datasets, rosbags and model weights live, applied safely.
 
 - Requirement **REQ-HOST-1**: Reproducible host setup with pinned, recorded versions and an automated drift check
 

@@ -4,13 +4,12 @@ Every row of the worked-example table in docs/INTERFACES.md §1.1 is implemented
 literal input filenames and expected case_ids from that table.
 
 Two rows in that table contradict their own stated algorithm / parenthetical explanation; both are
-documented at the point of use below rather than silently "fixed" or silently followed. See this
-card's completion report (docs/COMPLETION_LOG.md, TC-007) ISSUES for the full write-up:
+documented at the point of use below rather than silently "fixed" or silently followed:
 
   * "A.png" / "a!.png": the table's answer column prints "A, then a__2", but its own parenthetical
-    says "distinct stems -> no collision: A vs a", and the normative algorithm (this same section,
-    and the task card body) is case-preserving with no case-folding step, so "A" and "a" are
-    different case_ids and there is no collision. Implemented per the algorithm + parenthetical.
+    says "distinct stems -> no collision: A vs a", and the normative algorithm (this same section)
+    is case-preserving with no case-folding step, so "A" and "a" are different case_ids and there
+    is no collision. Implemented per the algorithm + parenthetical.
   * "x y.png" / "x-y.png" / "x_y.png": the table's answer column says "no collision", but the
     normative sanitisation rule maps both the space in "x y.png" and the underscore in "x_y.png" to
     "_", so both stems become "x_y" -- that IS the collision case, per the very rule that defines

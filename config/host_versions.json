@@ -3,7 +3,6 @@
   "schema_version": 1,
   "versions": {
     "bwrap": "bubblewrap 0.6.1",
-    "claude_cli": "2.1.283 (Claude Code)",
     "crackvision": {
       "nnunetv2": "2.8.1",
       "numpy": "2.4.6",

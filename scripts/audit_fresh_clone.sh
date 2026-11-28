@@ -6,17 +6,15 @@
 #   1. Path-relocatability: materialises a full working copy of HEAD at a path OUTSIDE this repo
 #      (via `git worktree add`, falling back to `git clone --no-hardlinks` if worktree metadata
 #      can't be written — e.g. a read-only .git under some sandboxes) and re-runs the fast
-#      reproducibility surface from there. The already-fetched model weights under models/ and the
-#      already-built ~/opt/llama.cpp are reused via a symlink/fixed path, never re-downloaded or
-#      rebuilt — that reproducibility is HOST-02's / LLM-02's job, already proven.
+#      reproducibility surface from there. The already-fetched model weights under models/ are
+#      reused via a symlink, never re-downloaded — that reproducibility is HOST-02's job, already proven.
 #   2. Lock sufficiency: creates a NEW, disposable conda env (`crackvision-audit`) from nothing but
 #      the committed lock files (requirements/crackvision.conda-explicit.txt +
 #      requirements/crackvision.pip-freeze.txt) and confirms it installs cleanly.
 #
 # Both the relocated copy and the conda env are removed in a trap that fires on success AND
 # failure. This script never passes --record to check_host.py, never writes
-# config/host_versions.json, and never touches the real `crackvision` conda env. It regenerates
-# config/llm_runtime.json / docs/llm/RUNTIME.md only inside the relocated copy, never in this repo.
+# config/host_versions.json, and never touches the real `crackvision` conda env.
 #
 # Usage:
 #   ./scripts/audit_fresh_clone.sh
@@ -114,7 +112,6 @@ if [ -n "$RELOCATED_DIR" ] && [ -d "$RELOCATED_DIR" ]; then
     run_step "relocated: pytest"                        ./env.sh pytest tests/ -v
     run_step "relocated: check_host.py"                 /usr/bin/python3 -sE scripts/check_host.py --manifest config/host_versions.json
     run_step "relocated: verify_lock.py"                ./env.sh python scripts/verify_lock.py
-    run_step "relocated: build_llama_cpp.sh (no-op path)" scripts/llm/build_llama_cpp.sh
     cd "$ROOT_DIR"
 fi
 

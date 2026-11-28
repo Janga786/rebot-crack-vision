@@ -2,7 +2,7 @@
 
 **Planned:** 2026-09-16 · **Implemented:** one task card at a time.
 
-This document is the narrative bridge between `ARCHITECTURE.md` (what) and `task_cards/` (how).
+This document is the narrative bridge between `ARCHITECTURE.md` (what) and the task cards (how).
 This file is orientation; the task cards are the instructions.
 
 ---
@@ -43,7 +43,7 @@ TC-001 → TC-002 → TC-004 → TC-005 → TC-006 → TC-008 → TC-011 → TC-
 ```
 
 Nine of the sixteen cards. TC-003, TC-007, TC-009, TC-010, TC-012, TC-013 and TC-015 hang off it and
-can be parallelised (see `TASK_INDEX.md` §Parallelisation), but sequential execution is recommended:
+can be parallelised, but sequential execution is recommended:
 the ordering cost is small and it eliminates every merge hazard on the shared append-only files.
 
 ## 4. The three risks that actually decide this project
@@ -67,7 +67,6 @@ the ordering cost is small and it eliminates every merge hazard on the shared ap
 - [ ] `./run_test.sh` on a folder of images → comparison PNGs a human can look at
 - [ ] `./env.sh python -m crackvision.realsense_capture --synthetic 3` → valid RGB-D + metadata
 - [ ] `docs/RUNBOOK.md` reproduces the whole thing from a clean clone
-- [ ] every card has an honest entry in `docs/COMPLETION_LOG.md`
 
 **Not** part of done: any accuracy number, any real crack imagery, any 3D, any robot motion.
 

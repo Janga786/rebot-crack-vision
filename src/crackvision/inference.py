@@ -6,8 +6,8 @@ subprocess, verifying the outputs, and handling CUDA OOM without retrying or kil
 (docs/INTERFACES.md §3.2, ARCHITECTURE.md §9).
 
 The released OpenCrack checkpoint's own metadata (`trainer_name`) names a custom trainer class,
-`nnUNetTrainerSaveEvery10`, that nnunetv2 2.8.1 does not ship (discovered and diagnosed in TC-006,
-docs/COMPLETION_LOG.md). nnU-Net resolves the trainer class via its own documented
+`nnUNetTrainerSaveEvery10`, that nnunetv2 2.8.1 does not ship (discovered and diagnosed in TC-006).
+nnU-Net resolves the trainer class via its own documented
 `nnUNet_extTrainer` environment variable extension point, so this module writes a tiny inference-only
 shim (inherits `nnUNetTrainer` unmodified) into `logs/ext_trainer/` on every real run and points the
 subprocess's environment at it. No training is ever invoked (adr/010).
@@ -43,7 +43,7 @@ _OOM_RE = re.compile(r"(?i)(out of memory|outofmemoryerror|cuda error: out of me
 # class-name lookup for INFERENCE (nnU-Net's recursive_find_trainer_class_by_name(), via the
 # documented nnUNet_extTrainer environment variable), never to train.
 _EXT_TRAINER_CLASS_NAME = "nnUNetTrainerSaveEvery10"
-_EXT_TRAINER_SOURCE = f'''"""Inference-only shim — see crackvision.inference module docstring, docs/COMPLETION_LOG.md TC-006.
+_EXT_TRAINER_SOURCE = f'''"""Inference-only shim — see crackvision.inference module docstring.
 
 Recreates the class NAME the OpenCrack checkpoint's "trainer_name" metadata field requires, so
 nnU-Net's recursive_find_trainer_class_by_name() can resolve it via the nnUNet_extTrainer

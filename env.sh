@@ -65,7 +65,7 @@ _crackvision_env_setup() {
         set -u
     fi
     if [ $_activate_status -ne 0 ]; then
-        echo "env.sh: failed to activate conda env 'crackvision'. Has it been created? See task_cards/TC-002-python-environment.md." >&2
+        echo "env.sh: failed to activate conda env 'crackvision'. Has it been created? See docs/RUNBOOK.md." >&2
         return 1
     fi
 

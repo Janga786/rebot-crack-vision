@@ -7,7 +7,7 @@ eye. This module is the only place that renders them: `{case}_mask.png` (binaris
 
 The original is loaded with the same `exif_transpose` + `convert("RGB")` steps `prepare_inputs`
 (TC-007) applied before generating the nnU-Net input, so its dimensions match the prediction even
-for an EXIF-rotated source (docs/COMPLETION_LOG.md, TC-007 review integration risk).
+for an EXIF-rotated source (an integration risk found in the TC-007 review).
 """
 
 from __future__ import annotations

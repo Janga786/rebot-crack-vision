@@ -72,4 +72,4 @@ replay vs live log (max |diff|):
   P_post[c]        n= 18 max 0.0133 (frame 0015)  median 9e-05
   mismatches: {"stage": ["0004: full_frame vs roi"], "measured_only_in_one": ["0003", "0010"]}
 latency: {"processing_ms": {"n": 33, "median": 351.0, "p95": 1065.5, "max": 1078.6}, "inference_ms": {"n": 33, "median": 182.2, "p95": 777.3, "max": 785.4}, "latency_ms": {"n": 33, "median": 351.0, "p95": 1065.5, "max": 1078.6}}
--> /tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/replay_default_tr18_tilt30/tr18_tilt30_replay.json
+-> /tmp/scratch/lab18_after/replay_default_tr18_tilt30/tr18_tilt30_replay.json

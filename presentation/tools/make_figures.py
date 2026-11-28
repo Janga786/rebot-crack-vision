@@ -192,7 +192,7 @@ def fig_scoreboard() -> Path:
             "9 of 16 task cards shipped and independently approved this week",
             fontsize=15.5, fontweight="bold", color=INK, va="center", ha="left")
     ax.text(0.15, len(cards) + 0.55,
-            "Each card: written spec → implementation agent → independent adversarial review → "
+            "Each card: written spec → implementation → independent adversarial review → "
             "approve or send back. Three cards came back for revision before they were approved.",
             fontsize=10.5, color=INK_2, va="center", ha="left")
     fig.tight_layout()

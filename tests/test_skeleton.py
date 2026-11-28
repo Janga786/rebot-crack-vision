@@ -1,7 +1,6 @@
 """tests/test_skeleton.py — mask cleanup and skeletonization. Built by TC-010.
 
-Synthetic masks only, no model needed, per task_cards/TC-010-skeletonization.md. `prepare_inputs`/
-`inference` are never invoked here.
+Synthetic masks only, no model needed. `prepare_inputs`/`inference` are never invoked here.
 """
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-exec(open('/tmp/claude-1000/-home-boosterk1/6de7efff-a635-4062-9723-be62a8da4f21/scratchpad/he01diag/diag.py').read().split('m0 = np.zeros')[0])
+exec(open('/tmp/scratch/he01diag/diag.py').read().split('m0 = np.zeros')[0])
 from crackvision.config import load_config
 cands = {"CAD (end_effector.yaml)": R/"config/robot/end_effector.yaml",
          "in force: fitted 2026-11-11": R/"config/robot/end_effector.fitted_2026-11-11.yaml",

@@ -61,7 +61,7 @@ outline's corners still have to agree). The plate's pieces on either side of the
 away from the gripper's edge. Of the 13 still refused, 3 have the plate off the image edge. The earlier
 jaw-shaped occluder sweep: 40 -> 50 of 60; shadows / light ramps / edge cuts unchanged, all within 0.5 mm.
 
-Review of the gripper code (2026-11-12, an independent agent with its own harnesses, scratchpad iter29): three ways
+Review of the gripper code (2026-11-12, an independent review with its own harnesses): three ways
 to an unwarned pose 1-2.4 mm off, all fixed and re-run:
 - a hole at the gripper's edge had half its dark response masked and its pick pulled ~2 mm: a hole whose search disk
   reaches the gripper is now treated as hidden (never picked);

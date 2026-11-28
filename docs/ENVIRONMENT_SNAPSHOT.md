@@ -54,12 +54,12 @@ rows were:
 
 ## GPU note — this snapshot vs. the host's own record
 
-The above WARN rows are **honest for the process that captured this snapshot** (an agent session
+The above WARN rows are **honest for the process that captured this snapshot** (a sandboxed session
 without a visible NVIDIA device). They do **not** mean this project has never run on a GPU:
 
 - `docs/MACHINE_STATE.md` (captured 2026-09-16, a direct shell probe of the same host) records an
   **NVIDIA GeForce RTX 3090, 24576 MiB, driver 580.173.02**, healthy and idle.
-- `docs/COMPLETION_LOG.md` documents multiple real `nnUNetv2_predict_from_modelfolder` runs on that
+- The build records (in git history) document multiple real `nnUNetv2_predict_from_modelfolder` runs on that
   same CUDA device for TC-006, TC-008 and TC-009 (e.g. "the real OpenCrack checkpoint ran end-to-end
   ... on both CUDA and CPU"), with GPU memory checked before/after each run (`178 MiB` idle baseline,
   no leaks).

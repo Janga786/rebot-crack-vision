@@ -15,7 +15,7 @@ Commits: [`2ce379b`](https://github.com/Janga786/rebot-crack-vision/commit/2ce37
 
 ## Why it was done
 
-Non-root access to the D405 is granted by the official librealsense udev rule, installed through the Opus-reviewed privileged path.
+Non-root access to the D405 is granted by the official librealsense udev rule, installed through the reviewed privileged path.
 
 - Requirement **REQ-HOST-3**: Device access (RealSense, arm adapter) granted by reviewed least-privilege actions
 - Requirement **REQ-CAM-1**: D405 discovery with actionable diagnostics (USB 3, firmware, permissions)

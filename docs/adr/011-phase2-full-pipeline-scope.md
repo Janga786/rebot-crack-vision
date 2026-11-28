@@ -9,7 +9,7 @@ recorded in ADR-002 (depth consumed after segmentation only), ADR-008 (skeleton 
 perception endpoint, no traversal), ADR-009 (robot control, calibration and ROS 2 are deferred) and
 ADR-010 (no training this phase).
 
-Goal **G-001** (`plan/goals.json`) now states the full scope in scope: D405 capture → crack
+Goal **G-001** now states the full scope in scope: D405 capture → crack
 segmentation (OpenCrack) → ordered crack paths → calibrated 3D robot coordinates → MoveIt trajectory
 planning → validated reBot B601-DM execution, with physical execution only through an
 operator-enabled commissioning mode. The phase-1 deferrals in ADR-002/008/009 therefore have to lift.

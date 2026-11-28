@@ -2,7 +2,7 @@
 """scripts/check_host.py — host version manifest + drift/isolation checker. Built by HOST-01.
 
 Compares the live host inventory (OS, kernel, NVIDIA driver, CUDA toolkits, ROS/gz packages, the
-crackvision conda env, the claude CLI, bwrap) against config/host_versions.json, and asserts that
+crackvision conda env, bwrap) against config/host_versions.json, and asserts that
 ROS (system py3.10), the crackvision conda env (py3.11) and local inference stay isolated from each
 other.
 
@@ -32,8 +32,8 @@ EXIT_PRECONDITION = 3
 SCHEMA_VERSION = 1
 
 # Fields whose drift is reported but does not fail the run — the host is expected to drift here
-# (kernel updates land via unattended-upgrades; the claude CLI self-updates).
-WARN_ONLY_FIELDS = {"kernel", "claude_cli"}
+# (kernel updates land via unattended-upgrades).
+WARN_ONLY_FIELDS = {"kernel"}
 
 ROS_PACKAGES = [
     "ros-humble-desktop",
@@ -140,17 +140,6 @@ def crackvision_versions(root: Path) -> dict[str, str | None]:
         return {}
 
 
-def claude_version() -> str | None:
-    exe = shutil.which("claude")
-    if exe is None:
-        return None
-    result = _run([exe, "--version"])
-    if result is None or result.returncode != 0:
-        return None
-    text = (result.stdout or result.stderr).strip()
-    return text.splitlines()[0] if text else None
-
-
 def bwrap_version() -> str | None:
     exe = shutil.which("bwrap")
     if exe is None:
@@ -179,7 +168,6 @@ def collect_live_inventory(root: Path) -> dict:
         },
         "gz_sim": gz_sim_version(),
         "crackvision": crackvision_versions(root),
-        "claude_cli": claude_version(),
         "bwrap": bwrap_version(),
     }
 

@@ -160,7 +160,7 @@
   }
  },
  "vs_offline": {
-  "a": "offline (/tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/eval_all/tr18_fric_frames.json)",
+  "a": "offline (/tmp/scratch/lab18_after/eval_all/tr18_fric_frames.json)",
   "b": "replay",
   "frames_compared": 42,
   "max_abs_diff": {
@@ -280,7 +280,7 @@
     "0041: full_frame vs roi"
    ]
   },
-  "offline": "/tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/eval_all/tr18_fric_frames.json"
+  "offline": "/tmp/scratch/lab18_after/eval_all/tr18_fric_frames.json"
  },
  "replay_measurement_vs_offline_truth": {
   "cross_track": {

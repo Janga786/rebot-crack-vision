@@ -1,5 +1,5 @@
 """tools/lab_session_2026_11_20/rehearsal_status.py — which runs of data/lab20/schedule.json have passed their
-rehearsal (data/lab20/rehearsals/verdicts.tsv, written by rehearse.sh; Block D by the agent's files, listed with
+rehearsal (data/lab20/rehearsals/verdicts.tsv, written by rehearse.sh; Block D from separate files, listed with
 --extra TSV in the same format).
 
     python3 tools/lab_session_2026_11_20/rehearsal_status.py [--markdown]

@@ -1,7 +1,7 @@
 """tests/test_prepare_inputs.py — the 3-channel RGB PNG guarantee + case_map.json. Built by TC-007.
 
 No GPU, no camera, no network: every fixture here is generated in-test with PIL, per
-docs/INTERFACES.md §3.1 and task_cards/TC-007-input-preparation.md.
+docs/INTERFACES.md §3.1.
 """
 
 from __future__ import annotations

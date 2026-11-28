@@ -227,7 +227,7 @@ specimen-block proxy, or itself.
 An earlier attempt at this card (documented as "attempt 00094" and reflected in this doc before the
 2026-09-30 ADR-014 recovery) found **zero reachable targets**: 4320/4320 `unreachable` (0
 reachable, 0 errors, 0 FK mismatches, 0 prefiltered), `feasible: false`, `max_feasible_square_m:
-0.0`. Its cause, root-caused by the 2026-09-30 technical-lead recovery session (ADR-014), was a
+0.0`. Its cause, found in the 2026-09-30 recovery (ADR-014), was a
 frame error, not a requirement or solver problem:
 
 - The standoffs 0.01/0.04 m were always meant as **tool-tip** clearances (0.04 m is

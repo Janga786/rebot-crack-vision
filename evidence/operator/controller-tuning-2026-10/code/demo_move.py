@@ -304,8 +304,8 @@ def _run(args, rt, bus_factory, choreo, gm, base, summary, sim_setup) -> int:
         zeroing = None
         go_file = Path(args.wait_go).expanduser() if args.wait_go else None
         if go_file is not None:
-            # 2026-10-17 operator: go to zero and hold first; the demo starts on the second go (a file the Claude
-            # session creates with the operator's words). The demo then starts and ends at zero.
+            # 2026-10-17 operator: go to zero and hold first; the demo starts on the second go (a file created
+            # with the operator's words). The demo then starts and ends at zero.
             start = {n: 0.0 for n in NAMES} | {"j1": measured["j1"]}   # J1 stays; the choreography turns it
             T_z = max(3.0, max(1.875 * abs(measured[n] - start[n]) / PARK_SPEED for n in NAMES))
             zeroing = Path_(measured, [(T_z, dict(start))])

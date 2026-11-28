@@ -124,7 +124,7 @@ drops). The **24 V switch is the e-stop at all times: a raised arm drops.**
   - `trajectory`: the file's path and sha256.
 - `cd ~/Projects/rebot_crack_vision/packages/arm_guard/src && ../../../env.sh python -m arm_guard events` lists the
   guard's own log.
-- To file a run as evidence: `claude-auto evidence add <card> <file>`.
+- To file a run as evidence, copy it under `evidence/operator/`.
 
 ## 5. The show demo (`basic-demo.sh`) is refused now
 

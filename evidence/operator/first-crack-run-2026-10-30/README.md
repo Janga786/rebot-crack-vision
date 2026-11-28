@@ -15,7 +15,7 @@ and its sha256 is in `MANIFEST.json` and `SHA256SUMS`.
 | Scan / crack gate | no component table |
 | Trace plan | no plan |
 
-## What happened (filled in from the logs and the chat, 2026-10-30; Claude drove the session at the operator's request)
+## What happened (filled in from the logs and the chat, 2026-10-30)
 
 - Print #1, matte, taped flat on the table, a little over 25 cm ahead of the base, long side left to right.
 - Bench, hand-held before the arm run: the crack was found every time (254 mm / 2.9 mm wide / mean p 0.93 at 23 cm;

@@ -2,7 +2,7 @@ import json,sys,numpy as np
 sys.path.insert(0,'/home/boosterk1/Projects/rebot_crack_vision/src')
 from crackvision import specimen as sp
 from pathlib import Path
-S='/tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after'
+S='/tmp/scratch/lab18_after'
 R=Path('/home/boosterk1/Projects/rebot_crack_vision')
 spec=sp.load_specimen(sp.ensure_extracted(R/'specimens','crack_01'))
 xy,_,_=spec.centerline('main').dense(0.5)

@@ -238,7 +238,7 @@ is overwritten. Then fill in the README's "What the operator saw" section:
 - anything refused or stopped;
 - whether the camera mount side matched.
 
-File it with `claude-auto evidence add <card> <file>` if wanted. TODO.md item 0b.2 is closed by this run.
+File it under `evidence/operator/` if wanted. TODO.md item 0b.2 is closed by this run.
 
 ## Known limits
 

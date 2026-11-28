@@ -45,7 +45,7 @@ rebot-capstone `main`. Start with the runbook: **[LAB_SESSION_2026-11-12.md](LAB
 - **Pipeline**: the trace is refused before sending when J2 would hit its cap (crack beyond ~0.29 m); frames recorded
   during the trace and `tools/trace_accuracy.py` (fingertip vs crack from the camera alone); the arm-held depth
   session; `smooth-sim` on the rendered 3D-printed plate (`SIM_SPECIMEN`).
-- **Plate registration under bad light** (second review round, 17 agents): holes judged by darkness relative to
+- **Plate registration under bad light** (second review round): holes judged by darkness relative to
   their surroundings, every outline side within 5 %, 3 of 4 corners agreeing with the holes, and the plate's top
   also found by depth (a plate's height above the table). On the 12 real frames with synthetic perturbations:
   half-image shadows 33 -> 47 of 48 register, lighting ramps 45 -> 48, an edge depth cut that used to give a pose
@@ -64,7 +64,7 @@ rebot-capstone `main`. Start with the runbook: **[LAB_SESSION_2026-11-12.md](LAB
 - **Checked and left alone**: crack detection is unchanged from 0.5x to 1.8x brightness (no exposure lock needed);
   a lower refinement grow threshold buys 0.4-0.8 % recall for 0.3-3 % precision (kept 0.5); test-time augmentation
   no gain.
-- **Review**: a 41-agent review of the new code found 7 real defects (a wrong plate pose labelled precise, a refused
+- **Review**: a review of the new code found 7 real defects (a wrong plate pose labelled precise, a refused
   trace holding the arm at the scan pose, a refined outline that could cover only part of the crack, a stereo
   restore that could leave the camera on manual exposure, ...): all fixed and re-checked.
 

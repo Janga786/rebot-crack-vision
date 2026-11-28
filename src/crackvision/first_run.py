@@ -1416,7 +1416,7 @@ def cmd_archive(cfg: Config, args: argparse.Namespace) -> int:
     print(f"archived case {args.case}: {n} files copied (originals untouched) -> "
           f"{dest.relative_to(cfg.root) if dest.is_relative_to(cfg.root) else dest}")
     print(f"  next: write what you saw into {dest.name}/README.md (offset, wobble, anything refused); "
-          f"file it with `claude-auto evidence add <card> <file>` if wanted")
+          f"file it under evidence/operator/ if wanted")
     return EXIT_OK
 
 

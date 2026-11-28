@@ -4,7 +4,7 @@ Question: can the hand-eye session also estimate the arm's joint zero offsets (H
 few mrad shift the lifted scene by up to 4.8 mm while the validation only sees 1.8 mm), and settle where the
 2026-11-11 fit's ~18° camera error sits? A research workflow (solver map, literature, an observability study on our
 22 poses, a design, an adversarial critique) answered it overnight; all numbers synthetic, nothing run on the arm.
-Scripts: the session scratchpad `iter3/` (not kept); the conclusions below are what matters.
+Scripts: a scratch folder `iter3/` (not kept); the conclusions below are what matters.
 
 ## What is identifiable
 

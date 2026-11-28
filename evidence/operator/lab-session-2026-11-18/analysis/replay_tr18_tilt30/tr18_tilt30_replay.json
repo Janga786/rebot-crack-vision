@@ -160,7 +160,7 @@
   }
  },
  "vs_offline": {
-  "a": "offline (/tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/eval_all/tr18_tilt30_frames.json)",
+  "a": "offline (/tmp/scratch/lab18_after/eval_all/tr18_tilt30_frames.json)",
   "b": "replay",
   "frames_compared": 33,
   "max_abs_diff": {
@@ -263,7 +263,7 @@
     "0032: roi_fallback vs roi"
    ]
   },
-  "offline": "/tmp/claude-1000/-home-boosterk1/2d6990ee-ab59-46d8-a370-55c1b671acd4/scratchpad/lab18_after/eval_all/tr18_tilt30_frames.json"
+  "offline": "/tmp/scratch/lab18_after/eval_all/tr18_tilt30_frames.json"
  },
  "replay_measurement_vs_offline_truth": {
   "cross_track": {

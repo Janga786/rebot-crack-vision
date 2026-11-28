@@ -4,7 +4,7 @@
 
 ## What was done
 
-Implemented interactively by the technical-lead recovery session (Claude Opus 5.5, operator-authorised, 2026-09-30); commit baed324. Operator facts: D405 eye-in-hand on Seeed stock D405_305_Mount (~15 deg), extrinsic unmeasured (CAD prior only). Please re-derive the tool_tip and camera prior claims (see card body) and run the checks.
+Implemented 2026-09-30; commit baed324. Operator facts: D405 eye-in-hand on Seeed stock D405_305_Mount (~15 deg), extrinsic unmeasured (CAD prior only). Please re-derive the tool_tip and camera prior claims (see card body) and run the checks.
 
 _This step was a physical procedure performed by the operator; the evidence files below were recorded during it and then independently audited._
 

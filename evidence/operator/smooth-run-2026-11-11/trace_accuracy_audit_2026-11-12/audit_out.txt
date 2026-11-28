@@ -125,4 +125,4 @@ print02
   fitted tip mm per mrad at the median trace pose: j1 [ 0.    0.23 -0.  ], j2 [0.03 0.   0.21], j3 [-0.29 -0.02 -0.27], j4 [-0.27 -0.02 -0.03]
   tip error for J2 16.5 / J3 9.4 / J1 9 mrad: {'j2_16p5': [0.5, 0.0, 3.4], 'j3_9p4': [-2.7, -0.2, -2.6], 'j1_9': [0.0, 2.1, -0.0]}
 
-wrote /tmp/claude-1000/-home-boosterk1/6de7efff-a635-4062-9723-be62a8da4f21/scratchpad/iter7/audit_out.json
+wrote /tmp/scratch/iter7/audit_out.json

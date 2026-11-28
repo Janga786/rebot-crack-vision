@@ -363,7 +363,7 @@ The same estimator, fed frame by frame while the runner plays the trace, and (op
 the runner. Code: `src/crackvision/trace_tracker_live.py`; wiring: `smooth_run --trace-tracker off|shadow|apply`;
 replay harness: `tools/trace_tracker_replay.py`; basis check: `tools/trace_correction_basis_check.py`; tests:
 `tests/test_trace_tracker_live.py`. The runner half (`~/rebot_setup/demo_move.py --trace-correction
-config/robot/trace_correction.yaml`, `~/rebot_setup/trace_correction.py`) was built at the same time by another agent;
+config/robot/trace_correction.yaml`, `~/rebot_setup/trace_correction.py`) was built at the same time;
 this part describes the repo half and the interface as both sides implement it. **Nothing here has run on the arm.**
 
 ### What it does, per frame
@@ -452,7 +452,7 @@ file name), `c_mm`, `h_mm` (TARGETS, absolute), `t_meas_unix_ns` (the frame's ca
 `sigma_c_mm`, `sigma_h_mm`. Target = -(estimated bias), clamped to the gate corridor (c +-5 mm, h 0..6 mm; the runner
 then clamps to its own, tighter, corridor). Bias only: the encoder part is not chased.
 
-**Runner side, as built (summary of the runner agent's list)**: `--trace-correction CONFIG` (needs `--chain`); a
+**Runner side, as built (summary)**: `--trace-correction CONFIG` (needs `--chain`); a
 segment with a basis is checked over the whole (c, h) box before it plays (offset bound, limits, speeds, floor, guard
 rules at the corners, gravity margin: see "The 30 s segment check with the flag" below); the file is polled at <= 20 Hz; c, h follow the target at 4 mm/s; no fresh command for 1.5 s -> hold, 3 s ->
 back to 0; target 0 outside the window and on stop / park / guard hold / abort; the state file gets
@@ -577,8 +577,8 @@ the simulated runner from the chain directory's file times, seg_NNN.json -> seg_
 | spec07 real, slow 2, on the arm (2026-11-15) | 20.0 s | not run | not run |
 
 - In the simulated runner the envelope costs 3-4x what it costs offline (the check shares the CPU with the 200 Hz
-  fake loop and yields the GIL in its loops); on the arm the nominal check was 1.0-1.3x the offline one. The runner
-  agent's estimate for spec07 on the arm with the flag is ~23 s; that is inferred, not measured.
+  fake loop and yields the GIL in its loops); on the arm the nominal check was 1.0-1.3x the offline one. The runner-side
+  estimate for spec07 on the arm with the flag is ~23 s; that is inferred, not measured.
 - **So the closed loop at the real slow factor could not be simulated end to end**: at slow 2 the simulated runner
   refuses the trace (the refusal path worked: the arm went home, the run ended with the refusal as its reason). The
   closed-loop table below is at slow 1.
