@@ -4,10 +4,12 @@
 A full run is one `crack_pipeline.sh smooth` case on the real arm: search, scan, plan and trace, from scratch. This
 reads each run's own record (`crack_trace/<case>_smooth/smooth_run.json`, the event log written during the run) and
 counts the runs whose last event is "trace done". For the traced runs it also prints the camera-measured cross-track
-distance of the fingertip from the true crack centreline at hover (`trace_accuracy.json`, tools/trace_accuracy.py).
+distance of the fingertip from the true crack centreline at hover (median and max) and the fingertip's height above the
+plate (`trace_accuracy.json`, tools/trace_accuracy.py).
 
 For comparison it prints how far the first plans of 2026-11-11 (made with the CAD camera pose, before the pose was
-re-estimated from data) lay beside the true centreline, from the 2026-11-12 trace-accuracy audit.
+re-estimated from data) lay beside the true centreline, from the 2026-11-12 trace-accuracy audit. Those are planned
+paths: the audit found the fingertips still ended near the crack because other CAD errors cancelled the camera error.
 
 Standard library only. Run from the repository root:  python3 tools/count_full_runs_2026-11-15_18.py
 """
@@ -48,18 +50,23 @@ def main() -> int:
             if traced:
                 acc = accuracy_file(sdir, doc["case"])
                 if acc is not None:
-                    xt = json.loads(acc.read_text())["summary"]["at_hover"]["cross_track_mm"]["median"]
+                    hov = json.loads(acc.read_text())["summary"]["at_hover"]
+                    xt = (hov["cross_track_mm"]["median"], hov["cross_track_mm"]["max"],
+                          hov["height_above_top_mm"]["median"])
             note = refused["what"] if refused else why
             runs.append((day, doc["case"], traced, note, xt))
 
-    print(f"{'day':<11} {'case':<17} {'traced':<7} {'cross-track median at hover (mm)':<34} ending")
+    print(f"{'day':<11} {'case':<17} {'traced':<7} {'at hover: cross-track median / max, height median (mm)':<56} ending")
     for day, case, traced, note, xt in runs:
-        print(f"{day:<11} {case:<17} {'yes' if traced else 'no':<7} {'' if xt is None else xt:<34} {note}")
+        cell = "" if xt is None else f"{xt[0]} / {xt[1]}, {xt[2]}"
+        print(f"{day:<11} {case:<17} {'yes' if traced else 'no':<7} {cell:<56} {note}")
     n_traced = sum(1 for r in runs if r[2])
-    xts = [r[4] for r in runs if r[4] is not None]
+    xts = [r[4][0] for r in runs if r[4] is not None]
+    hts = [r[4][2] for r in runs if r[4] is not None]
     print(f"\nfull runs: {len(runs)}; traced along the crack: {n_traced}")
     if xts:
-        print(f"camera-measured cross-track median at hover, traced runs: {min(xts):.1f} to {max(xts):.1f} mm")
+        print(f"camera-measured cross-track median at hover, traced runs: {min(xts):.1f} to {max(xts):.1f} mm; "
+              f"fingertip height above the plate at hover (median): {min(hts):.0f} to {max(hts):.0f} mm")
 
     audit = json.loads(AUDIT.read_text())
     lo = min(v["planned_vs_true"]["xy_dist_mm"]["min"] for v in audit.values())
