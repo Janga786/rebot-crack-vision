@@ -1,6 +1,6 @@
 # Lab session 2026-11-20: development data for the controller spread, a headroom check and the joint simulation
 
-**Development data, not the paper's held-out test set.** Every run of this session is labelled `development`; none
+**Development data, not a held-out test set.** Every run of this session is labelled `development`; none
 of it may be used as test data.
 
 **Status: run on the arm 2026-11-21, PAUSED after run 76 of 86** (Blocks A, B, C complete; Block D half done, its gravity survey aborted on the runner's tracking limit; Block E not run). Results, what was skipped and every rule changed during the session: `evidence/operator/lab-session-2026-11-20/README.md`. The text below is the runbook as prepared on 2026-11-20, with the changes made during the session marked where they apply.
