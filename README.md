@@ -1,227 +1,170 @@
-# reBot crack-inspection arm
+# A robot arm that finds a crack and traces it
 
-**A six-joint robot arm that finds a crack with its wrist camera, locates it in 3D and traces it, built and
-measured on real hardware.** This is my senior-design project at Fort Lewis College (September 2026 to present).
+A wrist camera finds a crack-shaped groove in a 3D-printed plate, and the arm follows it.
 
-Jangara Bliss · B.S. Computer Engineering, expected May 2027 · advisor Dr. Yiyan Li ·
-[project page](https://janga786.github.io/projects/rebot-crack-inspection/) ·
-[56-second overview video](evidence/operator/lab-session-2026-11-15/video/spec07_showcase.mp4) ·
-[controller write-up](docs/motion/CONTROLLER_TUNING.md)
+- **7 of 9 full runs traced their whole planned path** on 15 and 18 November 2026: about 130 mm of a crack of nearly 160.
+  On 21 November, with the plate taped in one place, 27 of 29 did.
+- **I built** the checks on what the crack network finds, the scoring, the planner and the control loop.
+- **Not mine:** the network, [OpenCrack](https://huggingface.co/fadeevla/opencrack-nnunet) by V. A. Fadeev. I use its
+  public weights and did not train it.
+- **Underneath:** a 200 Hz Python loop commands seven motors over CAN, and a guard checks each command my code
+  sends.
 
 <p align="center">
   <img src="docs/media/hero_trace.gif" width="100%"
-       alt="Wrist-camera view of a real run: the crack mask in red on a 3D-printed plate, the fingertip following the crack, and the camera-measured height and distance from the crack line">
+       alt="Wrist-camera view of a real run: the fingertip follows the crack, marked in red on a 3D-printed plate, and its measured distance is shown">
 </p>
 
-Real run `spec07` on 2026-11-15, drawn from that run's own camera frames and logs. **The specimen is a 3D-printed
-plate with a crack-shaped groove, not concrete, and the fingertip hovers about 4 cm above it.** The arm does not
-touch the surface yet. Both limits are deliberate at this stage and are listed under
-[Limits and open problems](#limits-and-open-problems).
+*A real run on 15 November 2026. The fingertip hovers about 4 cm above the plate.*
 
-## Results at a glance
+Jangara Bliss, B.S. Computer Engineering, expected May 2027. This is my senior design project at Fort Lewis College,
+begun in September 2026 and advised by Dr. Yiyan Li.
+[56-second video](evidence/operator/lab-session-2026-11-15/video/spec07_showcase.mp4) ·
+[project page](https://janga786.github.io/projects/rebot-crack-inspection/)
 
-Every number is from a powered run I attended at the arm, or from a script run on that run's saved data. The
-conditions matter, so they are in the table.
+Start with [`text_veto.py`](src/crackvision/text_veto.py#L191-L269) (tells small print from a crack),
+[`core.py`](packages/arm_guard/src/arm_guard/core.py#L131-L187) (the rules each command must pass) and
+[`demo_move.py`](evidence/operator/lab-session-2026-11-20/runner_snapshot/demo_move.py#L2088-L2139) (one loop cycle).
 
-| What | Measured | Conditions | Record |
-|---|---|---|---|
-| Search, scan and trace in one go | **27 of 29** attempts traced the crack; the other 2 were refused by the runner's own pre-trace check | 2026-11-21, 3D-printed plate, one plate position; every run detects and plans again from scratch | [session](evidence/operator/lab-session-2026-11-20/README.md) |
-| Full runs after I re-estimated the camera's pose from data | **7 of 9** completed a trace along the crack (camera-measured cross-track, per-run median 1.0 to 7.2 mm; in spec06 the first five camera frames read 20 to 33 mm, before the tool reached the start of the crack, and at most 7.8 mm after that); 1 found no crack, 1 was refused before the trace was sent (plate too far out for the J2 torque cap) | 2026-11-15 and 11-18, 3D-printed plate, fingertip 38 to 61 mm above it. For comparison, the first plans on 11-11, made with the CAD camera pose, lay 6.4 to 8.7 cm from the crack centreline; those traces still ended near the crack because other CAD errors cancelled | [script](tools/count_full_runs_2026-11-15_18.py), [11-15](evidence/operator/lab-session-2026-11-15/README.md), [11-18](evidence/operator/lab-session-2026-11-18/README.md), [11-11 audit](evidence/operator/smooth-run-2026-11-11/trace_accuracy_audit_2026-11-12/README.md) |
-| Fingertip distance from the true crack centreline | **6.2 mm** median (mean of 15 runs, sd 0.8); best single runs 1.0 and 1.5 mm | Measured by the camera against the plate's ground truth, independent of the arm's kinematics; 45 mm hover | [11-21](evidence/operator/lab-session-2026-11-20/README.md), [11-18](evidence/operator/lab-session-2026-11-18/README.md) |
-| Tracking error on the crack | **4.82 → 2.04 mm** rms after I replaced the friction feed-forward | 3 runs against 9 runs on the same day; joint tracking only, not calibration | [session](evidence/operator/lab-session-2026-11-20/README.md), [study](docs/motion/CONTROL_RESEARCH_2026-11-17.md) |
-| Crack centreline from the segmentation model | **0.45 mm** mean error, 0.98 mm at the 95th percentile, recall 0.86 | 12 real camera frames at 13 to 24 cm; public weights with no training; my 0.90 recall target was **not met** | [report](evidence/perception/real-plate-2026-11-12/crack_detection_real.md) |
-| Elbow gravity load | **6.6 N·m** measured against 2.7 N·m from the vendor's model | Slow torque test on joint 3 | [write-up §6](docs/motion/CONTROLLER_TUNING.md#6-identification-of-the-real-loads) |
-| Holding error on loaded joints | **0.04–0.05 → ≤ 0.005 rad** | Single-joint holds after tuning; 41 logged runs | [write-up](docs/motion/CONTROLLER_TUNING.md) |
-| Control loop, no crack tracing | **200 Hz** to 7 motors over CAN; period median 5.0 ms, p99 5.1, p99.9 12.9, max 16.6 | Host loop, motors in MIT (impedance) mode; 13 runs, 17 to 30 October, 200,630 cycles | [script](tools/loop_stats.py) |
-| Control loop, crack runs | Moving: p99 5.1 to 5.2 ms. Long holds: mean 10.1 to 11.3 ms, p99 21 to 22 | 2026-11-15, 3 runs. Longest gap in November 40.6 ms (11-11); the program aborts at 50 ms | [study §2.8](docs/motion/CONTROL_RESEARCH_2026-11-17.md#L137-L148), [11-11 logs](evidence/operator/smooth-run-2026-11-11/log_analysis_2026-11-12/README.md) |
-| Camera-to-arm calibration | **Failed** my 3 mm check: 16.4 mm rms on held-out poses (the CAD value gives 32.6 mm) | 18 poses plus 4 held out; kept because it beats CAD; the cause is narrowed to joint 1 | [session](evidence/operator/lab-session-2026-11-15/README.md) |
-| Powered runs in November | **98** over four sessions (7, 8, 9 and 74), every one logged; 1 abort | On top of the 41-run tuning campaign in October | session records below |
+## Finding the crack
 
-## How it works
+1. The camera looks at the plate from three places. OpenCrack gives each pixel a probability of being crack.
+2. [My checks](src/crackvision/crack_filter.py) drop a candidate if the network is unsure, the size is wrong, the surface
+   around it is not flat, it is no darker than its surroundings, or it looks like print.
+3. What is left is thinned to a line and placed in 3D with the depth image.
+4. The camera moves over the whole crack and looks again. The fingertip's path is planned from that view.
 
-```mermaid
-flowchart TB
-  subgraph Perception
-    direction LR
-    A["Wrist camera<br/>RealSense D405<br/>colour and depth"] --> B["Crack mask<br/>nnU-Net, public<br/>OpenCrack weights"]
-    B --> C["Crack gate<br/>confidence, shape,<br/>text veto, depth step"]
-    C --> D["Skeleton and<br/>ordered path"]
-  end
-  subgraph Geometry
-    direction LR
-    E["Lift to 3D<br/>plane fitted to the surface"] --> F["Camera to arm base<br/>hand-eye transform"]
-    F --> G["Inverse kinematics and<br/>minimum-jerk trajectory"]
-  end
-  subgraph Motion
-    direction LR
-    H["Rehearsal on a<br/>simulated motor bus"] --> I["arm_guard<br/>last-line command filter"]
-    I --> J["200 Hz loop<br/>gravity and friction<br/>feed-forward"]
-    J --> K["7 Damiao motors on CAN<br/>position loop in each motor"]
-    K -.->|encoders, 200 Hz log| J
-  end
-  Perception --> Geometry --> Motion
-```
+**The day it chose a caption.** On 30 October the first search on the arm picked the printed caption under a photo of a
+crack. The network gave it almost 0.9, and it passed every check. Print is interrupted at each letter and word, so the
+new check counts interruptions. On the saved frames it rejects the caption in all 9 views and the crack in none of 8.
+Several views show the same sheet, and I set the threshold on these same frames
+([report](docs/OVERNIGHT_2026-11-05.md#5-p3-printed-text-and-depth-based-rejection)).
 
-One command runs the whole sequence: the arm sweeps three views, merges what the model saw, scans the best
-candidate, plans a path along it, traces, and goes home (`scripts/crack_pipeline.sh smooth`). During the trace a
-tracker measures the fingertip's offset from the crack in the camera frames; for now it only measures. Each
-trajectory is played against a simulated motor bus first. On the arm, every motor command then passes `arm_guard`, which checks
-it against joint ranges, step and speed limits, gain and torque caps and keep-out margins before it reaches the bus.
+**The score.** The plate is printed from a file, so the true crack is known. On 12 real frames the line found is 0.45 mm
+off on average. Recall, the share of the main crack found within 1 mm, is 0.86. My target was 0.90
+([record](evidence/perception/real-plate-2026-11-12/crack_detection_real.md)).
 
-<table>
-<tr>
-<td width="50%"><img src="docs/media/arm_with_d405.jpg" alt="The reBot B601-DM arm in the lab with the D405 camera on its wrist"></td>
-<td width="50%"><img src="docs/media/arm_trajectory_live.gif" alt="The physical arm running a commanded trajectory"></td>
-</tr>
-<tr>
-<td>The arm: a Seeed reBot B601-DM (six joints and a gripper) with the D405 on the stock wrist mount.</td>
-<td>The physical arm under commanded motion, October 2026 (<a href="docs/media/trajectory_live.mp4">full video</a>, <a href="docs/media/kinematics_live.mp4">kinematics demo</a>).</td>
-</tr>
-</table>
+- It is one plate.
+- I chose the settings on the same 12 frames.
+- Only [2 of the 12](tests/fixtures/real_plate_2026-11-11) are public.
 
-## My role, and how this was built
+## How I know where the fingertip is
 
-- **Team.** Two-person senior-design team (Robotic Arm Bridge Repair), advised by Dr. Yiyan Li. My teammate is
-  building a second arm from scratch. I am the only person working on this reBot arm, and the work in this
-  repository is mine.
-- **What I did.** I designed the system and its safety gating, chose the methods, brought up and operated the arm,
-  and made the tuning and safety decisions. I was at the arm with the power switch for every powered run.
-- **Evidence.** A result counts only when a script produces it from logged data, and the logs and scripts are in
-  [`evidence/`](evidence). I am responsible for every number here.
-- **Third-party work.** The arm, its motors and the camera are commercial products. The crack-segmentation weights
-  are the public OpenCrack nnU-Net, used as released with no training of my own
-  ([notices](docs/LICENSE-NOTICES.md)).
+My first good traces, on 11 November, were luck. Two ended 3 to 4 mm from the crack, but
+[an audit](evidence/operator/smooth-run-2026-11-11/trace_accuracy_audit_2026-11-12/README.md) found errors of 25 to 70 mm
+in the CAD camera and tool model that cancelled out.
 
-## What I found
+Now a [script](tools/trace_accuracy.py) measures that distance with the camera alone: it finds the plate and compares the
+fingertip with the true crack. The median was 1.0 to 7.2 mm per run on 15 and 18 November, and 6.2 mm over 15 runs on
+21 November. That day an older friction model gave 3.7 in three runs, and I don't know why yet.
 
-Each item is a problem the hardware showed me, what I did about it, and what I measured afterwards.
+**The camera calibration failed its check:** 16.4 mm on held-out poses, with a 3 mm limit. The CAD value gives 32.6, so I
+kept the calibration ([session](evidence/operator/lab-session-2026-11-15/README.md#1-hand-eye-calibration-session-he01)).
 
-**1. The vendor's model was wrong about gravity.** The elbow kept falling short of its target. A slow torque test
-measured 6.6 N·m of gravity load on joint 3 where the vendor URDF predicts 2.7. I identified gravity and friction on
-the arm, added both as feed-forward and retuned the gains, and the holding error on loaded joints fell from
-0.04–0.05 rad to 0.005 rad or less ([write-up](docs/motion/CONTROLLER_TUNING.md)).
+A run counts as traced when its log ends in "trace done". On 11 November, before these counts, 2 of 4 did.
+[Why the others stopped](docs/RESULTS.md#results).
 
-<p align="center">
-  <img src="evidence/operator/controller-tuning-2026-10/figures/f02_j3_compensation_progression.png" width="70%"
-       alt="Elbow lift on the real arm: tracking error with no feed-forward, URDF gravity, scaled gravity, and friction feed-forward">
-</p>
+## Run the guard's tests
 
-**2. The safety layers refuse, and the refusals are logged.** Since 2026-10-21 every motor command passes
-[`arm_guard`](docs/motion/ARM_GUARD.md), a last-line filter in front of the motor driver. A command that breaks a
-rule is never sent: the guard holds the arm and latches. Its rules are tested by fuzzing with a hostile planner.
-The planner and runner in front of it refuse too, before any motion: camera views that would have put the gripper
-within 15 mm of the floor limit, a plate placed where joint 2 would need 10.06 N·m against its 10 N·m cap, and two
-traces whose pre-trace check did not finish within its 30 s limit. A refused run is logged and skipped, never
-worked around ([safety case](docs/integration/SAFETY_CASE.md)).
-
-**3. The first crack search picked the wrong thing.** On 2026-10-30 the arm's final target was the printed caption
-under a crack photo, which had passed every check. I added a test that rejects rows of small print, a groove test
-from depth, and a 3D-printed specimen with exact ground truth so that detection could be scored
-([report](docs/OVERNIGHT_2026-11-05.md)). On 12 real frames of that specimen the centreline error is 0.45 mm, but
-recall is 0.86 against my 0.90 target because the thinnest 0.6 mm crack ends are missed at 13 to 24 cm.
-
-**4. My first accurate traces were luck.** The traces of 2026-11-11 landed 3–4 mm from the crack. An audit of the
-logs the next day showed three errors of 25 to 70 mm in the CAD camera and tool model cancelling each other, with
-the fingertip passing 12 mm above the plate where the plan believed 80 mm
-([audit](evidence/operator/smooth-run-2026-11-11/trace_accuracy_audit_2026-11-12/README.md)). I stopped trusting the
-arm's own kinematics for accuracy and built a camera-only measurement of the fingertip against the registered
-plate. The fingertip distances above use it. The tracking, holding and torque rows come from the motors' own
-encoders and torque readings, and the loop rows from the host's clock.
-
-**5. The calibration failed its own test, and I kept the failure in the record.** The hand-eye calibration of
-2026-11-15 gave 16.4 mm rms on held-out poses against a 3 mm requirement. The board detection is good to about
-2 mm, so the error is on the arm side: it follows the joint angles (R² 0.94) and flips sign with joint 1, and a
-joint-1 angle scale of 0.88–0.93 alone halves it. Measuring joint 1 against its encoder is the next step
-([session](evidence/operator/lab-session-2026-11-15/README.md)).
-
-**6. Predict from the logs, then test on the arm.** A study of the 200 Hz logs showed that the tracking error
-during a trace is mostly friction divided by joint stiffness, traced to three faults in the friction feed-forward
-([study](docs/motion/CONTROL_RESEARCH_2026-11-17.md)). A joint simulation fitted to the logs predicted 1.8 mm rms
-with a corrected friction model. The arm then measured 1.67 mm against 5.66 mm before (one pair of runs on
-2026-11-18), and 2.04 against 4.82 mm when repeated on 2026-11-21. The same simulation predicted that a
-disturbance observer would do better still (1.15 mm). It did not (1.95 mm), so it stays off.
-
-**7. The depth camera can detect the groove but not measure it.** The D405 reads only 5 to 11 % of the true groove
-depth per view, because stereo matching fills in a narrow groove. That is enough to tell a real crack from a
-printed line, and not enough to report crack depth
-([report](evidence/perception/real-plate-2026-11-12/README.md)).
-
-## Limits and open problems
-
-- **No concrete yet.** Every trace is on one 3D-printed plate (150 × 100 mm, groove 0.6–4.9 mm wide and 2–12 mm
-  deep, generated from a seed so the ground truth is exact: [`specimens/`](specimens)). The public model also
-  over-fires on masonry joints and similar texture.
-
-  <img src="docs/media/specimen_crack_01.png" width="80%" alt="The test specimen: top view of the 150 by 100 mm plate with its crack and four fiducial holes, and a cross-section of the groove">
-
-- **No contact.** The fingertip hovers 45 mm above the surface. Nothing is repaired or touched.
-- **The trace is open loop.** A tracker that measures the fingertip's offset from the crack during the trace runs
-  on the arm in shadow mode only: it measures and writes nothing to the controller. Closing that loop has been run
-  in simulation only ([tracker](docs/perception/TRACE_TRACKER.md)).
-- **Trace accuracy is 6 mm when repeated.** Single runs reached 1.0 and 1.5 mm, but 15 repeats gave a 6.2 mm
-  median. The difference is not explained yet; the plane fitted for the plan, the re-placed plate and the
-  calibration are the candidates.
-- **The arm is not commissioned.** Joint limits are still the vendor's values. The only e-stop is the 24 V switch,
-  which drops a raised arm. The motors' own CAN watchdog is off, so a dead host leaves each motor on its last
-  command ([TODO](TODO.md)).
-- **One unexplained abort.** A gravity-survey run on 2026-11-21 stopped on the runner's own tracking limit and
-  parked safely. A taut camera cable is suspected and not verified.
-
-## Current work
-
-I am studying how much of the remaining tracking error repeats from run to run, and whether learning from it on
-each path (iterative learning control and learned corrections) beats the feed-forward baselines above. The
-decision rules and predictions are written down before the arm data is collected.
-
-## Repository map
-
-| Path | What is there |
-|---|---|
-| [`src/crackvision/`](src/crackvision) | The pipeline: segmentation, crack gate, skeleton and paths, 3D lift, hand-eye calibration, IK, trajectory checks, trace tracker (61 modules, about 32,000 lines) |
-| [`packages/arm_guard/`](packages/arm_guard) | The last-line motor-command filter and its tests |
-| [`tools/`](tools), [`scripts/`](scripts) | Benchmarks, studies, trajectory generators, the one-command pipeline |
-| [`tests/`](tests) | About 1,190 test functions; no GPU, camera or arm needed for most |
-| [`evidence/operator/`](evidence/operator) | One folder per session on the arm: what ran, what failed, the numbers and the scripts behind them |
-| [`evidence/perception/`](evidence/perception) | Detection, depth and tracker evaluations on saved real frames and on synthetic renders |
-| [`docs/`](docs/README.md) | Design and decisions: [architecture](docs/ARCHITECTURE.md), 21 [decision records](docs/adr), [safety case](docs/integration/SAFETY_CASE.md), [risk register](docs/RISKS.md), session plans, [command reference](docs/README.md) |
-| [`specimens/`](specimens) | The printable crack plate, generated from a seed with exact ground truth |
-| [`ros2_ws/`](ros2_ws) | ROS 2 packages: robot description, MoveIt planning, camera node |
-
-The raw 200 Hz logs and camera frames of the November sessions (about 1.7 GB) are kept in my private working
-repository to keep this one small. Each session folder here has the summaries, the analysis and the scripts, and
-says what was left out. I am glad to share the raw data on request.
-
-## Run it without hardware
+No arm needed. Python 3.11:
 
 ```bash
-./env.sh pytest tests/ -q                     # the test suite; setup in docs/RUNBOOK.md
-bash scripts/synthetic_benchmark.sh --quick   # scores detection and 3D paths on rendered views of the specimen (GPU)
-./run_test.sh                                 # crack segmentation on your own images in data/input_originals/
+git clone --depth 1 https://github.com/Janga786/rebot-crack-vision
+cd rebot-crack-vision
+python3.11 -m venv .venv && . .venv/bin/activate
+pip install pytest==9.1.1
+python -m pytest -q packages/arm_guard/tests    # 201 passed, 1 skipped, about 20 s
 ```
 
-Setup from a clean clone, and every other command, is in [`docs/RUNBOOK.md`](docs/RUNBOOK.md) and
-[`docs/README.md`](docs/README.md).
+## The 200 Hz loop
 
-## Timeline
+The planner writes one file per move. The loop's program checks it and plays it
+([diagram](docs/RESULTS.md#from-camera-image-to-motor-command)).
 
-| Date | Milestone |
-|---|---|
-| 2026-09-16 | Project start: segmentation pipeline on files, with public weights |
-| 2026-10-10 | Arm bring-up: 7 motors on the CAN bus |
-| 2026-10-14 to 10-17 | Gravity and friction identified on hardware; 41-run tuning campaign |
-| 2026-10-21 to 10-22 | `arm_guard` in front of every command; first guarded trajectory; camera connected |
-| 2026-10-30 | First crack search on the arm: picked a caption, then the camera dropped off USB |
-| 2026-11-05 to 11-10 | Perception rebuilt offline: text veto, printable specimen, synthetic benchmark, hand-eye kit |
-| 2026-11-11 | First complete search, scan and trace on the 3D-printed plate |
-| 2026-11-12 | Audit: the first traces were accurate by cancelling errors |
-| 2026-11-15 | Hand-eye calibration (failed its check, kept); first camera-measured trace accuracy |
-| 2026-11-18 | Friction-model feed-forward tested on the arm; live tracker in shadow mode |
-| 2026-11-21 | 74-run session: repeatability, feed-forward comparison, speed |
+Cycle time in ms. The target is 5.
 
-## License and citation
+| Runs | Typical | p99 | Worst |
+|---|---|---|---|
+| October | 5.0 | 5.1 | 16.6 |
+| November, moving | 5.0 | 5.2 | 20 |
+| November, holding | 10 to 11 | 22 | 32 |
 
-My own code and documentation are released under the [MIT License](LICENSE). Third-party models, libraries and the
-vendor URDF keep their own licences ([notices](docs/LICENSE-NOTICES.md)). To cite this repository, use
-[`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" link).
+Typical is the median for October ([13 runs](tools/loop_stats.py), none with crack tracing) and the mean for
+[three runs of 15 November](docs/motion/CONTROL_RESEARCH_2026-11-17.md#28-loop-timing-fine-while-moving-slow-while-holding).
+The longest gap was 40.8 ms. The program aborts at 50.
 
-Contact: [janga786.github.io](https://janga786.github.io) · [LinkedIn](https://www.linkedin.com/in/jangarabliss/)
+**October's slow cycles fit a blocking read.** When a motor's feedback has not changed for 50 ms, the loop
+[asks it for a register](evidence/operator/lab-session-2026-11-20/runner_snapshot/first_move_j1.py#L363-L384) and waits
+up to 10 ms. Of the 346 slow cycles, 342 fall where a read was due. Among equally quiet cycles, 40 % do
+([script](tools/loop_read_check.py)). I have not timed the reads. November's slow holds are
+[still open](docs/RESULTS.md#limits-and-open-problems).
+
+**The vendor's model was wrong about the elbow.** From two motor torques at one pose I estimated a gravity load of
+6.6 N·m, against 2.7 in the model. Correcting for gravity and friction, with new gains, cut the holding error on one
+lift from 0.050 to 0.003 rad ([write-up](docs/motion/CONTROLLER_TUNING.md#6-identification-of-the-real-loads)).
+
+## What the guard does with a bad command
+
+`arm_guard` replaces the motor library's send calls when Python starts. In the Python environments where it is installed,
+every script goes through it. It refuses a command if:
+
+- a number in it is not finite, or the stiffness or torque is over its cap
+- the target is outside the joint's range, or too far from where the joint is
+- the joint could not stop before its limit at that speed
+- the commanded pose would enter a keep-out zone, such as the table
+- the motor reports a fault, or its feedback is old
+
+That motor gets a hold where it is instead, and the program gets an exception. From then on every command, to any motor,
+goes out as a hold, until someone resets the guard with a written reason. My 200 Hz program catches the exception and
+keeps sending, so all seven motors hold from the next cycle. If a program dies on the exception, the other motors stay
+on the last command they accepted, because their own timeout is off.
+
+**A failed motor ends differently.** If a motor reports a fault or stops answering, my program switches all seven off, and
+a raised arm falls. It was meant to hold for half a second first. With the guard on, the guard refuses that hold too, and
+the program [gives up on it at once](evidence/operator/lab-session-2026-11-20/runner_snapshot/demo_move.py#L2358-L2369). I
+know this from the code: none of the recorded runs ended in a motor failure.
+
+The guard itself does not cut the power, because the motors have no brake that I know of. Code that calls the library's
+C functions directly goes around the guard. [More on the guard](packages/arm_guard/README.md).
+
+## What you can recompute
+
+- **From logs in this repo:** October's [loop timing](tools/loop_stats.py), the
+  [elbow's load](evidence/operator/controller-tuning-2026-10/analysis/analyze.py) and
+  [7 of 9](tools/count_full_runs_2026-11-15_18.py).
+- **Only from saved results:** 27 of 29, and the
+  [distances](evidence/operator/lab-session-2026-11-20/analysis/cross_track.md).
+- **Not from here:** 0.45 mm and recall 0.86 (10 frames missing), the caption check, the calibration, and November's
+  loop timing (their recordings are private).
+
+## Tests that need no arm
+
+```bash
+pip install -r requirements/requirements-test.txt && pip install -e .
+python -m pytest -q tests             # perception, geometry, planning: 4 min
+bash tools/run_runner_tests.sh        # the 200 Hz program on a simulated bus: 10 min
+```
+
+[Counts and skips](docs/README.md#tests-without-the-lab-machine) · [workflow](.github/workflows/tests.yml)
+
+## Limits
+
+- **No concrete, no contact.** Every trace is above one 3D-printed plate.
+- **The trace is open loop.** A tracker measures the distance but does not steer.
+- **The arm is not commissioned.** Joint limits are the vendor's. A raised arm falls when I cut the 24 V switch, the only
+  emergency stop, and when the program switches off after a motor fault.
+
+[More limits](docs/RESULTS.md#limits-and-open-problems).
+
+## My part, and what I used
+
+I built the software in this repo, brought up the arm and ran it. I was at the power switch for every powered run. My
+teammate is building a second arm. I am the only person working on this one.
+
+Also not mine: the arm (Seeed reBot B601-DM), its Damiao motors, the RealSense D405 camera, the motor library
+[`motorbridge`](https://github.com/motorbridge/motorbridge), and [nnU-Net](https://github.com/MIC-DKFZ/nnUNet), which
+OpenCrack is built on. [Licences and notices](docs/LICENSE-NOTICES.md).
+
+[Sessions on the arm](docs/EVIDENCE.md) · [all documentation](docs/README.md) · [cite this repo](CITATION.cff).
+[MIT License](LICENSE) for my code and documentation.
+[janga786.github.io](https://janga786.github.io) · [LinkedIn](https://www.linkedin.com/in/jangarabliss/)
