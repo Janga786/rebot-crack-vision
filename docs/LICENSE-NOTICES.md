@@ -66,6 +66,7 @@ dependencies (`requirements/`) and are named here only for attribution completen
 | Pillow | MIT-CMU | Image I/O and EXIF handling (`crackvision.prepare_inputs`, `.visualize`). |
 | OpenCV (`opencv-python-headless`) | Apache-2.0 | Auxiliary image processing. |
 | pyrealsense2 | Apache-2.0 | Intel RealSense D405 SDK bindings (`crackvision.realsense_capture`). |
+| [motorbridge](https://github.com/motorbridge/motorbridge) | MIT | Sends the commands to the motors over CAN. Installed on the lab machine only; `packages/arm_guard/` checks what goes through it. |
 
 ## This project's own licence
 
