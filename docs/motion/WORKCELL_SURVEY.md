@@ -58,7 +58,7 @@ Run (`~/rebot_ws/install` is the read-only underlay named by `docs/motion/ROBOT_
 
 ```
 $ ./env.sh python -I /tmp/stl_bbox.py \
-    /home/boosterk1/rebot_ws/install/rebotarm_bringup/share/rebotarm_bringup/description/meshes_b601_gripper/base_link.STL
+    ~/rebot_ws/install/rebotarm_bringup/share/rebotarm_bringup/description/meshes_b601_gripper/base_link.STL
 triangles=77972
 x: [-0.070000, 0.070000]  extent=0.140000
 y: [-0.100000, 0.100000]  extent=0.200000

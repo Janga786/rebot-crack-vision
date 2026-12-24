@@ -131,7 +131,7 @@ Written **in full** by `prepare_inputs` on every run (never merged). Read by `vi
 {
   "schema_version": 1,
   "generated_utc": "2026-09-16T18:04:13Z",
-  "root": "/home/boosterk1/Projects/rebot_crack_vision",
+  "root": "/home/<user>/Projects/rebot_crack_vision",
   "cases": [
     {
       "case_id": "Deck_Crack_01",
