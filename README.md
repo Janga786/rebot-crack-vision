@@ -32,7 +32,8 @@ conditions matter, so they are in the table.
 | Crack centreline from the segmentation model | **0.45 mm** mean error, 0.98 mm at the 95th percentile, recall 0.86 | 12 real camera frames at 13 to 24 cm; public weights with no training; my 0.90 recall target was **not met** | [report](evidence/perception/real-plate-2026-11-12/crack_detection_real.md) |
 | Elbow gravity load | **6.6 N·m** measured against 2.7 N·m from the vendor's model | Slow torque test on joint 3 | [write-up §6](docs/motion/CONTROLLER_TUNING.md#6-identification-of-the-real-loads) |
 | Holding error on loaded joints | **0.04–0.05 → ≤ 0.005 rad** | Single-joint holds after tuning; 41 logged runs | [write-up](docs/motion/CONTROLLER_TUNING.md) |
-| Control loop | **200 Hz** to 7 motors over CAN; period median 5.000 ms, 99th percentile 5.1–5.4 ms | Host loop, motors in MIT (impedance) mode | [log analysis](evidence/operator/smooth-run-2026-11-11/log_analysis_2026-11-12/README.md) |
+| Control loop, no crack tracing | **200 Hz** to 7 motors over CAN; period median 5.0 ms, p99 5.1, p99.9 12.9, max 16.6 | Host loop, motors in MIT (impedance) mode; 13 runs, 17 to 30 October, 200,630 cycles | [script](tools/loop_stats.py) |
+| Control loop, crack runs | Moving: p99 5.1 to 5.2 ms. Long holds: mean 10.1 to 11.3 ms, p99 21 to 22 | 2026-11-15, 3 runs. Longest gap in November 40.6 ms (11-11); the program aborts at 50 ms | [study §2.8](docs/motion/CONTROL_RESEARCH_2026-11-17.md#L137-L148), [11-11 logs](evidence/operator/smooth-run-2026-11-11/log_analysis_2026-11-12/README.md) |
 | Camera-to-arm calibration | **Failed** my 3 mm check: 16.4 mm rms on held-out poses (the CAD value gives 32.6 mm) | 18 poses plus 4 held out; kept because it beats CAD; the cause is narrowed to joint 1 | [session](evidence/operator/lab-session-2026-11-15/README.md) |
 | Powered runs in November | **98** over four sessions (7, 8, 9 and 74), every one logged; 1 abort | On top of the 41-run tuning campaign in October | session records below |
 
@@ -124,7 +125,8 @@ logs the next day showed three errors of 25 to 70 mm in the CAD camera and tool 
 the fingertip passing 12 mm above the plate where the plan believed 80 mm
 ([audit](evidence/operator/smooth-run-2026-11-11/trace_accuracy_audit_2026-11-12/README.md)). I stopped trusting the
 arm's own kinematics for accuracy and built a camera-only measurement of the fingertip against the registered
-plate, which every number above uses.
+plate. The fingertip distances above use it. The tracking, holding and torque rows come from the motors' own
+encoders and torque readings, and the loop rows from the host's clock.
 
 **5. The calibration failed its own test, and I kept the failure in the record.** The hand-eye calibration of
 2026-11-15 gave 16.4 mm rms on held-out poses against a 3 mm requirement. The board detection is good to about
