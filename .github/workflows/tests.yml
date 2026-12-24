@@ -1,0 +1,78 @@
+# Every test that needs no arm, camera, GPU or ROS. The fast ones come first.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    name: guard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install pytest==9.1.1
+      - run: python -m pytest -q packages/arm_guard/tests
+
+  motion:
+    name: motion planning without ROS
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements/requirements-test.txt && pip install -e .
+      - working-directory: ros2_ws/src/crackvision_motion
+        run: >
+          python -m pytest -q test
+          --ignore=test/test_cartesian_moveit.py
+          --ignore=test/test_execute_trajectory.py
+          --ignore=test/test_plan_crack_path.py
+          --ignore=test/test_plan_view.py
+          --ignore=test/test_preview_trajectory.py
+
+  pipeline:
+    name: perception, geometry, planning
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils   # one test reads back a PDF it made
+      - run: pip install -r requirements/requirements-test.txt && pip install -e .
+      - run: python -m pytest -q tests
+
+  runner:
+    name: 200 Hz program, ${{ matrix.file }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        file:
+          - test_first_move_j1.py
+          - test_ff_laws.py
+          - test_guarded_runs.py
+          - test_demo_move.py
+          - test_chain_mode.py
+          - test_trace_correction.py
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements/requirements-test.txt
+      - run: bash tools/run_runner_tests.sh ${{ matrix.file }}
