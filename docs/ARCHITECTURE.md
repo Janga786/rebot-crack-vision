@@ -2,7 +2,8 @@
 
 **Project:** Crack segmentation perception front-end for a reBot-DevArm B601-DM bridge/concrete
 inspection capstone.
-**Status:** ARCHITECTURE FROZEN — no implementation performed. Planned 2026-09-16.
+**Status:** the plan of 2026-09-16, kept as it was written. It has since been built. For what runs today and what it
+measured, see the [README](../README.md).
 **Audience:** anyone working on the pipeline.
 
 Read this file completely before changing the pipeline. If you believe the architecture is wrong,
