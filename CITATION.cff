@@ -20,5 +20,5 @@ keywords:
 abstract: >-
   Senior-design project at Fort Lewis College (advisor: Dr. Yiyan Li). A six-joint reBot B601-DM arm with a
   wrist-mounted Intel RealSense D405 finds a crack on a 3D-printed specimen, locates it in 3D and traces it.
-  The repository holds the control, safety, perception and geometry code, and the records of every session on
+  The repository holds the control, safety, perception and geometry code, and records of the sessions on
   the arm.
