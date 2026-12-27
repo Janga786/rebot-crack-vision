@@ -141,7 +141,8 @@ A run counts as traced when its log ends in "trace done". On 11 November, before
 
 - **From logs in this repo:** October's [loop timing](tools/loop_stats.py), the
   [elbow's load](evidence/operator/controller-tuning-2026-10/analysis/analyze.py) and
-  [7 of 9](tools/count_full_runs_2026-11-15_18.py).
+  [7 of 9](tools/count_full_runs_2026-11-15_18.py). The elbow script needs the install below and redraws its figures;
+  `git checkout evidence` puts them back.
 - **Only from saved results:** 27 of 29 in one test session, and the
   [distances](evidence/operator/lab-session-2026-11-20/analysis/cross_track.md).
 - **Not from here:** 0.45 mm and recall 0.86 (10 frames missing), the caption check, the calibration, and November's
