@@ -2,8 +2,9 @@
 
 One folder per session on the arm, plus the studies run on saved images. The files in it are records of the day, so
 some of them say things that were true then and are not true now. Some were edited later: 34 files were redacted or
-reworded in November 2026 and one in December. Where a file says `serial-redacted`, a serial number was taken out. This
-page says how the folders fit together.
+reworded in November 2026 and one in December. Where a file says `serial-redacted`, a serial number was taken out. Run
+times and dates are UTC, so an evening in Colorado can carry the next day's date. This page says how the folders fit
+together.
 
 ## Sessions
 
@@ -16,7 +17,7 @@ page says how the folders fit together.
 | [`j4-tuning-2026-10-29`](../evidence/operator/j4-tuning-2026-10-29/README.md) | Analysis of the wrist joint from earlier logs |
 | [`first-crack-run-2026-10-30`](../evidence/operator/first-crack-run-2026-10-30/README.md) | The first search. It picked a printed caption |
 | [`first-crack-run-2026-11-11`](../evidence/operator/first-crack-run-2026-11-11/README.md), [`smooth-run-2026-11-11`](../evidence/operator/smooth-run-2026-11-11/README.md) | The first full runs, their log analysis and the accuracy audit |
-| [`lab-session-2026-11-15`](../evidence/operator/lab-session-2026-11-15/README.md) | The camera calibration that failed its check, and three full runs |
+| [`lab-session-2026-11-15`](../evidence/operator/lab-session-2026-11-15/README.md) | The camera calibration that failed its check, and three full runs. Its page counts 8 arm runs; the run files show 9 |
 | [`lab-session-2026-11-18`](../evidence/operator/lab-session-2026-11-18/README.md) | Six full runs, comparing friction models |
 | [`lab-session-2026-11-20`](../evidence/operator/lab-session-2026-11-20/README.md) | 74 runs. The folder is named for the plan; the arm ran on 21 November |
 
