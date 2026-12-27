@@ -20,9 +20,13 @@ A wrist camera finds a crack-shaped groove in a 3D-printed plate, and a real sev
 *A real run on 15 November 2026. The fingertip hovers about 4 cm above the plate.*
 
 <p align="center">
-  <img src="docs/media/arm_with_d405.jpg" width="60%"
+  <img src="docs/media/arm_with_d405.jpg" width="48%"
        alt="The arm in the lab, with the depth camera on its wrist">
+  <img src="docs/media/arm_over_plate.gif" width="48%"
+       alt="Phone video of the arm holding its wrist camera a few centimeters above a gray plate with a crack-shaped groove">
 </p>
+
+*The arm in the lab, and phone footage of its wrist camera over the plate.*
 
 Jangara Bliss, B.S. Computer Engineering, expected May 2027. This is my senior design project at Fort Lewis College,
 begun in September 2026 and advised by Dr. Yiyan Li.
