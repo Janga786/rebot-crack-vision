@@ -12,7 +12,7 @@ USD or a GUI capture.
 
 ```
 source ~/miniconda3/etc/profile.d/conda.sh && conda activate isaaclab
-python -u /home/boosterk1/Projects/rebot_crack_vision/presentation/sim/build_scene.py
+python -u ~/Projects/rebot_crack_vision/presentation/sim/build_scene.py
 ```
 
 - Isaac Sim 5.0.0.0 (pip install), IsaacLab 0.44.9, Python 3.11, headless (no

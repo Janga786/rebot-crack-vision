@@ -2,7 +2,7 @@
 
 > **Public copy.** This folder holds the session record, the schedule, the guard events, the runner snapshot and the offline analysis (tables, and three of the 27 per-run montages). The raw 200 Hz runner logs, the per-run camera frames, the driver logs and the rehearsal archive (about 1.4 GB) are kept in the private working repository and are available on request.
 
-**Development data, not the paper's held-out test set.** Every run here is labelled `development`.
+**Development data, not a held-out test set.** Every run here is labelled `development`.
 
 **Status: PAUSED after run 76 of 86.** Blocks A, B and C are complete; Block D is half done (its gravity survey aborted,
 see "Run 76"); Block E and the last two reference runs were not run. The session can be resumed at run 78 (see

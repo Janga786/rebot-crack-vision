@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Grants the logged-in user (`boosterk1`, already a member of the `plugdev`
+Grants the logged-in user (the lab account, already a member of the `plugdev`
 group) non-root access to the RealSense D405 via a project-specific udev
 rule, so `pyrealsense2` / `realsense2_camera` can open the device without
 `sudo`. No group membership, `chmod`, or other system change is made beyond
@@ -99,7 +99,7 @@ touched by install or rollback.
 
 ### Purpose
 
-Grants the logged-in user (`boosterk1`, already a member of `plugdev`)
+Grants the logged-in user (the lab account, already a member of `plugdev`)
 non-root access to the B601-DM arm's USB2CAN serial bridge via a
 project-specific, VID:PID-scoped udev rule, so the arm driver can open the
 port without `sudo` or the operator's `chmod 666` stop-gap. No group
@@ -209,7 +209,7 @@ rollback.
 ### Note on `dialout`
 
 On 2026-10-10 at 15:54 MDT the operator changed `/etc/group` themselves to
-add `boosterk1` to `dialout`; that takes effect at the operator's next
+add the lab account to `dialout`; that takes effect at the operator's next
 login. This card does not make, request, or alter that change. `dialout`
 grants access to every serial device on the host; this udev rule grants
 `plugdev` access to exactly one VID:PID's tty node. Whether to keep

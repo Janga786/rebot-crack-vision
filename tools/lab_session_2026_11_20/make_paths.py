@@ -1,6 +1,6 @@
 """tools/lab_session_2026_11_20/make_paths.py — the development paths P2, P3 and PE of the 2026-11-20 lab session.
 
-Development data, not the paper's held-out test set.
+Development data, not a held-out test set.
 
 All three are tool paths over the crack_01 plate, at the 2026-11-18 trace's hover and tilt, planned with the trace
 planner's own pieces (crackvision.arm_ik.Piece / build_trajectory, the IK, timing, speed caps and floor check that

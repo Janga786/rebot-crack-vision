@@ -51,7 +51,7 @@ RESULT: identical (links + joint kinematics/limits)
 
 The only textual difference between the two files (not reported by the tool, since it ignores
 mesh geometry) is the STL `filename=` attribute: `package://rebotarm_bringup/description/meshes_b601_gripper/*.STL`
-in the vendor file vs. an absolute `/home/boosterk1/rebot_ws/...` path in the presentation copy,
+in the vendor file vs. an absolute `/home/<user>/rebot_ws/...` path in the presentation copy,
 so the meshes still resolve without a sourced ROS workspace. No joint axis, origin, or limit
 differs.
 

@@ -1,6 +1,6 @@
 # TODO — where the arm-safety and camera work stand and what comes next
 
-> **Status note, 2026-11-26.** Items 0 to 3 below were last revised on 2026-10-23. Since then `arm_guard` has run in front of every powered run (98 runs in four November sessions). The CAN watchdog, measured joint limits and a proper e-stop are still open. Current state: [README](README.md).
+> **Status note, 2026-11-26.** Items 0 to 3 below were last revised on 2026-10-23. Since then `arm_guard` has run in front of every powered run (99 runs in four November sessions). The CAN watchdog, measured joint limits and a proper e-stop are still open. Current state: [README](README.md).
 
 **Read this first if you are picking up the arm-safety work (items 0–3) or the D405 camera pipeline (C).** Last updated 2026-10-23.
 

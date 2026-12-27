@@ -23,7 +23,7 @@ cd ..                                              # project root
 ./env.sh python presentation/tools/make_trajectory_figures.py  # fig04, fig05 (needs the above)
 ```
 
-All of that runs on CPU in a few seconds and needs no GPU and no model download — it works from the
+All of that runs on CPU in under a minute and needs no GPU and no model download — it works from the
 committed artefacts in `assets/`. Rebuilding the Isaac Sim renders is separate and needs the
 `isaaclab` conda environment; see [`sim/README.md`](sim/README.md).
 

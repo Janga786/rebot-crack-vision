@@ -1,14 +1,18 @@
 # Documentation index and command reference
 
-The [top-level README](../README.md) has the results and the story. This page is the map of everything else.
+The [top-level README](../README.md) is the short version. This page is the map of everything else.
 
 ## Start here
 
 | If you want | Read |
 |---|---|
+| Every result with its conditions, what each problem turned out to be, and the timeline | [`RESULTS.md`](RESULTS.md) |
+| What is in `evidence/`, and which version of the 200 Hz program ran when | [`EVIDENCE.md`](EVIDENCE.md) |
+| How a camera frame becomes a trace | [`motion/CRACK_TRACE_PIPELINE.md`](motion/CRACK_TRACE_PIPELINE.md), [`motion/SMOOTH_RUN.md`](motion/SMOOTH_RUN.md) |
+| How crack detection was scored on real frames | [`crack_detection_real.md`](../evidence/perception/real-plate-2026-11-12/crack_detection_real.md) |
+| Why a printed caption passed as a crack, and what rejects it now | [`OVERNIGHT_2026-11-05.md`](OVERNIGHT_2026-11-05.md) |
 | How the arm is controlled and what was measured | [`motion/CONTROLLER_TUNING.md`](motion/CONTROLLER_TUNING.md) |
 | Why the tracking error is what it is, and what was predicted before the arm test | [`motion/CONTROL_RESEARCH_2026-11-17.md`](motion/CONTROL_RESEARCH_2026-11-17.md) |
-| How a camera frame becomes a trace | [`motion/CRACK_TRACE_PIPELINE.md`](motion/CRACK_TRACE_PIPELINE.md), [`motion/SMOOTH_RUN.md`](motion/SMOOTH_RUN.md) |
 | What keeps a bad command off the motors | [`motion/ARM_GUARD.md`](motion/ARM_GUARD.md), [`integration/SAFETY_CASE.md`](integration/SAFETY_CASE.md) |
 | The design as a whole | [`ARCHITECTURE.md`](ARCHITECTURE.md), [`TECHNICAL_APPROACH.md`](TECHNICAL_APPROACH.md), [`adr/`](adr) |
 | Setup from a clean clone | [`RUNBOOK.md`](RUNBOOK.md) |
@@ -103,11 +107,40 @@ in the aligned depth frame later.
 | `./env.sh python -m crackvision.inference` | Runs the model over `data/nnunet_input/`. |
 | `./env.sh python -m crackvision.visualize` | Renders masks, overlays and comparisons. |
 | `./env.sh python -m crackvision.skeleton` | Cleans and skeletonizes a mask to a 1-pixel centreline. |
-| `./env.sh pytest tests/ -v` | The test suite. |
+| `./env.sh pytest tests/ -v` | The test suite. Without the full environment, see [Tests without the lab machine](#tests-without-the-lab-machine). |
 | `bash scripts/synthetic_benchmark.sh [--quick]` | Scores detection and the 3D path stage on rendered views of the specimen (GPU). |
 
 Predictions in `data/predictions/` are `{0,1}`-valued PNGs and look solid black. That is correct; look at
 `data/overlays/` and `data/comparisons/` instead.
+
+### Tests without the lab machine
+
+They need Python 3.11 and no GPU, camera or arm. From the top of the repo:
+
+```bash
+python3.11 -m venv .venv && . .venv/bin/activate
+pip install -r requirements/requirements-test.txt && pip install -e .
+python -m pytest -q packages/arm_guard/tests    # the guard: 16 s
+python -m pytest -q tests                       # perception, geometry, planning: 4 min
+bash tools/run_runner_tests.sh                  # the 200 Hz program on a simulated bus: 10 min
+cd ros2_ws/src/crackvision_motion && python -m pytest -q test \
+  --ignore=test/test_cartesian_moveit.py --ignore=test/test_execute_trajectory.py \
+  --ignore=test/test_plan_crack_path.py --ignore=test/test_plan_view.py \
+  --ignore=test/test_preview_trajectory.py      # motion planning without ROS: 75 s
+```
+
+| Tests | Passed | Skipped |
+|---|---|---|
+| Guard | 201 | 1 |
+| Perception and planning | 1,157 | 45 |
+| 200 Hz program | 213 | 17 |
+| Motion, no ROS | 563 | 0 |
+
+- Nearly all skipped tests need a GPU, the camera's software, the motor library, the model's weights or files from the
+  lab machine. The counts are with `poppler-utils` installed. Without it one more is skipped.
+- Seven test files need ROS 2 and are left out.
+- Times are from a container limited to 2 CPUs of a Ryzen 9 9950X3D.
+- What the guard's tests cover, and what they miss, is in [its README](../packages/arm_guard/README.md#tests).
 
 ### Camera
 

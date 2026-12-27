@@ -52,10 +52,10 @@ against it, `test_vectorised_gravity_matches_the_runners_gravity_py`) in numpy o
 at local position $\mathbf r$ on link $L$ (world rotation $R_L$, origin $\mathbf t_L$) and a joint $i$ proximal to
 $L$ (world axis $\mathbf a_i$ through $\mathbf p_i$):
 
-$$
+```math
 G_i = -\mathbf a_i\cdot\big((R_L\mathbf r + \mathbf t_L - \mathbf p_i)\times m\mathbf g\big)
     = -\,m\,(\mathbf t_L - \mathbf p_i)\cdot(\mathbf g\times\mathbf a_i)\;-\;(m\mathbf r)\cdot R_L^{\mathsf T}(\mathbf g\times\mathbf a_i)
-$$
+```
 
 so the holding torque is **linear in each extra body's mass $m$ and first moment $m\mathbf r$**. The URDF's own
 masses are the fixed part. Unknowns (21): a free extra body (m, m·rx, m·ry, m·rz) on each of link3, link4, link5,

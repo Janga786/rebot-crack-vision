@@ -92,9 +92,9 @@ verified; the 50 ms stream-gap abort never came close.
 
 Every motor runs the MIT impedance law internally; the host only streams set-points:
 
-$$
+```math
 \tau_{\text{motor}} = k_p\,(q_{\text{ref}} - q) + k_d\,(\dot q_{\text{ref}} - \dot q) + \tau_{\text{ff}}
-$$
+```
 
 - $q_{\text{ref}}, \dot q_{\text{ref}}$: the min-jerk reference (§3), sent every 5 ms.
 - $k_p$ [Nm/rad], $k_d$ [Nm·s/rad]: the gains tuned here (units as the Damiao MIT convention; not independently
@@ -104,11 +104,11 @@ $$
 **Static error.** At rest ($\dot q = \dot q_{\text{ref}} = 0$) with gravity holding torque $G$ (the torque the motor
 must supply to hold still) and Coulomb/static friction of magnitude up to $F_s$:
 
-$$
+```math
 k_p e + \tau_{\text{ff}} = G + f, \quad |f| \le F_s
 \quad\Rightarrow\quad
 e = \frac{G - \tau_{\text{ff}} + f}{k_p}, \qquad |e| \le \frac{|G - \tau_{\text{ff}}| + F_s}{k_p}
-$$
+```
 
 This one inequality explains the whole tuning story: before compensation ($\tau_{\text{ff}} = 0$) J3 at kp 100
 sat 0.05 rad short because $|G| + F_s \approx 6.6 + 2.3$ Nm; a correct gravity term removes $|G-\tau_{\text{ff}}|$
@@ -118,13 +118,13 @@ and friction feed-forward along the motion direction cancels most of $f$ while m
 
 **Min-jerk** (figure f01) between $q_0$ and $q_1$ over $T$, with $s = t/T \in [0,1]$ and $\Delta = q_1 - q_0$:
 
-$$
+```math
 q(t) = q_0 + \Delta\,(10s^3 - 15s^4 + 6s^5), \qquad
 \dot q(t) = \frac{\Delta}{T}\,(30s^2 - 60s^3 + 30s^4), \qquad
 \ddot q(t) = \frac{\Delta}{T^2}\,(60s - 180s^2 + 120s^3)
-$$
+```
 
-Peak speed $\dot q_{\max} = 1.875\,\Delta/T$ at $s = 0.5$; peak acceleration $\approx 5.77\,\Delta/T^2$. Position,
+Peak speed $`\dot q_{\max} = 1.875\,\Delta/T`$ at $s = 0.5$; peak acceleration $`\approx 5.77\,\Delta/T^2`$. Position,
 velocity and acceleration are continuous and zero at both ends, so the motor never sees a velocity step.
 
 **Single-joint test move** (`first_move_j1.py`): settle 0.5 s → ramp to $q_0+\Delta$ → hold 1 s → ramp back → hold
@@ -134,9 +134,9 @@ boundaries, where the joint is at rest at $q_0$.
 **Demo paths** (`demo_move.py`): piecewise min-jerk through absolute joint waypoints, all 7 joints simultaneously
 with a common segment duration; a segment may be marked "auto", in which case
 
-$$
+```math
 T = \max\!\Big(2\text{ s},\ \max_j \frac{1.875\,|\Delta_j|}{0.9\,v_{\text{plan},j}}\Big)
-$$
+```
 
 with the planned-speed caps $v_{\text{plan}}$ = 0.6 rad/s (DM4340P) and 1.2 rad/s (DM4310).
 
@@ -166,7 +166,7 @@ torque reading above it means the motor is pushing against something (a jam, a p
   its feedback frame.
 - *Demo script* (the arm may be raised): **park** — a min-jerk return of all joints (except the base, which carries
   no gravity) from the measured pose to the fold over
-  $T_{\text{park}} = \max(3\text{ s},\ 1.875\,\max_j\lvert\Delta_j\rvert / 0.25)$, tolerant of velocity/torque
+  $`T_{\text{park}} = \max(3\text{ s},\ 1.875\,\max_j\lvert\Delta_j\rvert / 0.25)`$, tolerant of velocity/torque
   read-outs but stopped by tracking > 0.25 rad, bus or freshness failures; then disable all. Bus loss, stale
   feedback or a motor fault cannot be parked through and go straight to hold-and-disable.
 
@@ -181,14 +181,14 @@ pure Python, 0.32 ms per evaluation (fast enough to recompute every 5 ms cycle f
 **Forward kinematics.** For each joint $i$ (topological order from `base_link`), with origin $(\mathbf{x}_i,
 \text{rpy}_i)$ and unit axis $\hat{\mathbf{a}}_i$ in its own frame:
 
-$$
-{}^{0}T_{\text{child}(i)} = {}^{0}T_{\text{parent}(i)}\ \cdot\ T(\mathbf{x}_i, R_{\text{rpy}}(\text{rpy}_i))\ \cdot\ \operatorname{Rot}(\hat{\mathbf{a}}_i, q_i)
-$$
+```math
+{}^{0}T_{\text{child}(i)} = {}^{0}T_{\text{parent}(i)}\ \cdot\ T(\mathbf{x}_i, R_{\text{rpy}}(\text{rpy}_i))\ \cdot\ \mathrm{Rot}(\hat{\mathbf{a}}_i, q_i)
+```
 
-$$
+```math
 R_{\text{rpy}}(r,p,y) = R_z(y)\,R_y(p)\,R_x(r), \qquad
-\operatorname{Rot}(\hat{\mathbf a}, q) = I + \sin q\,[\hat{\mathbf a}]_\times + (1-\cos q)\,[\hat{\mathbf a}]_\times^2 \ \ \text{(Rodrigues)}
-$$
+\mathrm{Rot}(\hat{\mathbf a}, q) = I + \sin q\,[\hat{\mathbf a}]_\times + (1-\cos q)\,[\hat{\mathbf a}]_\times^2 \ \ \text{(Rodrigues)}
+```
 
 The joint's world axis and position are taken *before* its own rotation:
 $\mathbf a_i = {}^0R_i^{\text{pre}}\hat{\mathbf a}_i$, $\mathbf p_i = {}^0\mathbf t_i^{\text{pre}}$.
@@ -197,11 +197,11 @@ Each link's centre of mass is $\mathbf c_k = {}^0T_k \cdot \mathbf c_k^{\text{lo
 **Gravity torque and holding torque.** With $\mathbf g = (0, 0, -9.81)$ m/s² and $\mathcal S(i)$ the set of links
 distal to joint $i$:
 
-$$
+```math
 \tau_{g,i}(q) = \mathbf a_i \cdot \sum_{k \in \mathcal S(i)} (\mathbf c_k - \mathbf p_i) \times m_k\,\mathbf g,
 \qquad
 G_i(q) = -\,\tau_{g,i}(q)
-$$
+```
 
 $G_i$ is the torque the motor must apply to hold the arm still, i.e. what the feed-forward should be. Extra point
 masses (camera, motors missing from the URDF) are added as $(\text{link}, \mathbf r^{\text{local}}, m)$ and enter
@@ -274,13 +274,13 @@ the scale factors return to ≈1. Along the whole demo path the scaled model and
 
 For joint $i$ at every 5 ms cycle (using the **measured** angles of all joints):
 
-$$
+```math
 \tau_{\text{ff},i}(t) = \underbrace{\big(\min(s_i,1) + \phi(t)\,\max(s_i - 1, 0)\big)\, G_i(q_{\text{meas}})}_{\text{gravity}}
 \;+\; \underbrace{F_{c,i}\,\tanh\!\big(\dot q_{\text{ref},i}/\varepsilon\big)}_{\text{friction}}
 \;+\; \tau_{\text{manual}}
-$$
+```
 
-- $s_i$: per-joint gravity scale (§6); $\phi(t) = \min(1, t/1\,\text{s})$ fades in only the part of the scale above 1
+- $s_i$: per-joint gravity scale (§6); $`\phi(t) = \min(1, t/1\,\text{s})`$ fades in only the part of the scale above 1
   after enable. Reason: at the fold the forearm rests on the J2 motor, so J3 initially carries much less than its
   "lifted" load; the full ×2.5 step at enable kicked J3 to 0.535 rad/s within 15 ms (run `…190919Z`, abort). The
   plain URDF part is applied immediately so nothing sags at enable.
@@ -295,22 +295,22 @@ $$
 
 Each sweep runs $N$ back-and-forth blocks (§3), one per gain pair, in one enable, with all other joints held at their
 hold gains (J1–J3 kp 60/kd 1, J4–J6 kp 30/kd 0.5, gripper kp 8/kd 0.3) and gravity feed-forward. Per block $k$ with
-tracking error $e = q_{\text{ref}} - q$ and move direction $\sigma = \operatorname{sgn}(\Delta)$:
+tracking error $e = q_{\text{ref}} - q$ and move direction $`\sigma = \mathrm{sgn}(\Delta)`$:
 
-$$
+```math
 \text{RMS}_k = \sqrt{\tfrac{1}{|R|}\textstyle\sum_{R} e^2}, \quad R = \text{ramp samples}
 \qquad
 \bar e_k = \text{mean}_{H}(e), \quad H = \text{hold samples}
-$$
+```
 
-$$
+```math
 O_k = \max\big(0,\ \max_H(-\sigma e)\big) \ \text{(overshoot past the target)}, \qquad
 N_k = \#\{\text{sign flips of } \dot q \text{ with } |\dot q| > 0.05 \text{ rad/s in holds}\}
-$$
+```
 
-$$
+```math
 J_k = \text{RMS}_k + |\bar e_k| + 2\,O_k + 0.01\,N_k \qquad (J_k = \infty \text{ if the block did not finish})
-$$
+```
 
 Overshoot is weighted ×2 because for crack tracing an overshoot is worse than lagging; oscillation flips are a
 tie-breaker. All tables: [`analysis/SWEEPS.md`](../../evidence/operator/controller-tuning-2026-10/analysis/SWEEPS.md);
@@ -349,13 +349,13 @@ every joint to 0 and hold; second "go" (passed to the running process as a file)
 `code/fakebus.py` simulates the seven motors on a fake bus in simulated time (no hardware, no motorbridge). Each
 joint is a rigid body with Coulomb + viscous friction and stiction, integrated with explicit Euler at 0.5 ms:
 
-$$
-J\,\ddot q = \operatorname{clip}_{\pm T_{\max}}\!\big(k_p(q_{\text{ref}}-q) + k_d(\dot q_{\text{ref}}-\dot q) + \tau_{\text{ff}}\big) + \tau_{\text{load}} - b\,\dot q - F_c\operatorname{sgn}(\dot q),
+```math
+J\,\ddot q = \mathrm{clip}_{\pm T_{\max}}\!\big(k_p(q_{\text{ref}}-q) + k_d(\dot q_{\text{ref}}-\dot q) + \tau_{\text{ff}}\big) + \tau_{\text{load}} - b\,\dot q - F_c\mathrm{sgn}(\dot q),
 \qquad \dot q \leftarrow 0 \ \text{ if } |\dot q| < 10^{-4} \text{ and } |\tau| \le F_c
-$$
+```
 
 Defaults $J = 0.07$ kg·m², $b = 0.5$ Nm·s/rad, $F_c = 0.3$ Nm; for J3 the identified $F_c = 2.3$ Nm and $J = 0.3$
-were used, and $\tau_{\text{load}} = -s\,G(q_{\text{rest}})$ (applied only while the motor is enabled — when disabled
+were used, and $`\tau_{\text{load}} = -s\,G(q_{\text{rest}})`$ (applied only while the motor is enabled — when disabled
 the joint rests on its stop). Faults can be injected (jam, torque spike, frozen feedback, other motor enabled or
 moved, bus error, Ctrl-C, e-stop).
 

@@ -197,7 +197,7 @@ this planning session:
 
 ### ⚠️ Outstanding: ~20 G of root-owned Jetson rootfs
 
-SDK Manager extracted parts of the JetPack trees as **root**, so `rm` as `boosterk1` could not remove
+SDK Manager extracted parts of the JetPack trees as **root**, so `rm` as the lab account could not remove
 them. There is **no passwordless sudo** on this box. Remaining:
 
 ```
