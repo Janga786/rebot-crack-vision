@@ -2,8 +2,9 @@
 
 A wrist camera finds a crack-shaped groove in a 3D-printed plate, and a real seven-motor arm follows it.
 
-- **27 of 29 runs in one test session** traced their whole planned path, with the plate taped in one place. Over two
-  earlier days it was 7 of 9: about 130 mm of a crack of nearly 160 ([both counts](docs/RESULTS.md#results)).
+- **27 of 29 runs in one test session** traced their whole planned path, with the plate taped in one place. My check before
+  the trace refused the other two, and I skipped two more runs that it would have refused. Over two earlier days it was 7
+  of 9: about 130 mm of a crack of nearly 160 ([both counts](docs/RESULTS.md#results)).
 - **Seeing, my part:** the checks on what the crack network finds, the 3D line, and the score against the plate's CAD
   file. The network is not mine: [OpenCrack](https://huggingface.co/fadeevla/opencrack-nnunet) by V. A. Fadeev, with its
   public weights.
@@ -46,7 +47,8 @@ Several views show the same sheet, and I set the threshold on these same frames
 ([report](docs/OVERNIGHT_2026-11-05.md#5-p3-printed-text-and-depth-based-rejection)).
 
 **The score.** The plate is printed from a file, so the true crack is known. On 12 real frames the line found is 0.45 mm
-off on average. Recall, the share of the main crack found within 1 mm, is 0.86. My target was 0.90
+off on average. Recall, the share of the main crack found within 1 mm, is 0.86. My target was 0.90.
+My earlier code scored 0.47 on the same frames and rejected the crack in two of them
 ([record](evidence/perception/real-plate-2026-11-12/crack_detection_real.md)).
 
 - It is one plate.
