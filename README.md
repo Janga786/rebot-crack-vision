@@ -2,9 +2,10 @@
 
 A wrist camera finds a crack-shaped groove in a 3D-printed plate, and a real seven-motor arm follows it.
 
-- **27 of 29 runs in one test session** traced their whole planned path, with the plate taped in one place. My check before
-  the trace refused the other two, and I skipped two more runs that it would have refused. Over two earlier days it was 7
-  of 9: about 130 mm of a crack of nearly 160 ([both counts](docs/RESULTS.md#results)).
+- **27 of 29 runs in one test session** traced their whole planned path, with the plate taped in one place. In the other
+  two, my check before the trace ran past its 30 s limit and the arm went home. I skipped two more runs that would have
+  hit the same limit. Over two earlier days it was 7 of 9: about 130 mm of a crack of nearly 160
+  ([both counts](docs/RESULTS.md#results)).
 - **Seeing, my part:** the checks on what the crack network finds, the 3D line, and the score against the plate's CAD
   file. The network is not mine: [OpenCrack](https://huggingface.co/fadeevla/opencrack-nnunet) by V. A. Fadeev, with its
   public weights.
@@ -60,7 +61,7 @@ My earlier code scored 0.47 on the same frames and rejected the crack in two of 
 The planner writes one file per move. The loop's program checks it and plays it
 ([diagram](docs/RESULTS.md#from-camera-image-to-motor-command)). It talks to the motors directly, without ROS. The
 [ROS 2 packages](ros2_ws/src) here describe the arm to MoveIt, plan views and paths, and read the camera's position. The
-runs above did not use them.
+runs above did not use them. No learned controller has run on the arm.
 
 Cycle time in ms. The target is 5.
 
@@ -103,7 +104,7 @@ on the last command they accepted, because their own timeout is off.
 **A failed motor ends differently.** If a motor reports a fault or stops answering, my program switches all seven off, and
 a raised arm falls. It was meant to hold for half a second first. With the guard on, the guard refuses that hold too, and
 the program [gives up on it at once](evidence/operator/lab-session-2026-11-20/runner_snapshot/demo_move.py#L2358-L2369). I
-know this from the code: none of the recorded runs ended in a motor failure.
+know this from the code: in none of the recorded runs did a motor fail while the arm was moving.
 
 The guard itself does not cut the power, because the motors have no brake that I know of. Code that calls the library's
 C functions directly goes around the guard. [More on the guard](packages/arm_guard/README.md).

@@ -1,7 +1,7 @@
 # What is in `evidence/`
 
 One folder per session on the arm, plus the studies run on saved images. The files in it are records of the day, so
-some of them say things that were true then and are not true now. Some were edited later: 32 files were redacted or
+some of them say things that were true then and are not true now. Some were edited later: 34 files were redacted or
 reworded in November 2026 and one in December. Where a file says `serial-redacted`, a serial number was taken out. This
 page says how the folders fit together.
 

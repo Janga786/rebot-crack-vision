@@ -64,8 +64,9 @@ The planner never talks to the motors. The runner plays each move or refuses it.
   repository is mine.
 - **What I did.** I designed the system and its safety gating, chose the methods, brought up and operated the arm,
   and made the tuning and safety decisions. I was at the arm with the power switch for every powered run.
-- **Evidence.** A result counts only when a script produces it from logged data, and the logs and scripts are in
-  [`evidence/`](../evidence). I am responsible for every number here.
+- **Evidence.** A result counts only when a script produces it from logged data. The scripts and summaries are in
+  [`evidence/`](../evidence). Most of November's raw logs are private ([Raw data](#raw-data)). I am responsible for every
+  number here.
 - **Third-party work.** The arm, its motors and the camera are commercial products. The crack-segmentation weights
   are the public OpenCrack nnU-Net, used as released with no training of my own
   ([notices](LICENSE-NOTICES.md)).
